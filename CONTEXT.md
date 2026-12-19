@@ -1,7 +1,7 @@
 # Astra MVP — Context
 
 > What this product is, how it's built, and how it runs.
-> Pair with [`DESIGN.md`](./DESIGN.md) (visual system) and [`KNOWLEDGE_MAP.md`](./KNOWLEDGE_MAP.md) (where everything lives + Jyotish glossary).
+> Pair with [`DESIGN.md`](./DESIGN.md) (visual system) and [`KNOWLEDGE_MAP.md`](./docs/KNOWLEDGE_MAP.md) (where everything lives + Jyotish glossary).
 >
 > **Last reviewed:** 2026-12-19
 

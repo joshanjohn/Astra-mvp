@@ -1,7 +1,7 @@
 # Astra MVP — Knowledge Map
 
 > "Where does X live, and what does Y mean?" A map of the codebase, how its parts connect, and a Jyotish glossary for non-astrologers.
-> See [`CONTEXT.md`](./CONTEXT.md) for architecture and [`DESIGN.md`](./DESIGN.md) for the visual system.
+> See [`CONTEXT.md`](../CONTEXT.md) for architecture and [`DESIGN.md`](../DESIGN.md) for the visual system.
 >
 > **Last reviewed:** 2026-12-19
 
@@ -11,10 +11,10 @@
 
 ```
 Astra-mvp/
+├── CONTEXT.md                 Product, stack, routes, API, pipeline, gaps
+├── DESIGN.md                  Vedic Sanctum design system
 ├── render.yaml                Single-service Render deploy
 ├── docs/
-│   ├── CONTEXT.md             Product, stack, routes, API, pipeline, gaps
-│   ├── DESIGN.md              Vedic Sanctum design system
 │   ├── KNOWLEDGE_MAP.md       This file
 │   └── application-context.md Earlier feature summary (historical)
 ├── frontend/
