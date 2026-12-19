@@ -1,7 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 
 import { PageShell } from '../../../../components/layout/PageShell';
-import { MaterialIcon } from '../../../../components/ui/MaterialIcon';
 import { SectionAccent } from '../../../../components/ui/SectionAccent';
 import { useAstraOrder } from '../../../../context/AstraOrderContext';
 import { CATALOG_REPORTS, FEATURED_TALAPATRA_REPORT } from '../../../../data/catalogData';
@@ -12,9 +11,6 @@ import { ConsultationUpsellCard } from '../components/ConsultationUpsellCard';
 import { FeaturedTalapatraCard } from '../components/FeaturedTalapatraCard';
 import { HeroBanner } from '../components/HeroBanner';
 import { PrivacyShieldBanner } from '../components/PrivacyShieldBanner';
-import { SacredVisualsGrid } from '../components/SacredVisualsGrid';
-import { ScholarlyCouncilSection } from '../components/ScholarlyCouncilSection';
-import { ShlokaStrip } from '../components/ShlokaStrip';
 import { TransitPulseCard } from '../components/TransitPulseCard';
 
 /**
@@ -24,7 +20,7 @@ export function CatalogHomePage() {
   usePageMetadata({
     title: 'Astra | Authentic Vedic Jyotish & Horoscope Reports',
     description:
-      'Explore human-reviewed Brihat Parashara and Jaimini Vedic Kundli reports, Career & Marriage ledgers, and 1-on-1 Acharya consultations.',
+      'Human-reviewed Vedic horoscope reports on career, marriage and finances, plus one-to-one astrologer consultations.',
   });
 
   const { selectProductForOrder } = useAstraOrder();
@@ -46,16 +42,9 @@ export function CatalogHomePage() {
 
           <div className="relative z-10 flex items-center justify-between">
             <div>
-              <span className="font-scripture text-label-sm text-primary tracking-widest">
-                ॥ प्रामाणिक पत्र संचय ॥
-              </span>
               <h2 className="font-title-lg md:font-headline-md text-title-lg md:text-headline-md text-secondary">
                 Vedic Horoscope Reports
               </h2>
-            </div>
-            <div className="flex items-center gap-1 bg-surface-container px-2.5 py-1 rounded-full text-text-muted">
-              <MaterialIcon name="history_edu" className="text-[14px]" />
-              <span className="font-label-sm text-label-sm">Talapatra PDF</span>
             </div>
           </div>
 
@@ -91,11 +80,7 @@ export function CatalogHomePage() {
             </div>
           </div>
         </section>
-
-        <ScholarlyCouncilSection />
         <PrivacyShieldBanner />
-        <SacredVisualsGrid />
-        <ShlokaStrip />
       </div>
     </PageShell>
   );

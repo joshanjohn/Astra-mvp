@@ -12,11 +12,8 @@ export function FulfillmentTimeline() {
       <div className="flex items-center justify-between gap-2 mb-space-lg">
         <div>
           <h2 id="milestones-heading" className="font-headline-md text-headline-md text-on-surface">
-            Fulfillment Milestones
+            Order Progress
           </h2>
-          <p className="font-body-sm text-body-sm text-text-muted">
-            Rigorous 4-stage pipeline governed by Parashari astrological code.
-          </p>
         </div>
         <span className="font-label-sm text-label-sm px-2.5 py-1 rounded bg-secondary-fixed text-on-secondary-fixed font-bold uppercase tracking-wider shrink-0">
           Step 3 of 4
@@ -119,26 +116,6 @@ export function FulfillmentTimeline() {
                   </div>
                 )}
 
-                {isActive && (
-                  <div className="mt-3 flex items-center gap-3 p-2 rounded bg-surface-container-lowest">
-                    <div className="w-8 h-8 rounded-full overflow-hidden shrink-0">
-                      <img
-                        src="/images/astrologer-rk-shastri.jpg"
-                        alt="Pt. Radhakrishna Shastri, Master of Jyotish Siddhanta"
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="text-left">
-                      <span className="block font-label-lg text-label-lg font-bold text-on-surface leading-none">
-                        Pt. Radhakrishna Shastri
-                      </span>
-                      <span className="font-label-sm text-label-sm text-text-muted">
-                        Master of Jyotish Siddhanta • Banaras Hindu University
-                      </span>
-                    </div>
-                  </div>
-                )}
-
                 {isPending && (
                   <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-text-muted font-label-sm text-label-sm">
                     <span className="inline-flex items-center gap-1.5">
@@ -149,7 +126,7 @@ export function FulfillmentTimeline() {
                       to="/report"
                       className="text-primary font-semibold hover:underline inline-flex items-center gap-1"
                     >
-                      <span>Preview Completed Vault Report</span>
+                      <span>View Sample Report</span>
                       <MaterialIcon name="arrow_forward" className="text-[14px]" />
                     </Link>
                   </div>

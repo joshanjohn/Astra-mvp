@@ -155,9 +155,6 @@ export function BirthDetailsForm({
     >
       <div className="flex flex-wrap items-center justify-between gap-3 pb-space-sm border-b border-surface-container">
         <div>
-          <span className="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">
-            NASA JPL DE440s • Historical IANA Tzdata
-          </span>
           <h2 className="font-headline-md text-headline-md text-on-surface">
             {editingId ? 'Edit Birth Details & Recalculate Kundali' : 'Enter Birth Coordinates'}
           </h2>
@@ -527,7 +524,7 @@ export function BirthDetailsForm({
           {isSubmitting ? (
             <>
               <MaterialIcon name="sync" className="animate-spin text-[20px]" />
-              <span>Computing Ephemeris...</span>
+              <span>Calculating Kundali...</span>
             </>
           ) : (
             <>

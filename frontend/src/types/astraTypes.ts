@@ -6,24 +6,12 @@ export interface ReportProduct {
   title: string;
   shortBadge: string;
   editionLabel: string;
-  discountBadge: string;
-  originalPrice: number;
   price: number;
   summary: string;
   iconName: string;
   ctaLabel: string;
   highlights: string[];
   featured?: boolean;
-  slaLabel?: string;
-}
-
-export interface AstrologerProfile {
-  id: string;
-  name: string;
-  titleBadge: string;
-  credentials: string;
-  imageUrl: string;
-  imageAlt: string;
 }
 
 export interface OrderIntakeData {

@@ -3,7 +3,7 @@
 > What this product is, how it's built, and how it runs.
 > Pair with [`DESIGN.md`](./DESIGN.md) (visual system) and [`KNOWLEDGE_MAP.md`](./docs/KNOWLEDGE_MAP.md) (where everything lives + Jyotish glossary).
 >
-> **Last reviewed:** 2026-12-19
+> **Last reviewed:** 2026-12-19 (Go/Gin migration)
 
 ---
 
@@ -12,7 +12,7 @@
 Astra is a Vedic Jyotish (Indian astrology) platform with two halves:
 
 1. **A storefront for human-reviewed horoscope reports and consultations.** Catalog → birth-details intake → order tracking → report delivery. Right now this is a **front-end-only prototype running on mock data** (`frontend/src/data/*`). There's no payments, no order backend and no auth.
-2. **A working Kundali (birth chart) engine.** A FastAPI backend that calculates real charts from NASA JPL ephemeris data, stores them in SQLite, and outputs vector PDFs via Typst. The `/kundali` page is the only part of the UI that talks to the backend.
+2. **A working Kundali (birth chart) engine.** A Go (Gin) API that calculates real charts from NASA JPL ephemeris data, stores them in PostgreSQL, and outputs A4 PDF reports. The `/kundali` page is the only part of the UI that talks to the backend.
 
 Target market: India (₹ pricing, `en-IN` / `te-IN` / `hi-IN` languages, DPDP-compliance messaging, WhatsApp opt-in).
 
@@ -22,13 +22,14 @@ Target market: India (₹ pricing, `en-IN` / `te-IN` / `hi-IN` languages, DPDP-c
 |---|---|
 | Frontend | React 19, TypeScript ~5.7, Vite 6, React Router 7, Tailwind CSS 3.4 |
 | State | One React context (`AstraOrderContext`) plus local component state. No Redux or query library |
-| Backend | Python, FastAPI, Pydantic v2, Uvicorn |
-| Astronomy | Skyfield + jplephem, reading `backend/data/de440s.bsp` (NASA JPL DE440s, ~32 MB) |
-| Timezones | `timezonefinder` + `zoneinfo` (historical DST aware) |
-| PDF | Typst (Python binding), A4 vector output |
-| Storage | SQLite at `backend/data/astraKundali.db` (path can be overridden with `ASTRA_DB_PATH`) |
-| Tests | pytest (`backend/tests/testKundaliEngine.py`) |
-| Hosting | Render free tier, a single service (`render.yaml`) |
+| Backend | Go 1.25+, Gin (`backend/cmd/server`, `backend/internal/...`) |
+| Astronomy | In-house Go port of Skyfield/jplephem (`internal/astro`), reading `backend/data/de440s.bsp` (NASA JPL DE440s, ~32 MB). Matches Skyfield to <0.00001″ |
+| Timezones | IANA tzdata embedded in the binary; zone chosen from IANA `zone.tab` using the country from OpenStreetMap Nominatim (historical DST aware) |
+| PDF | go-pdf/fpdf with PDF core fonts, A4 |
+| Storage | PostgreSQL (`astra` database on the `moving_postgres` container, JESLIFE-database droplet), via pgx |
+| Tests | `go test ./...` in `backend/` |
+| Hosting | Frontend: Cloudflare Worker `astra-mvp` (static assets). API: Docker container `astra-api` on the DigitalOcean BackEnd droplet behind nginx |
+| Licences | External dependencies must be MIT or Apache-2.0. See `backend/THIRD_PARTY_LICENSES.md` |
 
 ## 3. Running it
 
@@ -38,16 +39,22 @@ cd frontend
 npm install
 npm run dev
 
-# Backend (http://127.0.0.1:8000, docs at /docs)
+# Backend (http://127.0.0.1:8000). Needs a PostgreSQL database.
 cd backend
-pip install -r requirements.txt
-uvicorn main:app --reload --port 8000
+DATABASE_URL=postgres://user:pass@localhost:5432/astra?sslmode=disable go run ./cmd/server
 
-# Tests
-cd backend && pytest
+# Tests (no database needed)
+cd backend && go test ./...
 ```
 
-**Production:** `render.yaml` builds the SPA (`npm run build` → `frontend/dist/`), installs the Python deps and starts Uvicorn. FastAPI then serves `frontend/dist/` itself (`/assets`, `/images`, plus an SPA fallback for every non-`/api` path). There's one origin, so CORS doesn't matter in prod. Health check: `GET /api/health`.
+Backend environment: `DATABASE_URL` (required), `PORT` (8000), `EPHEMERIS_PATH` (`data/de440s.bsp`), `ALLOWED_ORIGINS` (comma-separated CORS origins, default `*`), `NOMINATIM_USER_AGENT`.
+
+**Production:**
+
+- **Frontend** → Cloudflare Worker `astra-mvp` (`frontend/wrangler.jsonc`, SPA fallback). `frontend/.env.production` sets `VITE_API_BASE_URL`. Deploy: `cd frontend && npm run build && npx wrangler deploy`. URL: https://astra-mvp.joshanjohn2003.workers.dev
+- **API** → https://astra-api.146-190-116-175.sslip.io. The `astra-api` container runs on the BackEnd droplet (146.190.116.175), bound to 127.0.0.1:8090, behind nginx (`/etc/nginx/sites-available/astra-api`, Let's Encrypt via certbot). Deploy: `backend/deploy/deploy-backend.sh`. Secrets live only on the droplet in `/etc/astra/api.env` (root, 0600).
+- **Database** → the `astra` database and role on `moving_postgres` (JESLIFE-database droplet, 164.92.75.112), reached over TLS (`sslmode=require`). The schema is created on startup.
+- CORS allows only the Worker origin. Health check: `GET /api/health` (also pings the DB).
 
 ## 4. Routes
 
@@ -60,7 +67,7 @@ cd backend && pytest
 | `/report` | `ReportDeliveryPage` | `frontend/src/data/reportData.ts` (mock) |
 | `*` | → redirect to `/` | |
 
-## 5. Backend API (`/api`, `controllers/kundaliController.py`)
+## 5. Backend API (`/api`, `backend/internal/httpapi/router.go`)
 
 | Method | Path | Purpose |
 |---|---|---|
@@ -72,44 +79,46 @@ cd backend && pytest
 | GET / PUT / DELETE | `/kundali/{id}` | Read / recalculate / delete |
 | GET | `/kundali/{id}/charts` · `/dasha` · `/interpretations` | Slices of a saved payload |
 | GET | `/kundali/{id}/transits?transitDate=YYYY-MM-DD` | Gochar for a given date |
-| GET | `/kundali/{id}/download-pdf` | Typst-rendered A4 PDF |
+| GET | `/kundali/{id}/download-pdf` | A4 PDF report (`internal/pdf`) |
 
-Request schema: `BirthInputRequest` in `backend/models/kundaliModels.py`. The options are ayanamsa `lahiri|raman|kp|faganBradley`, house system `wholeSign|equal|sripati|placidus`, nodes `mean|true` and chart style `north|south|east`. The frontend mirror lives in `frontend/src/types/kundaliTypes.ts`, and **the two must be changed together**.
+Request schema: `BirthInput` in `backend/internal/engine/types.go`, validated in `internal/httpapi/validate.go` (422 errors in FastAPI's `detail` format). The options are ayanamsa `lahiri|raman|kp|faganBradley`, house system `wholeSign|equal|sripati|placidus`, nodes `mean|true` and chart style `north|south|east`. The frontend mirror lives in `frontend/src/types/kundaliTypes.ts`, and **the two must be changed together**.
 
 ## 6. Kundali calculation pipeline
 
-`KundaliOrchestratorService.generateKundali` runs these steps in order:
+`Orchestrator.Generate` (`backend/internal/engine/orchestrator.go`) runs these steps in order:
 
-1. Timezone → UTC (`timezoneService`)
-2. Skyfield time + Julian days (`ephemerisService`)
+1. Timezone → UTC (`internal/geo/timezone.go`)
+2. Time scales + Julian days (`internal/astro`)
 3. Sidereal ayanamsa offset
-4. Angles: Lagna/Asc, Desc, MC, IC (`lagnaService`)
-5. 12 house cusps (`houseService`)
-6. 9 grahas + Uranus/Neptune/Pluto (`planetaryService`)
-7. 14 divisional charts D1–D60 (`divisionalChartService`)
-8. 120-year Vimshottari dasha to pratyantardasha level (`dashaService`, from the Moon's nakshatra)
+4. Angles: Lagna/Asc, Desc, MC, IC (`lagna.go`)
+5. 12 house cusps (`house.go`)
+6. 9 grahas + Uranus/Neptune/Pluto (`planetary.go`)
+7. 14 divisional charts D1–D60 (`divisional.go`)
+8. 120-year Vimshottari dasha to pratyantardasha level (`dasha.go`, from the Moon's nakshatra)
 9. Yogas + doshas
 10. Shadbala + Ashtakavarga
 11. Gochar transits
-12. Interpretations, then saved to SQLite as `payloadJson` with `engineVersion` (`1.0.0-jpl-de440s`)
+12. Interpretations, then saved to PostgreSQL (`kundali_records.payload`) with `engineVersion` (`1.0.0-jpl-de440s`)
 
-All services are plain classes wired up by hand in `backend/main.py:createApplication()`. There's no DI framework.
+Everything is wired up by hand in `backend/cmd/server/main.go`. There's no DI framework. The JSON payload is byte-for-byte compatible with the old Python engine: key order, rounding and string formats all match.
 
 ## 7. Conventions
 
-- **camelCase everywhere, Python included** (files, functions, variables, DB columns). Keep to it.
+- **camelCase in the API and frontend** (JSON keys, TS files and variables). Go code follows Go naming; SQL columns are snake_case.
 - Frontend is organised by feature: `frontend/src/features/<feature>/view/{pages,components}/`. Shared code goes in `frontend/src/components/{layout,ui}`.
 - Every page is wrapped in `<PageShell>` and calls `usePageMetadata({title, description})` for SEO.
-- Backend layering: controller (HTTP only) → orchestrator → single-purpose services. Constants live in `backend/core/constants.py`.
-- Generated files aren't committed: `frontend/dist/`, `*.db`, `.pytest_cache/` are gitignored. `de440s.bsp` **is** required at runtime (the engine raises an error if it's missing).
+- Backend layering: `httpapi` (HTTP only) → `engine.Orchestrator` → single-purpose calculation files in `internal/engine`. Constants live in `internal/engine/constants.go`. Astronomy is in `internal/astro`; time zones and places in `internal/geo`.
+- Generated files aren't committed: `frontend/dist/` is gitignored. `de440s.bsp` **is** required at runtime and is baked into the Docker image. The data tables in `internal/astro` and `internal/geo/zones_gen.go` are generated by `backend/scripts/*.py`, which need Python + Skyfield. Those scripts are dev-only.
 
 ## 8. Known gaps / open decisions
 
 - Report storefront (catalog, intake, tracking, report) has no backend: no orders table, payments or email/WhatsApp delivery.
 - Docket references are random client-side strings (`AST-20261219-####`).
 - No auth. Kundalis default to `userId = "guest-user"`, so every visitor sees the same saved list.
-- CORS is `allow_origins=["*"]` with credentials. Tighten it before adding auth.
-- Render free tier: the SQLite file is ephemeral, so saved charts are lost on redeploy or spin-down.
+- The API host uses a free `sslip.io` name. Move it to your own domain (DNS A record → 146.190.116.175, `certbot --nginx -d <host>`, then update `frontend/.env.production`).
+- Time-zone detection for manually typed coordinates depends on Nominatim. If that is down, the API asks the user to pick a place or a time zone rather than guessing.
+- PDF uses Latin-only core fonts: non-Latin characters in names print as `?`.
+- The frontend loads Google Fonts that are SIL OFL-1.1, not MIT/Apache.
 - `/report` shows hard-coded sample charts and isn't yet linked to a generated kundali.
 - Language selector stores the preference but no UI strings are translated yet.
 

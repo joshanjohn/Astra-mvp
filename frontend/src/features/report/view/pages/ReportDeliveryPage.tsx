@@ -27,7 +27,7 @@ export function ReportDeliveryPage() {
   usePageMetadata({
     title: 'Your Career & Business Vedic Report | Astra Report Vault',
     description:
-      'View your verified 12-page Parashara Vedic Kundli ledger with interactive D-1 Rashi and D-10 Dashamsha charts and Vimshottari Dasha analysis.',
+      'View your 12-page Vedic Kundli report with interactive D-1 Rashi and D-10 Dashamsha charts and Vimshottari Dasha analysis.',
   });
 
   const { docketReference } = useAstraOrder();

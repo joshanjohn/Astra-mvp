@@ -27,7 +27,7 @@ export function PlanetaryTable({ planets }: PlanetaryTableProps) {
             <th scope="col" className="py-2.5 px-3">Degree</th>
             <th scope="col" className="py-2.5 px-3">House</th>
             <th scope="col" className="py-2.5 px-3">Nakshatra &amp; Pada</th>
-            <th scope="col" className="py-2.5 px-3">Speed (°/d)</th>
+            <th scope="col" className="py-2.5 px-3">Motion</th>
             <th scope="col" className="py-2.5 px-3">Status &amp; Dignity</th>
           </tr>
         </thead>
@@ -51,7 +51,7 @@ export function PlanetaryTable({ planets }: PlanetaryTableProps) {
                 {p.nakshatra.name} (Pada {p.nakshatra.pada})
               </td>
               <td className="py-2.5 px-3 font-mono">
-                {p.speed.toFixed(4)} {p.isRetrograde ? '(R)' : '(D)'}
+                {p.isRetrograde ? 'Retrograde' : 'Direct'}
               </td>
               <td className="py-2.5 px-3">
                 <span className="inline-flex flex-wrap items-center gap-1.5">

@@ -19,13 +19,13 @@ import { KundaliDashboard } from '../components/KundaliDashboard';
 import { SavedKundalisPanel } from '../components/SavedKundalisPanel';
 
 /**
- * Complete Vedic Kundali Generator page powered by NASA JPL DE440s ephemeris and Typst PDF output.
+ * Complete Vedic Kundali Generator page. Calculations come from the Astra API (FreeAstroAPI behind it).
  */
 export function KundaliGeneratorPage() {
   usePageMetadata({
-    title: 'Vedic Kundali Generator & Ephemeris Engine | Astra Jyotish',
+    title: 'Vedic Kundali Generator | Astra Jyotish',
     description:
-      'Generate a complete Vedic Kundali with NASA JPL ephemeris calculations, D1–D60 charts, Vimshottari Dasha, Yogas, Doshas, Shadbala, Ashtakavarga, Gochar transits, and downloadable A4 vector PDF reports.',
+      'Generate a complete Vedic Kundali with D1–D60 divisional charts, KP system, Dasha insights, a personal daily forecast, Vimshottari Dasha, Yogas, Doshas, Shadbala, Ashtakavarga, Gochar transits, and downloadable A4 vector PDF reports.',
   });
 
   const [kundali, setKundali] = useState<KundaliResponse | null>(null);
@@ -112,9 +112,6 @@ export function KundaliGeneratorPage() {
       <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin py-space-md md:py-space-xl space-y-space-lg">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span className="font-scripture text-label-sm text-primary tracking-widest">
-              ॥ ग्रहगणित एवं जातक चक्र ॥
-            </span>
             <h1 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-secondary">
               Vedic Kundali Generator
             </h1>

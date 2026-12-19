@@ -24,7 +24,7 @@ export function DeliveryHeroHeader() {
         <div className="lg:col-span-8 space-y-space-sm">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm uppercase tracking-widest">
             <MaterialIcon name="auto_awesome" className="text-[14px]" />
-            Executive Astrological Ledger
+            Sample Report
           </div>
 
           <h1 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface leading-tight">
@@ -32,15 +32,13 @@ export function DeliveryHeroHeader() {
           </h1>
 
           <p className="font-body-md md:font-body-lg text-body-md md:text-body-lg text-text-muted max-w-3xl leading-relaxed">
-            Meticulously analyzed using the Parashara Vedic system, transit matrices (
-            <span className="italic font-title-lg text-on-surface">Gochara</span>), and Vimshottari
-            Dasha calculations calibrated to micro-arcsecond coordinates.
+            Prepared using the Parashara system, current planetary transits and Vimshottari Dasha.
           </p>
 
           <div className="pt-2 flex flex-wrap items-center gap-4 text-text-muted font-body-sm text-body-sm">
             <span className="inline-flex items-center gap-1">
               <MaterialIcon name="description" className="text-[16px] text-primary" />
-              12 Folio Pages
+              12 Pages
             </span>
             <span className="inline-flex items-center gap-1">
               <MaterialIcon name="analytics" className="text-[16px] text-primary" />
@@ -65,19 +63,19 @@ export function DeliveryHeroHeader() {
                   name="download"
                   className="text-[20px] transition-transform group-hover:-translate-y-0.5"
                 />
-                <span>Download Official PDF (8.4 MB)</span>
+                <span>Download PDF</span>
               </>
             )}
             {downloadState === 'preparing' && (
               <>
                 <MaterialIcon name="sync" className="animate-spin text-[20px]" />
-                <span>Preparing Decrypted PDF...</span>
+                <span>Preparing PDF...</span>
               </>
             )}
             {downloadState === 'ready' && (
               <>
                 <MaterialIcon name="check_circle" className="text-[20px]" />
-                <span>Initiating Stream (8.4 MB)</span>
+                <span>Download started</span>
               </>
             )}
           </button>
@@ -90,11 +88,6 @@ export function DeliveryHeroHeader() {
             <MaterialIcon name="chrome_reader_mode" className="text-[18px]" />
             <span>Read Online / Print View</span>
           </button>
-
-          <p className="text-center font-label-sm text-label-sm text-text-muted">
-            Digital Watermark Hash:{' '}
-            <code className="font-mono text-[10px] text-secondary">0x7F9B...441A</code>
-          </p>
         </div>
       </div>
     </section>

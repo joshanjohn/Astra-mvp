@@ -21,7 +21,7 @@ export function SlaCountdownCard() {
 
   return (
     <section
-      aria-label="Delivery SLA status"
+      aria-label="Delivery status"
       className="rounded-xl bg-surface-container-lowest p-space-lg shadow-md relative overflow-hidden border border-border-sand/40"
     >
       <div className="flex flex-col sm:flex-row items-center justify-between gap-space-lg">
@@ -70,15 +70,12 @@ export function SlaCountdownCard() {
             <div className="flex items-center gap-1.5 text-primary">
               <MaterialIcon name="schedule" className="text-[18px]" />
               <span className="font-label-sm text-label-sm font-semibold uppercase tracking-wider">
-                Target Delivery SLA
+                Expected delivery
               </span>
             </div>
             <h2 className="font-headline-md text-headline-md text-on-surface">
               Today by 6:45 PM IST
             </h2>
-            <p className="font-body-sm text-body-sm text-text-muted">
-              High-precision transit overlays undergoing final manual synthesis.
-            </p>
           </div>
         </div>
 
@@ -90,9 +87,6 @@ export function SlaCountdownCard() {
           <div className="font-title-lg text-title-lg font-mono text-primary font-bold tracking-tight">
             {formatRemainingTime(secondsRemaining)}
           </div>
-          <span className="font-label-sm text-label-sm text-status-success block mt-1">
-            Guaranteed Delivery Window
-          </span>
         </div>
       </div>
     </section>

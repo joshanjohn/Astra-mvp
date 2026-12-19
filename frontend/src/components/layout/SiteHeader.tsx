@@ -19,6 +19,7 @@ const LANGUAGE_OPTIONS: Array<{ code: SupportedLanguage; fullLabel: string; shor
 const DESKTOP_NAV_ITEMS = [
   { to: '/', label: 'Reports', end: true },
   { to: '/kundali', label: 'Kundali Generator', end: false },
+  { to: '/matching', label: 'Matching', end: false },
   { to: '/order', label: 'Birth Intake', end: false },
   { to: '/orders/tracking', label: 'Order Tracking', end: false },
   { to: '/report', label: 'Report Vault', end: false },
@@ -94,13 +95,6 @@ export function SiteHeader({ mobileTitle, showBackButton = false }: SiteHeaderPr
                 </button>
               );
             })}
-          </div>
-
-          <div className="hidden 2xl:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-low text-text-muted whitespace-nowrap">
-            <MaterialIcon name="verified_user" className="text-[16px] text-status-success" />
-            <span className="font-label-sm text-label-sm tracking-wide uppercase">
-              DPDP Compliant &amp; Verified
-            </span>
           </div>
 
           <Link

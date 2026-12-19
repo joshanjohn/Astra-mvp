@@ -23,9 +23,6 @@ export function FeaturedTalapatraCard({ product, onSelect }: FeaturedTalapatraCa
           {product.editionLabel}
         </span>
         <div className="flex items-baseline gap-1.5">
-          <span className="line-through text-[#6E5239] font-body-sm text-body-sm">
-            ₹{product.originalPrice}
-          </span>
           <span className="font-headline-sm md:font-headline-md text-headline-sm md:text-headline-md font-bold text-[#8B261D]">
             ₹{product.price}
           </span>
@@ -61,9 +58,8 @@ export function FeaturedTalapatraCard({ product, onSelect }: FeaturedTalapatraCa
         <div className="flex items-center gap-4 text-[#5C4028] font-label-sm text-label-sm">
           <span className="flex items-center gap-1">
             <MaterialIcon name="check_circle" className="text-[15px] text-[#8B261D]" />
-            Acharya Seal + Email
+            PDF report by email
           </span>
-          <span className="font-semibold text-[#3B2616]">{product.slaLabel}</span>
         </div>
 
         <button
