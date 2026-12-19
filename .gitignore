@@ -1,0 +1,18 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Python artifacts & local databases
+__pycache__/
+*.py[cod]
+.pytest_cache/
+backend/data/*.db
+backend/data/*.sqlite
+
+# Environment & local tools
+.env
+.env.*
+.dev.vars
+.playwright-mcp/
+.DS_Store
