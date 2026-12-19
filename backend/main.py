@@ -83,8 +83,8 @@ def createApplication() -> FastAPI:
     controller = KundaliController(orchestrator, locationService, timezoneService)
     app.include_router(controller.router)
 
-    # Serve built React SPA when dist/ is present (production single-service hosting)
-    distDir = Path(__file__).resolve().parent.parent / "dist"
+    # Serve built React SPA when frontend/dist/ is present (production single-service hosting)
+    distDir = Path(__file__).resolve().parent.parent / "frontend" / "dist"
     if distDir.is_dir():
         assetsDir = distDir / "assets"
         imagesDir = distDir / "images"
