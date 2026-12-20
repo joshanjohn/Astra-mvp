@@ -39,9 +39,11 @@ export function TransitDashboard({ kundaliId, initialTransits }: TransitDashboar
             <h3 className="font-title-lg text-title-lg text-on-surface">
               Gochar (Transit) Date Selector
             </h3>
-            <span className="font-mono text-label-sm text-text-muted">
-              Ayanamsa: {transits.ayanamsaDeg.toFixed(4)}°
-            </span>
+            {transits.ayanamsaDeg ? (
+              <span className="font-mono text-label-sm text-text-muted">
+                Ayanamsa: {transits.ayanamsaDeg.toFixed(4)}°
+              </span>
+            ) : null}
           </div>
 
           <div className="flex items-end gap-2">

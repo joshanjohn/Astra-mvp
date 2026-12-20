@@ -1,3 +1,4 @@
+import { ZodiacWheel } from '../../../../components/sacred/ZodiacWheel';
 import { useEffect, useState } from 'react';
 
 import { PageShell } from '../../../../components/layout/PageShell';
@@ -14,19 +15,16 @@ import {
   SavedKundaliSummary,
 } from '../../../../types/kundaliTypes';
 import { usePageMetadata } from '../../../../utils/seoHelper';
+import { routeMeta } from '../../../../seo/routes';
 import { BirthDetailsForm } from '../components/BirthDetailsForm';
 import { KundaliDashboard } from '../components/KundaliDashboard';
 import { SavedKundalisPanel } from '../components/SavedKundalisPanel';
 
 /**
- * Complete Vedic Kundali Generator page powered by NASA JPL DE440s ephemeris and Typst PDF output.
+ * Complete Vedic Kundali Generator page. Calculations come from the Astra API (FreeAstroAPI behind it).
  */
 export function KundaliGeneratorPage() {
-  usePageMetadata({
-    title: 'Vedic Kundali Generator & Ephemeris Engine | Astra Jyotish',
-    description:
-      'Generate a complete Vedic Kundali with NASA JPL ephemeris calculations, D1–D60 charts, Vimshottari Dasha, Yogas, Doshas, Shadbala, Ashtakavarga, Gochar transits, and downloadable A4 vector PDF reports.',
-  });
+  usePageMetadata(routeMeta('/kundali'));
 
   const [kundali, setKundali] = useState<KundaliResponse | null>(null);
   const [savedRecords, setSavedRecords] = useState<SavedKundaliSummary[]>([]);
@@ -111,10 +109,8 @@ export function KundaliGeneratorPage() {
     <PageShell mobileHeaderTitle="Kundali Generator">
       <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin py-space-md md:py-space-xl space-y-space-lg">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <span className="font-scripture text-label-sm text-primary tracking-widest">
-              ॥ ग्रहगणित एवं जातक चक्र ॥
-            </span>
+          <div className="flex items-center gap-space-md">
+            <ZodiacWheel compact className="w-14 h-14 md:w-20 md:h-20 text-primary shrink-0" />
             <h1 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-secondary">
               Vedic Kundali Generator
             </h1>

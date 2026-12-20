@@ -249,9 +249,9 @@ export const REPORT_EXCERPTS: ReportExcerpt[] = [
 ];
 
 export const RATING_LABELS = [
-  '1.0 of 5 - Unsatisfactory Clarity',
-  '2.0 of 5 - Moderate Resonance',
-  '3.0 of 5 - Sound Traditional Findings',
-  '4.0 of 5 - Highly Accurate Analysis',
-  '5.0 of 5 - Exceptional Scholarly Rigor',
+  '1.0 of 5 - Poor',
+  '2.0 of 5 - Fair',
+  '3.0 of 5 - Good',
+  '4.0 of 5 - Very good',
+  '5.0 of 5 - Excellent',
 ];

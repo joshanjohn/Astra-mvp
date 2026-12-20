@@ -1,6 +1,7 @@
 import { PageShell } from '../../../../components/layout/PageShell';
 import { useAstraOrder } from '../../../../context/AstraOrderContext';
 import { usePageMetadata } from '../../../../utils/seoHelper';
+import { routeMeta } from '../../../../seo/routes';
 import { AssistanceAndAssurance } from '../components/AssistanceAndAssurance';
 import { ConsultationDocketCard } from '../components/ConsultationDocketCard';
 import { DirectCallUpsellCard } from '../components/DirectCallUpsellCard';
@@ -12,11 +13,7 @@ import { SlaCountdownCard } from '../components/SlaCountdownCard';
  * Screen 03: Order Tracking & SLA Pipeline.
  */
 export function OrderTrackingPage() {
-  usePageMetadata({
-    title: 'Order Confirmed & Live SLA Tracking | Astra Vedic Jyotish',
-    description:
-      'Track your human-reviewed Vedic horoscope order across all 4 Parashari verification milestones and view your delivery countdown.',
-  });
+  usePageMetadata(routeMeta('/orders/tracking'));
 
   const { orderIntake, docketReference } = useAstraOrder();
 

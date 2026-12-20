@@ -32,7 +32,7 @@ export function PageShell({
         id="main-content"
         tabIndex={-1}
         className={`flex-1 relative z-10 w-full pt-16 md:pt-20 bg-transparent ${
-          hideBottomNav ? 'pb-32 md:pb-12' : 'pb-24 md:pb-0'
+          hideBottomNav ? 'pb-32 md:pb-12' : 'pb-24 lg:pb-0'
         }`}
       >
         {children}

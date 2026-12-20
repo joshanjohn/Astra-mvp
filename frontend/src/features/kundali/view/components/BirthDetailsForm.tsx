@@ -71,15 +71,21 @@ export function BirthDetailsForm({
   // Live historical timezone & UTC conversion preview whenever date/time/coordinates/override change
   useEffect(() => {
     if (!form.birthDate || !form.birthTime) return;
-    if (Number.isNaN(form.latitude) || Number.isNaN(form.longitude)) return;
+    if (form.latitude == null || form.longitude == null) {
+      setTzPreview(null);
+      setTzError(null);
+      return;
+    }
+    const latitude = form.latitude;
+    const longitude = form.longitude;
 
     const timer = window.setTimeout(async () => {
       try {
         const res = await previewTimezoneApi({
           birthDate: form.birthDate,
           birthTime: form.birthTime,
-          latitude: form.latitude,
-          longitude: form.longitude,
+          latitude,
+          longitude,
           timezoneOverride: form.timezoneOverride || undefined,
         });
         setTzPreview(res);
@@ -128,6 +134,7 @@ export function BirthDetailsForm({
       !form.birthTime ||
       !form.city.trim() ||
       !form.country.trim() ||
+      (form.latitude == null) !== (form.longitude == null) ||
       tzError
     ) {
       const firstInvalid = e.currentTarget.querySelector<HTMLElement>(
@@ -155,9 +162,6 @@ export function BirthDetailsForm({
     >
       <div className="flex flex-wrap items-center justify-between gap-3 pb-space-sm border-b border-surface-container">
         <div>
-          <span className="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">
-            NASA JPL DE440s • Historical IANA Tzdata
-          </span>
           <h2 className="font-headline-md text-headline-md text-on-surface">
             {editingId ? 'Edit Birth Details & Recalculate Kundali' : 'Enter Birth Coordinates'}
           </h2>
@@ -318,7 +322,7 @@ export function BirthDetailsForm({
             type="text"
             required
             value={form.city}
-            onChange={(e) => setForm((p) => ({ ...p, city: e.target.value }))}
+            onChange={(e) => setForm((p) => ({ ...p, city: e.target.value, latitude: undefined, longitude: undefined, timezoneOverride: '' }))}
             className="h-11 px-3 rounded-lg bg-surface-container-low border border-border-sand text-body-sm"
           />
         </div>
@@ -331,7 +335,7 @@ export function BirthDetailsForm({
             id="kundali-state"
             type="text"
             value={form.state}
-            onChange={(e) => setForm((p) => ({ ...p, state: e.target.value }))}
+            onChange={(e) => setForm((p) => ({ ...p, state: e.target.value, latitude: undefined, longitude: undefined, timezoneOverride: '' }))}
             className="h-11 px-3 rounded-lg bg-surface-container-low border border-border-sand text-body-sm"
           />
         </div>
@@ -345,14 +349,14 @@ export function BirthDetailsForm({
             type="text"
             required
             value={form.country}
-            onChange={(e) => setForm((p) => ({ ...p, country: e.target.value }))}
+            onChange={(e) => setForm((p) => ({ ...p, country: e.target.value, latitude: undefined, longitude: undefined, timezoneOverride: '' }))}
             className="h-11 px-3 rounded-lg bg-surface-container-low border border-border-sand text-body-sm"
           />
         </div>
 
         <div className="flex flex-col gap-1">
           <label htmlFor="kundali-lat" className="font-label-sm text-label-sm text-text-muted">
-            Latitude (°N)
+            Latitude (optional)
           </label>
           <input
             id="kundali-lat"
@@ -360,10 +364,14 @@ export function BirthDetailsForm({
             step="0.0001"
             min={-90}
             max={90}
-            required
-            value={form.latitude}
+            placeholder="Found from city"
+            value={form.latitude ?? ''}
             onChange={(e) =>
-              setForm((p) => ({ ...p, latitude: parseFloat(e.target.value) || 0, timezoneOverride: '' }))
+              setForm((p) => ({
+                ...p,
+                latitude: Number.isFinite(parseFloat(e.target.value)) ? parseFloat(e.target.value) : undefined,
+                timezoneOverride: '',
+              }))
             }
             className="h-11 px-3 rounded-lg bg-surface-container-low border border-border-sand text-body-sm font-mono"
           />
@@ -371,7 +379,7 @@ export function BirthDetailsForm({
 
         <div className="flex flex-col gap-1">
           <label htmlFor="kundali-lon" className="font-label-sm text-label-sm text-text-muted">
-            Longitude (°E)
+            Longitude (optional)
           </label>
           <input
             id="kundali-lon"
@@ -379,10 +387,14 @@ export function BirthDetailsForm({
             step="0.0001"
             min={-180}
             max={180}
-            required
-            value={form.longitude}
+            placeholder="Found from city"
+            value={form.longitude ?? ''}
             onChange={(e) =>
-              setForm((p) => ({ ...p, longitude: parseFloat(e.target.value) || 0, timezoneOverride: '' }))
+              setForm((p) => ({
+                ...p,
+                longitude: Number.isFinite(parseFloat(e.target.value)) ? parseFloat(e.target.value) : undefined,
+                timezoneOverride: '',
+              }))
             }
             className="h-11 px-3 rounded-lg bg-surface-container-low border border-border-sand text-body-sm font-mono"
           />
@@ -421,6 +433,17 @@ export function BirthDetailsForm({
             UTC: {tzPreview.utcIso}
           </div>
         </div>
+      )}
+
+      {(form.latitude == null || form.longitude == null) && (
+        <p className="flex items-center gap-1.5 text-text-muted font-label-md text-label-md">
+          <MaterialIcon name="info" className="text-[18px]" />
+          <span>
+            {form.latitude == null && form.longitude == null
+              ? `Latitude and longitude will be looked up from ${[form.city, form.country].filter(Boolean).join(', ') || 'the city'} when you generate.`
+              : 'Enter both latitude and longitude, or clear both to look them up from the city.'}
+          </span>
+        </p>
       )}
 
       {tzError && (
@@ -527,7 +550,7 @@ export function BirthDetailsForm({
           {isSubmitting ? (
             <>
               <MaterialIcon name="sync" className="animate-spin text-[20px]" />
-              <span>Computing Ephemeris...</span>
+              <span>Calculating Kundali...</span>
             </>
           ) : (
             <>

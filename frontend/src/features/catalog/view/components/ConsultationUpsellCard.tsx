@@ -12,10 +12,6 @@ export function ConsultationUpsellCard() {
           <span className="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-fixed font-label-sm text-label-sm font-semibold uppercase tracking-wider">
             LIVE AUDIO / VIDEO
           </span>
-          <div className="flex items-center gap-1 text-gold-hairline font-label-sm text-label-sm">
-            <MaterialIcon name="verified" filled className="text-[16px]" />
-            <span>Vetted Acharyas</span>
-          </div>
         </div>
 
         <div className="flex flex-col gap-1">
@@ -23,17 +19,13 @@ export function ConsultationUpsellCard() {
             1-on-1 Astrologer Consultation
           </h3>
           <p className="font-body-sm text-body-sm text-on-secondary/85">
-            60-minute confidential consultation with senior Vedic scholars. Ask direct life
-            queries, remedies, and chart rectifications.
+            A 60-minute one-to-one session with an astrologer to talk through your chart and questions.
           </p>
         </div>
       </div>
 
       <div className="flex items-center justify-between pt-2 relative z-10">
         <div className="flex flex-col">
-          <span className="font-label-sm text-label-sm text-on-secondary/75">
-            Special Introduction
-          </span>
           <span className="font-headline-sm text-headline-sm font-bold text-on-secondary">
             ₹499{' '}
             <span className="font-body-sm text-body-sm font-normal text-on-secondary/70">

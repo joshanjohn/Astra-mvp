@@ -28,7 +28,7 @@ export function SavedKundalisPanel({
           Saved Kundali Records ({records.length})
         </h2>
         <span className="font-label-sm text-label-sm text-text-muted">
-          Persisted in local SQLite vault
+          Saved on the Astra server
         </span>
       </div>
 

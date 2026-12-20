@@ -13,7 +13,7 @@ export function AssistanceAndAssurance() {
               Need immediate assistance?
             </h3>
             <p className="font-body-sm text-body-sm text-text-muted">
-              Birth detail corrections or urgent queries handled 24/7.
+              Contact us to correct birth details or ask about your order.
             </p>
           </div>
         </div>
@@ -26,19 +26,6 @@ export function AssistanceAndAssurance() {
           <MaterialIcon name="chat" className="text-[18px] text-status-success" />
           <span>WhatsApp Desk</span>
         </a>
-      </div>
-
-      <div className="p-space-md rounded-lg bg-surface-container-low text-text-muted space-y-1 text-center border border-border-sand/40">
-        <div className="flex items-center justify-center gap-1.5 text-primary">
-          <MaterialIcon name="verified_user" className="text-[16px]" />
-          <span className="font-label-sm text-label-sm font-semibold uppercase tracking-wider">
-            Astra Rigor Guarantee
-          </span>
-        </div>
-        <p className="font-body-sm text-body-sm leading-relaxed">
-          All charts are hand-rectified against the Chitrapaksha (Lahiri) Ayanamsha. No generic
-          AI horoscope generation.
-        </p>
       </div>
     </div>
   );

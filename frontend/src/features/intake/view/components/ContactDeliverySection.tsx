@@ -1,5 +1,3 @@
-import { Link } from 'react-router-dom';
-
 import { MaterialIcon } from '../../../../components/ui/MaterialIcon';
 
 interface ContactDeliverySectionProps {
@@ -56,7 +54,7 @@ export function ContactDeliverySection({
         </label>
         <p id="email-hint" className="font-label-sm text-label-sm text-text-muted flex items-center gap-1">
           <MaterialIcon name="lock" className="text-[14px] text-status-success" />
-          <span>Encrypted &amp; used solely for private PDF report delivery (e.g. you@example.com)</span>
+          <span>Used only to send your report</span>
         </p>
         <div className="relative flex items-center">
           <input
@@ -174,13 +172,9 @@ export function ContactDeliverySection({
           />
           <span className="font-body-sm text-body-sm text-on-surface-variant leading-snug">
             I agree to the{' '}
-            <Link to="/" className="text-primary underline">
-              Terms of Service
-            </Link>
+            Terms of Service
             ,{' '}
-            <Link to="/" className="text-primary underline">
-              Privacy Policy
-            </Link>
+            Privacy Policy
             , and understand this report is prepared for astrological guidance and personal
             contemplation.
           </span>

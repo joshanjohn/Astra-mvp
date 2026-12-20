@@ -10,14 +10,8 @@ export function CatalogReportCard({ product, onSelect }: CatalogReportCardProps)
   return (
     <article className="bg-surface-card rounded-xl p-space-lg shadow-sm flex flex-col justify-between gap-space-sm relative border border-border-sand/40 hover:shadow-md transition-shadow">
       <div className="flex flex-col gap-space-sm">
-        <div className="flex items-center justify-between">
-          <span className="px-2 py-0.5 bg-secondary-container text-on-secondary-fixed font-label-sm text-label-sm rounded-full font-semibold">
-            {product.discountBadge}
-          </span>
+        <div className="flex items-center justify-end">
           <div className="flex items-baseline gap-1.5">
-            <span className="line-through text-text-muted font-body-sm text-body-sm">
-              ₹{product.originalPrice}
-            </span>
             <span className="font-headline-sm text-headline-sm font-bold text-primary">
               ₹{product.price}
             </span>

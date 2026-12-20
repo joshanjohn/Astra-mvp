@@ -215,3 +215,27 @@
     padding-top: 0 !important;
   }
 }
+
+/* Sideways-scrolling rows (sign picker, period tabs, tool pills): swipe, no bar. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Build-time page summary (scripts/prerender.ts): readable for the instant before the app takes over. */
+.prerender {
+  max-width: 70ch;
+  margin: 7rem auto 4rem;
+  padding: 0 1.25rem;
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: #3b2f26;
+}
+.prerender h1 { font-size: 2.25rem; line-height: 1.15; margin-bottom: 0.75rem; color: #4a607a; }
+.prerender h2 { font-size: 1.5rem; margin: 2rem 0 0.5rem; color: #4a607a; }
+.prerender h3 { font-size: 1.15rem; margin: 1.25rem 0 0.25rem; }
+.prerender ul { list-style: disc; padding-left: 1.25rem; }
+.prerender a { color: #944600; text-decoration: underline; }

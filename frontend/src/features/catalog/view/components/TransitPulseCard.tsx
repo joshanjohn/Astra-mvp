@@ -29,9 +29,6 @@ export function TransitPulseCard() {
               ₹365
               <span className="font-body-sm text-body-sm font-normal text-text-muted">/year</span>
             </span>
-            <span className="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-primary font-semibold">
-              Just ₹1/day
-            </span>
           </div>
 
           <button

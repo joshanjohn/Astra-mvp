@@ -1,5 +1,8 @@
 import { useState } from 'react';
 
+import { ApiNotice } from '../../../../components/vedic/ApiNotice';
+import { downloadVisualChartApi } from '../../../../services/vedicApiService';
+
 import {
   ChartStyleChoice,
   KundaliResponse,
@@ -15,6 +18,10 @@ import { PlanetaryTable } from './PlanetaryTable';
 import { ShadbalaPanel } from './ShadbalaPanel';
 import { TransitDashboard } from './TransitDashboard';
 import { YogaAnalysis } from './YogaAnalysis';
+import { DailyForecastPanel } from './insights/DailyForecastPanel';
+import { DashaInsightsPanel } from './insights/DashaInsightsPanel';
+import { GocharTimelinePanel } from './insights/GocharTimelinePanel';
+import { KpSystemPanel } from './insights/KpSystemPanel';
 
 interface KundaliDashboardProps {
   kundali: KundaliResponse;
@@ -27,39 +34,38 @@ type DashboardTabId =
   | 'planets'
   | 'nakshatra'
   | 'dasha'
+  | 'dashaInsights'
+  | 'daily'
+  | 'kp'
   | 'yogas'
   | 'strength'
   | 'transits'
   | 'interpretations';
 
-const DASHBOARD_TABS: Array<{ id: DashboardTabId; label: string }> = [
-  { id: 'overview', label: 'Overview & D1' },
-  { id: 'vargas', label: 'Divisional Charts (14)' },
-  { id: 'planets', label: 'Planets & Houses' },
-  { id: 'nakshatra', label: 'Nakshatras' },
-  { id: 'dasha', label: 'Vimshottari Dasha' },
-  { id: 'yogas', label: 'Yogas & Doshas' },
-  { id: 'strength', label: 'Shadbala & Ashtakavarga' },
-  { id: 'transits', label: 'Transits (Gochar)' },
-  { id: 'interpretations', label: 'Interpretations' },
-];
+const VARGA_ORDER = [1, 2, 3, 4, 7, 9, 10, 12, 16, 20, 24, 27, 30, 40, 45, 60];
 
-const VARGA_CODES = [
-  'D1',
-  'D2',
-  'D3',
-  'D4',
-  'D7',
-  'D9',
-  'D10',
-  'D12',
-  'D16',
-  'D20',
-  'D24',
-  'D27',
-  'D30',
-  'D60',
-];
+function vargaCodes(charts: KundaliResponse['divisionalCharts']): string[] {
+  return Object.keys(charts).sort(
+    (a, b) => VARGA_ORDER.indexOf(Number(a.slice(1))) - VARGA_ORDER.indexOf(Number(b.slice(1))),
+  );
+}
+
+function dashboardTabs(vargaCount: number): Array<{ id: DashboardTabId; label: string }> {
+  return [
+    { id: 'overview', label: 'Overview & D1' },
+    { id: 'daily', label: 'Today for You' },
+    { id: 'vargas', label: `Divisional Charts (${vargaCount})` },
+    { id: 'planets', label: 'Planets & Houses' },
+    { id: 'nakshatra', label: 'Nakshatras' },
+    { id: 'dasha', label: 'Vimshottari Dasha' },
+    { id: 'dashaInsights', label: 'Dasha Insights' },
+    { id: 'yogas', label: 'Yogas & Doshas' },
+    { id: 'strength', label: 'Shadbala & Ashtakavarga' },
+    { id: 'transits', label: 'Transits (Gochar)' },
+    { id: 'kp', label: 'KP System' },
+    { id: 'interpretations', label: 'Interpretations' },
+  ];
+}
 
 export function KundaliDashboard({ kundali, onEditClick }: KundaliDashboardProps) {
   const [activeTab, setActiveTab] = useState<DashboardTabId>('overview');
@@ -67,6 +73,25 @@ export function KundaliDashboard({ kundali, onEditClick }: KundaliDashboardProps
     kundali.birthDetails.chartStyle ?? 'north',
   );
   const [selectedVarga, setSelectedVarga] = useState<string>('D9');
+  const [svgError, setSvgError] = useState<unknown>(null);
+  const [svgBusy, setSvgBusy] = useState(false);
+
+  const varga = vargaCodes(kundali.divisionalCharts);
+  const tabs = dashboardTabs(varga.length);
+  const activeVarga = kundali.divisionalCharts[selectedVarga] ? selectedVarga : 'D1';
+  const bp = kundali.birthPanchang;
+
+  const downloadSvg = async () => {
+    setSvgBusy(true);
+    setSvgError(null);
+    try {
+      await downloadVisualChartApi(kundali.metadata.id, activeVarga, chartStyle, kundali.birthDetails.fullName);
+    } catch (err) {
+      setSvgError(err);
+    } finally {
+      setSvgBusy(false);
+    }
+  };
 
   const ov = kundali.interpretations.overview;
   const tz = kundali.timezoneConversion;
@@ -79,10 +104,8 @@ export function KundaliDashboard({ kundali, onEditClick }: KundaliDashboardProps
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <span className="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-bold uppercase">
-              {astro.ayanamsaLabel} ({astro.ayanamsaDegrees.toFixed(4)}°)
-            </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-surface-container text-secondary font-label-sm text-label-sm font-mono">
-              JD (UT): {astro.julianDayUt.toFixed(5)}
+              {astro.ayanamsaLabel}
+              {astro.ayanamsaDegrees ? ` (${astro.ayanamsaDegrees.toFixed(4)}°)` : ''}
             </span>
             <span className="px-2.5 py-0.5 rounded-full bg-surface-container text-text-muted font-label-sm text-label-sm">
               {astro.houseSystem} • {astro.nodeType} nodes
@@ -97,7 +120,7 @@ export function KundaliDashboard({ kundali, onEditClick }: KundaliDashboardProps
             Born {kundali.birthDetails.birthDate} at {kundali.birthDetails.birthTime} (
             {tz.timezoneName}, {tz.utcOffsetLabel}) • UTC: <code className="font-mono">{tz.utcIso}</code>{' '}
             • {kundali.birthDetails.city}, {kundali.birthDetails.country} (
-            {kundali.birthDetails.latitude.toFixed(4)}°, {kundali.birthDetails.longitude.toFixed(4)}°)
+            {(kundali.birthDetails.latitude ?? 0).toFixed(4)}°, {(kundali.birthDetails.longitude ?? 0).toFixed(4)}°)
           </p>
         </div>
 
@@ -146,7 +169,7 @@ export function KundaliDashboard({ kundali, onEditClick }: KundaliDashboardProps
         aria-label="Kundali analytical sections"
         className="flex overflow-x-auto gap-1 bg-surface-card p-1.5 rounded-xl shadow-sm border border-border-sand/60"
       >
-        {DASHBOARD_TABS.map((tab) => {
+        {tabs.map((tab) => {
           const isSelected = activeTab === tab.id;
           return (
             <button
@@ -194,7 +217,9 @@ export function KundaliDashboard({ kundali, onEditClick }: KundaliDashboardProps
                       kundali.angles.descendant,
                       kundali.angles.midheaven,
                       kundali.angles.imumCoeli,
-                    ].map((ang) => (
+                    ]
+                      .filter((ang): ang is NonNullable<typeof ang> => Boolean(ang))
+                      .map((ang) => (
                       <div key={ang.label} className="p-3 rounded-lg bg-surface-container-low">
                         <span className="font-label-sm text-label-sm uppercase text-text-muted block">
                           {ang.label}
@@ -209,6 +234,32 @@ export function KundaliDashboard({ kundali, onEditClick }: KundaliDashboardProps
                     ))}
                   </div>
                 </div>
+
+                {bp && (
+                  <div className="bg-surface-card rounded-xl p-space-lg shadow-sm border border-border-sand/60 space-y-3">
+                    <h3 className="font-title-lg text-title-lg text-on-surface">Panchang at Birth</h3>
+                    <dl className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                      {[
+                        ['Vara', bp.weekday],
+                        ['Tithi', `${bp.paksha} ${bp.tithi}`],
+                        ['Nakshatra', bp.nakshatra],
+                        ['Yoga', bp.yoga],
+                        ['Karana', bp.karana],
+                        ['Lunar month', bp.vikramSamvat ? `${bp.lunarMonth} (VS ${bp.vikramSamvat})` : bp.lunarMonth],
+                        ['Sunrise', bp.sunrise],
+                        ['Sunset', bp.sunset],
+                        ['Rahu Kalam', bp.rahuKalam],
+                      ]
+                        .filter(([, v]) => v && String(v).trim())
+                        .map(([k, v]) => (
+                          <div key={k} className="p-2.5 rounded-lg bg-surface-container-low">
+                            <dt className="font-label-sm text-label-sm uppercase text-text-muted">{k}</dt>
+                            <dd className="font-label-lg text-label-lg text-on-surface font-semibold">{v}</dd>
+                          </div>
+                        ))}
+                    </dl>
+                  </div>
+                )}
 
                 {/* D9 Navamsha Preview */}
                 <KundaliChartRenderer
@@ -228,13 +279,13 @@ export function KundaliDashboard({ kundali, onEditClick }: KundaliDashboardProps
             {/* Varga Selector & Style Switcher */}
             <div className="bg-surface-card rounded-xl p-space-md shadow-sm border border-border-sand/60 flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap gap-1.5">
-                {VARGA_CODES.map((code) => (
+                {varga.map((code) => (
                   <button
                     key={code}
                     type="button"
                     onClick={() => setSelectedVarga(code)}
                     className={`px-3 py-1.5 rounded-lg font-label-sm text-label-sm font-bold ${
-                      selectedVarga === code
+                      activeVarga === code
                         ? 'bg-primary text-on-primary'
                         : 'bg-surface-container-low text-on-surface hover:bg-surface-container'
                     }`}
@@ -259,13 +310,23 @@ export function KundaliDashboard({ kundali, onEditClick }: KundaliDashboardProps
                     {style}
                   </button>
                 ))}
+                <button
+                  type="button"
+                  onClick={downloadSvg}
+                  disabled={svgBusy}
+                  className="ml-1 px-3 py-1 rounded-lg bg-primary text-on-primary text-label-sm font-semibold inline-flex items-center gap-1 disabled:opacity-60"
+                >
+                  {svgBusy ? 'Preparing…' : `Download ${activeVarga} chart (SVG)`}
+                </button>
               </div>
             </div>
+
+            {svgError ? <ApiNotice error={svgError} /> : null}
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
               <div className="lg:col-span-6">
                 <KundaliChartRenderer
-                  chart={kundali.divisionalCharts[selectedVarga]}
+                  chart={kundali.divisionalCharts[activeVarga]}
                   chartStyle={chartStyle}
                   onStyleChange={setChartStyle}
                 />
@@ -273,7 +334,7 @@ export function KundaliDashboard({ kundali, onEditClick }: KundaliDashboardProps
 
               <div className="lg:col-span-6 bg-surface-card rounded-xl p-space-lg shadow-sm border border-border-sand/60 overflow-x-auto">
                 <h3 className="font-title-lg text-title-lg text-on-surface pb-3">
-                  {selectedVarga} — {kundali.divisionalCharts[selectedVarga].name} Placements
+                  {activeVarga} — {kundali.divisionalCharts[activeVarga].name} Placements
                 </h3>
                 <table className="w-full text-left border-collapse">
                   <thead>
@@ -283,12 +344,12 @@ export function KundaliDashboard({ kundali, onEditClick }: KundaliDashboardProps
                       <th scope="col" className="py-2 px-2.5">House</th>
                       <th scope="col" className="py-2 px-2.5">Varga Deg</th>
                       <th scope="col" className="py-2 px-2.5">
-                        {selectedVarga === 'D9' ? 'D1–D9 Relation' : 'Dignity'}
+                        {activeVarga === 'D9' ? 'D1–D9 Relation' : 'Dignity'}
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-surface-container font-body-sm text-body-sm">
-                    {kundali.divisionalCharts[selectedVarga].placements.map((pl) => (
+                    {kundali.divisionalCharts[activeVarga].placements.map((pl) => (
                       <tr key={pl.name}>
                         <th scope="row" className="py-2 px-2.5 font-semibold">
                           {pl.name} {pl.isRetrograde ? '(R)' : ''}
@@ -297,7 +358,7 @@ export function KundaliDashboard({ kundali, onEditClick }: KundaliDashboardProps
                         <td className="py-2 px-2.5">H{pl.house}</td>
                         <td className="py-2 px-2.5 font-mono">{pl.degreeFormatted}</td>
                         <td className="py-2 px-2.5">
-                          {selectedVarga === 'D9' ? pl.d1ToD9Relation : pl.dignity}
+                          {activeVarga === 'D9' ? pl.d1ToD9Relation : pl.dignity}
                         </td>
                       </tr>
                     ))}
@@ -350,6 +411,12 @@ export function KundaliDashboard({ kundali, onEditClick }: KundaliDashboardProps
 
         {activeTab === 'dasha' && <DashaTimeline dasha={kundali.vimshottariDasha} />}
 
+        {activeTab === 'dashaInsights' && <DashaInsightsPanel kundaliId={kundali.metadata.id} />}
+
+        {activeTab === 'daily' && <DailyForecastPanel kundaliId={kundali.metadata.id} />}
+
+        {activeTab === 'kp' && <KpSystemPanel kundaliId={kundali.metadata.id} />}
+
         {activeTab === 'yogas' && (
           <div className="space-y-space-xl">
             <YogaAnalysis yogas={kundali.yogas} />
@@ -365,10 +432,13 @@ export function KundaliDashboard({ kundali, onEditClick }: KundaliDashboardProps
         )}
 
         {activeTab === 'transits' && (
-          <TransitDashboard
-            kundaliId={kundali.metadata.id}
-            initialTransits={kundali.transits}
-          />
+          <div className="space-y-space-lg">
+            <TransitDashboard
+              kundaliId={kundali.metadata.id}
+              initialTransits={kundali.transits}
+            />
+            <GocharTimelinePanel kundaliId={kundali.metadata.id} />
+          </div>
         )}
 
         {activeTab === 'interpretations' && (

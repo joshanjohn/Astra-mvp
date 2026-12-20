@@ -12,8 +12,9 @@ export interface BirthInputPayload {
   country: string;
   state: string;
   city: string;
-  latitude: number;
-  longitude: number;
+  /** Optional: when left out, the API looks the place up from city/state/country. */
+  latitude?: number;
+  longitude?: number;
   timezoneOverride?: string;
   ayanamsa: AyanamsaChoice;
   chartStyle: ChartStyleChoice;
@@ -65,8 +66,8 @@ export interface PlanetPosition {
   abbr: string;
   isTraditional: boolean;
   siderealLongitude: number;
-  tropicalLongitude: number;
-  latitude: number;
+  tropicalLongitude?: number;
+  latitude?: number;
   signNumber: number;
   signName: string;
   sanskritSign: string;
@@ -76,7 +77,7 @@ export interface PlanetPosition {
   degreeFormatted: string;
   house: number;
   nakshatra: NakshatraInfo;
-  speed: number;
+  speed?: number;
   isRetrograde: boolean;
   motionStatus: string;
   isCombust: boolean;
@@ -87,7 +88,7 @@ export interface PlanetPosition {
 export interface AngleInfo {
   label: string;
   siderealLongitude: number;
-  tropicalLongitude: number;
+  tropicalLongitude?: number;
   signNumber: number;
   signName: string;
   sanskritName: string;
@@ -240,8 +241,8 @@ export interface ShadbalaPlanet {
   totalRupas: number;
   requiredRupas: number;
   ratio: number;
-  ishtaPhala: number;
-  kashtaPhala: number;
+  ishtaPhala?: number;
+  kashtaPhala?: number;
   meetsThreshold: boolean;
 }
 
@@ -327,24 +328,25 @@ export interface KundaliResponse {
     engineVersion: string;
     generatedAt: string;
     generatedDate: string;
+    source?: string;
   };
   birthDetails: BirthInputPayload;
   timezoneConversion: TimezonePreviewResponse & { utcOffsetMinutes: number };
   astronomicalContext: {
-    julianDayUt: number;
-    julianDayTt: number;
+    julianDayUt?: number;
+    julianDayTt?: number;
     ayanamsa: AyanamsaChoice;
     ayanamsaLabel: string;
-    ayanamsaDegrees: number;
+    ayanamsaDegrees?: number;
     houseSystem: HouseSystemChoice;
     nodeType: NodeTypeChoice;
   };
   angles: {
-    localSiderealTimeDeg: number;
+    localSiderealTimeDeg?: number;
     ascendant: AngleInfo;
     descendant: AngleInfo;
-    midheaven: AngleInfo;
-    imumCoeli: AngleInfo;
+    midheaven?: AngleInfo;
+    imumCoeli?: AngleInfo;
   };
   houses: HouseDetail[];
   planets: PlanetPosition[];
@@ -356,6 +358,21 @@ export interface KundaliResponse {
   ashtakavarga: AshtakavargaData;
   transits: TransitData;
   interpretations: InterpretationData;
+  birthPanchang?: BirthPanchang;
+}
+
+export interface BirthPanchang {
+  weekday: string;
+  tithi: string;
+  paksha: string;
+  nakshatra: string;
+  yoga: string;
+  karana: string;
+  lunarMonth: string;
+  vikramSamvat: number;
+  sunrise: string;
+  sunset: string;
+  rahuKalam: string;
 }
 
 export interface SavedKundaliSummary {

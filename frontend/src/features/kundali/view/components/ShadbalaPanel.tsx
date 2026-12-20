@@ -9,7 +9,7 @@ export function ShadbalaPanel({ shadbala }: ShadbalaPanelProps) {
     <div className="bg-surface-card rounded-xl p-space-lg shadow-sm border border-border-sand/60 space-y-3 overflow-x-auto">
       <div>
         <h3 className="font-headline-sm text-headline-sm text-on-surface">
-          Shadbala (Six-Fold Planetary Strength) &amp; Ishta/Kashta Phala
+          Shadbala (Six-Fold Planetary Strength) 
         </h3>
         <p className="font-body-sm text-body-sm text-text-muted">{shadbala.methodology}</p>
       </div>
@@ -26,7 +26,7 @@ export function ShadbalaPanel({ shadbala }: ShadbalaPanelProps) {
             <th scope="col" className="py-2 px-2.5">Drik</th>
             <th scope="col" className="py-2 px-2.5">Total Virupas</th>
             <th scope="col" className="py-2 px-2.5">Rupas (Req)</th>
-            <th scope="col" className="py-2 px-2.5">Ishta / Kashta</th>
+            <th scope="col" className="py-2 px-2.5">Strength Ratio</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-surface-container font-body-sm text-body-sm">
@@ -52,7 +52,7 @@ export function ShadbalaPanel({ shadbala }: ShadbalaPanelProps) {
                 </span>
               </td>
               <td className="py-2 px-2.5 font-mono">
-                {p.ishtaPhala.toFixed(1)} / {p.kashtaPhala.toFixed(1)}
+                {p.ratio.toFixed(2)}×
               </td>
             </tr>
           ))}

@@ -9,6 +9,7 @@ import {
   D10_HOUSES,
 } from '../../../../data/reportData';
 import { usePageMetadata } from '../../../../utils/seoHelper';
+import { routeMeta } from '../../../../seo/routes';
 import { DashaCycleLedger } from '../components/DashaCycleLedger';
 import { DeliveryHeroHeader } from '../components/DeliveryHeroHeader';
 import { EssentialDignitiesList } from '../components/EssentialDignitiesList';
@@ -24,11 +25,7 @@ type ChartDivision = 'd1' | 'd10';
  * Screen 04: Secure Report Delivery & Interactive Kundli Vault.
  */
 export function ReportDeliveryPage() {
-  usePageMetadata({
-    title: 'Your Career & Business Vedic Report | Astra Report Vault',
-    description:
-      'View your verified 12-page Parashara Vedic Kundli ledger with interactive D-1 Rashi and D-10 Dashamsha charts and Vimshottari Dasha analysis.',
-  });
+  usePageMetadata(routeMeta('/report'));
 
   const { docketReference } = useAstraOrder();
   const [activeChart, setActiveChart] = useState<ChartDivision>('d1');

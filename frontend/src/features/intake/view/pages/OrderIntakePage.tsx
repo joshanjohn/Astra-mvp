@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 
 import { PageShell } from '../../../../components/layout/PageShell';
 import { MaterialIcon } from '../../../../components/ui/MaterialIcon';
@@ -8,6 +8,7 @@ import { ALL_REPORTS } from '../../../../data/catalogData';
 import { KNOWN_CITIES } from '../../../../data/orderData';
 import { OrderIntakeData, SupportedLanguage } from '../../../../types/astraTypes';
 import { usePageMetadata } from '../../../../utils/seoHelper';
+import { routeMeta } from '../../../../seo/routes';
 import { BirthDetailsSection } from '../components/BirthDetailsSection';
 import { ContactDeliverySection } from '../components/ContactDeliverySection';
 import { LanguageFocusSection } from '../components/LanguageFocusSection';
@@ -19,16 +20,25 @@ const FORM_ID = 'astrology-intake-form';
  * Screen 02: Birth Details & Order Intake.
  */
 export function OrderIntakePage() {
-  usePageMetadata({
-    title: 'Birth Detail Entry & Order Intake | Astra Vedic Jyotish',
-    description:
-      'Provide your exact birth date, time, and birthplace coordinates for a human-reviewed Parashari Vedic horoscope report.',
-  });
+  usePageMetadata(routeMeta('/order'));
 
   const { orderIntake, setActiveLanguage, submitOrderIntake } = useAstraOrder();
   const navigate = useNavigate();
 
-  const [formState, setFormState] = useState<OrderIntakeData>(orderIntake);
+  const [params] = useSearchParams();
+  // Report links carry ?product=<id> so the chosen report is preselected.
+  const linked = ALL_REPORTS.find((r) => r.id === params.get('product'));
+  const [formState, setFormState] = useState<OrderIntakeData>(() =>
+    linked
+      ? {
+          ...orderIntake,
+          productId: linked.id,
+          productTitle: linked.title,
+          productPrice: linked.price,
+          productBadge: linked.shortBadge,
+        }
+      : orderIntake,
+  );
   const [touchedFields, setTouchedFields] = useState<Record<string, boolean>>({});
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -47,7 +57,7 @@ export function OrderIntakePage() {
           birthplace: value,
           coordinatesLabel: matchedCity
             ? matchedCity.coordinates
-            : `${value || 'Selected location'} (IST UTC+5:30) • Ephemeris Auto-Calibrated`,
+            : '',
         };
       }
       return { ...prev, [field]: value };
@@ -112,12 +122,9 @@ export function OrderIntakePage() {
           <h1 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">
             Birth Details &amp; Order Intake
           </h1>
-          <p className="font-body-md text-body-md text-text-muted mt-1">
-            Calibrated to Chitrapaksha (Lahiri) Ayanamsha for authentic Jyotish scholar review.
-          </p>
         </div>
 
-        {/* Micro Trust Banner & SLA Pill (Mobile & Tablet) */}
+        {/* Selected product (mobile & tablet) */}
         <div className="lg:hidden space-y-2.5 mb-space-md">
           <div className="bg-surface-container-low rounded-xl p-3 shadow-sm flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
@@ -136,18 +143,6 @@ export function OrderIntakePage() {
             <span className="shrink-0 font-label-sm text-label-sm bg-surface-container-highest text-primary font-semibold px-2 py-1 rounded-full">
               {formState.productBadge}
             </span>
-          </div>
-
-          <div className="bg-primary/10 rounded-lg p-2.5 flex items-center gap-2">
-            <MaterialIcon
-              name="timer"
-              filled
-              className="text-primary text-[18px] shrink-0"
-            />
-            <p className="font-body-sm text-body-sm text-on-surface-variant font-medium">
-              <span className="text-primary font-semibold">Guaranteed Turnaround:</span>{' '}
-              Human-reviewed Vedic chart report delivered in 2–4 hours
-            </p>
           </div>
         </div>
 
@@ -234,27 +229,15 @@ export function OrderIntakePage() {
                 </select>
               </div>
 
-              <div className="bg-primary/10 rounded-lg p-3 flex items-start gap-2">
-                <MaterialIcon name="timer" filled className="text-primary text-[18px] shrink-0 mt-0.5" />
-                <p className="font-body-sm text-body-sm text-on-surface-variant">
-                  <span className="text-primary font-semibold">Guaranteed Turnaround:</span>{' '}
-                  Human-reviewed Vedic chart report delivered in 2–4 hours.
-                </p>
-              </div>
-
               <div className="flex items-center justify-between pt-2 border-t border-surface-container">
                 <div>
                   <span className="font-headline-md text-headline-md text-on-surface font-bold">
                     ₹{formState.productPrice}
                   </span>
                   <span className="block font-label-sm text-label-sm text-text-muted">
-                    incl. 18% GST • One-time fee
+                    One-time fee
                   </span>
                 </div>
-                <span className="inline-flex items-center gap-1 text-status-success font-label-sm text-label-sm">
-                  <MaterialIcon name="security" filled className="text-[16px]" />
-                  Verified Counsel
-                </span>
               </div>
 
               <button
@@ -266,26 +249,15 @@ export function OrderIntakePage() {
                 {isSubmitting ? (
                   <>
                     <MaterialIcon name="sync" className="animate-spin text-[20px]" />
-                    <span>Initiating Secure Gateway...</span>
+                    <span>Submitting...</span>
                   </>
                 ) : (
                   <>
-                    <span>Proceed to Secure Payment (₹{formState.productPrice})</span>
+                    <span>Continue to Payment (₹{formState.productPrice})</span>
                     <MaterialIcon name="lock" className="text-[18px]" />
                   </>
                 )}
               </button>
-
-              <div className="flex items-center justify-center gap-3 text-text-muted font-label-sm text-label-sm">
-                <span className="flex items-center gap-1">
-                  <MaterialIcon name="lock" className="text-[14px]" />
-                  256-bit SSL
-                </span>
-                <span>•</span>
-                <span>UPI &amp; Cards</span>
-                <span>•</span>
-                <span>No recurring charges</span>
-              </div>
             </div>
           </aside>
         </div>

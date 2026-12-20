@@ -23,7 +23,6 @@ export function BirthDetailsSection({
   tob,
   isTimeUnknown,
   birthplace,
-  coordinatesLabel,
   touchedFields,
   submitted,
   onFieldChange,
@@ -80,7 +79,7 @@ export function BirthDetailsSection({
         {showNameError && (
           <p id="full-name-error" className="flex items-center gap-1 text-error font-label-sm text-label-sm">
             <MaterialIcon name="error" className="text-[15px]" />
-            <span>Error: Please enter at least 2 characters for the subject&apos;s full name.</span>
+            <span>Error: Please enter at least 2 characters for the full name.</span>
           </p>
         )}
       </div>
@@ -188,7 +187,7 @@ export function BirthDetailsSection({
             enterKeyHint="next"
             value={birthplace}
             aria-invalid={showPlaceError}
-            aria-describedby={showPlaceError ? 'birthplace-error' : 'birthplace-coords'}
+            aria-describedby={showPlaceError ? 'birthplace-error' : undefined}
             onChange={(e) => onFieldChange('birthplace', e.target.value)}
             onBlur={() => onFieldBlur('birthplace')}
             placeholder="Enter city, town, or village"
@@ -201,17 +200,10 @@ export function BirthDetailsSection({
           </datalist>
         </div>
 
-        <div id="birthplace-coords" className="flex items-center gap-1.5 px-1 pt-0.5">
-          <span className="w-2 h-2 rounded-full bg-status-success shrink-0" />
-          <span className="font-label-sm text-label-sm text-text-muted truncate">
-            {coordinatesLabel}
-          </span>
-        </div>
-
         {showPlaceError && (
           <p id="birthplace-error" className="flex items-center gap-1 text-error font-label-sm text-label-sm">
             <MaterialIcon name="error" className="text-[15px]" />
-            <span>Error: Please enter a birth city or location for coordinate calibration.</span>
+            <span>Error: Please enter a birth city or location.</span>
           </p>
         )}
       </div>

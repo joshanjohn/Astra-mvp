@@ -34,24 +34,20 @@ export function OrderConfirmationBanner({ docketReference }: OrderConfirmationBa
               <span className="w-2 h-2 rounded-full bg-status-warning animate-ping" />
               In Review by Astrologer
             </span>
-            <span className="text-text-muted font-label-sm text-label-sm">
-              Standard 4-Hour SLA Delivery
-            </span>
           </div>
 
           <h1 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight">
-            Order Confirmed &amp; Astrologer Assigned
+            Order received
           </h1>
           <p className="font-body-md text-body-md text-text-muted leading-relaxed">
-            Your birth coordinates have entered our computational ephemeris and are currently in
-            the sacred hands of our senior Jyotish scholars for authentic manual rectifications.
+            Your report is being prepared. An astrologer will review it before it is sent to you.
           </p>
         </div>
 
         {/* Docket Reference Card */}
         <div className="shrink-0 bg-surface-container-low p-space-md rounded-lg shadow-sm min-w-[280px]">
           <span className="font-label-sm text-label-sm uppercase text-text-muted block mb-1">
-            Archival Ledger Reference
+            Order Reference
           </span>
           <div className="flex items-center justify-between gap-space-sm bg-surface-container-lowest px-3 py-2 rounded-lg">
             <span className="font-title-md text-title-md text-on-surface font-mono tracking-tight select-all">
@@ -60,15 +56,11 @@ export function OrderConfirmationBanner({ docketReference }: OrderConfirmationBa
             <button
               type="button"
               onClick={handleCopy}
-              aria-label="Copy archival ledger reference ID"
+              aria-label="Copy order reference"
               className="text-primary hover:text-primary-container font-label-sm text-label-sm uppercase font-bold tracking-wider px-2.5 py-1 bg-primary-fixed/40 rounded transition-colors"
             >
               {copied ? 'COPIED' : 'Copy'}
             </button>
-          </div>
-          <div className="flex items-center gap-1.5 mt-2 text-text-muted">
-            <MaterialIcon name="verified" className="text-[14px] text-status-success" />
-            <span className="font-label-sm text-label-sm">Tamper-evident 256-bit Kundli Hash</span>
           </div>
         </div>
       </div>

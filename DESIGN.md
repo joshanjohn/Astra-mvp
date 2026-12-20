@@ -35,6 +35,8 @@ Material-3-style roles (`on-*`, `*-container`, `*-fixed`) are defined in `fronte
 | `secondary` | `#4a607a` | Slate blue: info, secondary actions |
 | `tertiary` | `#535b74` | Rarely used neutral accent |
 | `gold-hairline` | `#D4AF37` | Dividers, premium borders, ornaments |
+| `night` / `night-ivory` | `#140d08` / `#efe6d2` | The one dark band (horoscope night sky) and its text |
+| `kumkum` / `sandstone` | `#8B261D` / `#B59F8A` | Ornament bands only (`OrnamentBand`), at 25–60% opacity; never text |
 | `border-sand` | `#E6DFD3` | Default card and input borders |
 | `outline` / `outline-variant` | `#897265` / `#ddc1b2` | Stronger / softer outlines |
 | `status-success` | `#059669` | Verified, done, valid input |
@@ -65,7 +67,7 @@ Pair each family token with its matching size token: `font-headline-md text-head
 - **Page margins:** `margin` 40px desktop / `margin-mobile` 16px. **Gutters:** `gutter` 24 / `gutter-mobile` 16
 - **Radius:** deliberately tight. `DEFAULT` 2px, `lg` 4px, `xl` 8px, `full` 12px. ⚠️ `rounded-full` is **12px, not a pill or circle**. For true circles use `rounded-[9999px]`.
 - **Header offset:** `<main>` uses `pt-16 md:pt-20`. Bottom padding `pb-24` clears the mobile tab bar.
-- **Breakpoint:** `md` is the mobile/desktop switch (bottom nav below it, header nav above it).
+- **Breakpoints:** the bottom nav shows below `lg` (1024px) and the header's full nav from `lg` up, so tablets and small laptops keep a nav. The compact mobile header switches at `md`.
 
 ## 5. Textures & motifs (`frontend/src/styles/index.css`)
 
@@ -83,7 +85,32 @@ Images live in `frontend/public/images/` (astrologer portraits, edges, palm leav
 ## 6. Component patterns
 
 - **PageShell:** the frame for every page (backdrop, `SiteHeader`, `<main id="main-content">`, `SiteFooter`, `MobileBottomNav`). Props: `hideBottomNav`, `hideFooter`, `mobileHeaderTitle`, `showBackButton`.
-- **Mobile bottom nav:** 5 tabs: Reports `/`, Kundali `/kundali`, Intake `/order`, Orders `/orders/tracking`, Vault `/report`. Active = `text-primary font-bold`.
+- **Top nav (from `lg`):** Horoscope · Birth chart · Free tools ▾ (Panchang calendar, Auspicious times, Compatibility) · Reports ▾ (the four report pages with prices, Sample report, Track my order) · Pricing, then a language menu and the **Track order** button. The footer repeats every report and tool link. Menus give each item a one-line hint. English names come first; Sanskrit terms appear only as secondary labels.
+- **Bottom nav (below `lg`):** 5 tabs: Home, Horoscope, Birth chart, Tools `/panchang`, Reports `/order`. Centred at max 720px on tablets. Active = `text-primary font-bold`.
+- **Motion:** `framer-motion` (MIT). `<MotionConfig reducedMotion="user">` wraps the whole app in `App.tsx`, so transform animations stop for visitors who ask for reduced motion.
+- **Sacred motifs** (`frontend/src/components/sacred/`, original drawings, all `aria-hidden`):
+
+| Component | Inspired by | Where | Motion |
+|---|---|---|---|
+| `ParticleField variant="mandala"` | carved concentric mandala | landing hero, behind today's Panchang | WebGL gold dust in 13 ornament rings (beads, teeth, petals) turning in alternate directions, loose dust drifting out, parts around the mouse |
+| `ParticleField variant="stars"` | night sky | landing horoscope band (`bg-night`) | WebGL twinkling starfield drifting slowly |
+| `ZodiacWheel` | 12-sign wheel with ruling planets | horoscope band; `compact` on the Kundali page header | draws itself in on view; turns to the hovered or focused sign; centre sun turns slowly |
+| `OmMandala` | ॐ in a lotus mandala | every tool page header (`ToolHeader`) | petals open on mount; outer ring turns slowly |
+| `SuryaHalo` | sun halo with flame rays and a peacock-feather eye | consultation band | rays rise on view; ring turns slowly |
+| `MandalaSpinner` | ornament rings | `LoadingBlock` | three rings counter-rotate |
+| `OrnamentBand` | hand-printed textile borders: `beads` (bead chain with rosettes), `lattice` (eight-point stars), `vine` (flowering vine) | `beads` between landing sections and under the horoscope sign picker; `vine` above the horoscope footnote; `lattice` as page-edge rails from `2xl` | none (a repeating SVG pattern) |
+| palm-leaf slips (`.thali-olla` + `.thali-olla-hole`, threaded on one cord) | bound palm-leaf manuscripts | horoscope "Longer-term influences" | none |
+
+- **Horoscope charts** (`features/tools/view/components/horoscope/`): one hue (primary) for magnitude. Area scores are meters (8px bar on `surface-container-high`) coloured by tone, always with the tone's icon and label (Favourable / Mixed / Take care). Multi-day periods add a column chart (≤24px columns, 4px rounded tops, 2px gaps, 0/50/100 axis); the strongest column is solid and labelled, the rest at 30%. Hover or focus shows the day's numbers; a visually hidden table carries every value.
+
+  WebGL rules (`ParticleField.tsx`): no library; one static buffer and one draw call per frame, with all motion in the vertex shader. Device pixel ratio is capped at 1.75. The particle budget follows screen width (7,000 mandala grains on desktop, 3,200 on phones; stars by area). The loop runs only while the canvas is on screen and the tab is visible. Reduced motion draws one still frame. Without WebGL the layer is simply absent. Measured at 1440×900: about 0.7–1 ms of GPU time per frame.
+- **Offers** (`frontend/src/components/offers/`, data from `src/data/offers.ts`):
+  - `PlanCards`: three plans; **Complete** is the anchor card (`bg-night`, gold "Best value" badge, struck-through worth, "Save ₹264"). Personal has the primary button, Free an outline button.
+  - `FeaturedReportCard` (ThaliOllaCard, sections checklist, ₹399 against a struck-through ₹597) and `ReportCard` (image, pages, promise, "Answers questions like", price, "Order now"). `TopicReportGrid` sets its columns to the card count so no card sits alone on a row.
+  - `PlanComparison` (real `<table>`, Complete column tinted), `FaqList` (`<details>` with an `h3` in each summary), `Assurances` (reviewed by an astrologer, 2–4 hours, three languages, private).
+  - `OfferImage`: lazy image with an icon panel fallback (`aria-hidden` when decorative).
+  - Pricing tactics in use: anchor the bundle first, show the saving and the per-day price ("About ₹1 a day"), repeat assurances near every price, one primary action per card. Never invent urgency, fake counters or fake reviews.
+- **Downloadable PDF** (`backend/internal/pdf`, fpdf core fonts): Times bold for headings (slate, 20pt) over a kumkum bead rule, Helvetica 9.5pt body at 1.38 line height, 16mm margins. Tables have sand header rows, zebra rows and hairline rules (no grid); the current dasha row is tinted `#fde9d9`. Callouts are white with a gold left bar. The cover has a vector mandala in a double gold frame. Plain-language sections come first, reference tables after.
 - **Forms:** inputs use `.input-field` to get `:user-invalid` (red border, `#fff6f5` fill) and `:user-valid` (green border). Use real `autocomplete` attributes. Sticky checkout bar on intake.
 - **Cards:** white `surface-card` + `border-sand` + small radius. Premium = `ThaliOllaCard` or a gold hairline.
 - **Badges:** small `label-sm` uppercase pills, toned `primary | secondary | success | neutral` (see `DignityMetric.badgeTone`).

@@ -18,7 +18,6 @@ export function ReportUpgradeSidebar() {
             </span>
             <div className="flex items-baseline gap-1">
               <span className="font-headline-md text-headline-md text-primary">₹499</span>
-              <span className="font-body-sm text-body-sm line-through text-text-muted">₹2,499</span>
             </div>
           </div>
 
@@ -27,12 +26,7 @@ export function ReportUpgradeSidebar() {
           </h2>
 
           <p className="font-body-sm text-body-sm text-text-muted leading-relaxed">
-            Discuss this exact 12-page report directly with{' '}
-            <span className="font-semibold text-on-surface">
-              Pt. Shastri &amp; Senior Jyotish Scholars
-            </span>
-            . Clarify timing for your Q2 2027 transition, verify remedial mantras, and review
-            gemstone compatibility.
+            Talk through this report with an astrologer and ask about anything that is unclear.
           </p>
 
           <ul className="space-y-2 py-1 font-body-sm text-body-sm text-text-muted">
@@ -44,10 +38,6 @@ export function ReportUpgradeSidebar() {
               <MaterialIcon name="check" className="text-[16px] text-status-success" />
               <span>Custom remedial sankalpa &amp; birth stone advice</span>
             </li>
-            <li className="flex items-center gap-2">
-              <MaterialIcon name="check" className="text-[16px] text-status-success" />
-              <span>Audio recording provided within 2 hours</span>
-            </li>
           </ul>
 
           <Link
@@ -57,24 +47,11 @@ export function ReportUpgradeSidebar() {
             <span>Book 60 Mins Private Session</span>
             <MaterialIcon name="arrow_forward" className="text-[18px]" />
           </Link>
-
-          <div className="flex items-center justify-center gap-2 text-text-muted font-label-sm text-label-sm pt-1">
-            <span className="w-2 h-2 rounded-full bg-status-success" />
-            <span>3 Scholars available today for Telugu &amp; English</span>
-          </div>
         </div>
       </div>
 
       {/* Daily Personalized Transit Radar */}
       <div className="bg-surface-card rounded-xl p-space-lg shadow-sm space-y-space-sm relative overflow-hidden border border-border-sand/40">
-        <div className="flex items-center justify-between">
-          <span className="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold uppercase tracking-wider">
-            Precision Timing
-          </span>
-          <span className="font-label-sm text-label-sm text-status-success font-bold">
-            Just ₹1 / Day
-          </span>
-        </div>
 
         <div className="space-y-1">
           <h2 className="font-title-lg text-title-lg text-on-surface">
@@ -86,20 +63,8 @@ export function ReportUpgradeSidebar() {
         </div>
 
         <p className="font-body-sm text-body-sm text-text-muted leading-relaxed">
-          Stay ahead of micro Moon transits, personalized Rahu Kalam shifts, and auspicious Vijay
-          Muhurats calibrated precisely to your Scorpio Lagna and Mula Nakshatra coordinates.
+          Personalised daily guidance based on your birth chart.
         </p>
-
-        <div className="p-space-sm rounded-lg bg-surface-container-low space-y-1">
-          <div className="flex items-center justify-between text-label-sm">
-            <span className="text-text-muted">WhatsApp Delivery:</span>
-            <span className="font-semibold text-on-surface">06:00 AM IST Daily</span>
-          </div>
-          <div className="flex items-center justify-between text-label-sm">
-            <span className="text-text-muted">Auspicious Choghadiya:</span>
-            <span className="font-semibold text-status-success">Real-time alerts</span>
-          </div>
-        </div>
 
         <button
           type="button"
@@ -121,19 +86,6 @@ export function ReportUpgradeSidebar() {
       </div>
 
       <QualityRatingWidget />
-
-      {/* Vault Security Badge */}
-      <div className="rounded-xl p-space-md bg-surface-container-low space-y-space-xs border border-border-sand/40">
-        <div className="flex items-center gap-2 text-on-surface font-semibold text-body-sm">
-          <MaterialIcon name="verified_user" className="text-status-success text-[18px]" />
-          <span>Astra Vedic Vault 256-Bit Protection</span>
-        </div>
-        <p className="font-body-sm text-body-sm text-text-muted leading-relaxed">
-          This document is cryptographically watermarked with your birth parameters. Unauthorized
-          commercial reproduction or mirror-hosting is strictly prohibited under Astra Trust
-          Protocol © 2026.
-        </p>
-      </div>
     </aside>
   );
 }
