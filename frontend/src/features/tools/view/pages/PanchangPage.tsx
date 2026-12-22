@@ -122,7 +122,7 @@ export function PanchangPage() {
             <input id="panchang-date" type="date" required value={date} onChange={(e) => setDate(e.target.value)} className={inputClass} />
           </div>
           <div className="md:col-span-5">
-            <PlaceSearchField id="panchang-place" label="Place" value={place} onChange={setPlace} />
+            <PlaceSearchField id="panchang-place" label="Place" value={place} onChange={(p) => p && setPlace(p)} />
           </div>
           <div className="md:col-span-2"><LanguageToggle value={lang} onChange={setLang} /></div>
           <div className="md:col-span-2">

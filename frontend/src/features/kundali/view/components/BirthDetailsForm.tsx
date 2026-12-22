@@ -24,18 +24,20 @@ interface BirthDetailsFormProps {
   onCancelEdit?: () => void;
 }
 
+// Birth details always start blank: the user types their own. Only the
+// calculation settings (dropdowns that need a value) carry standard defaults.
 const DEFAULT_FORM_VALUES: BirthInputPayload = {
   userId: 'astra-member',
-  fullName: 'Joshan John',
-  gender: 'Male',
-  birthDate: '1994-08-19',
-  birthTime: '14:35',
-  country: 'India',
-  state: 'Telangana',
-  city: 'Hyderabad',
-  latitude: 17.385,
-  longitude: 78.4867,
-  timezoneOverride: 'Asia/Kolkata',
+  fullName: '',
+  gender: '',
+  birthDate: '',
+  birthTime: '',
+  country: '',
+  state: '',
+  city: '',
+  latitude: undefined,
+  longitude: undefined,
+  timezoneOverride: '',
   ayanamsa: 'lahiri',
   chartStyle: 'north',
   houseSystem: 'wholeSign',
@@ -53,7 +55,7 @@ export function BirthDetailsForm({
 }: BirthDetailsFormProps) {
   const [form, setForm] = useState<BirthInputPayload>(initialValues ?? DEFAULT_FORM_VALUES);
   const [locationQuery, setLocationQuery] = useState<string>(
-    initialValues ? `${initialValues.city}, ${initialValues.country}` : 'Hyderabad, India',
+    initialValues ? `${initialValues.city}, ${initialValues.country}` : '',
   );
   const [suggestions, setSuggestions] = useState<LocationSuggestion[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
@@ -192,7 +194,7 @@ export function BirthDetailsForm({
             value={form.fullName}
             aria-invalid={submitted && !form.fullName.trim()}
             onChange={(e) => setForm((p) => ({ ...p, fullName: e.target.value }))}
-            placeholder="e.g. Joshan John"
+            placeholder="Your full name"
             className="input-field h-12 px-3.5 rounded-lg bg-surface-container-lowest border border-border-sand font-body-md text-body-md text-on-surface"
           />
         </div>
@@ -322,6 +324,7 @@ export function BirthDetailsForm({
             type="text"
             required
             value={form.city}
+            aria-invalid={submitted && !form.city.trim()}
             onChange={(e) => setForm((p) => ({ ...p, city: e.target.value, latitude: undefined, longitude: undefined, timezoneOverride: '' }))}
             className="h-11 px-3 rounded-lg bg-surface-container-low border border-border-sand text-body-sm"
           />
@@ -349,6 +352,7 @@ export function BirthDetailsForm({
             type="text"
             required
             value={form.country}
+            aria-invalid={submitted && !form.country.trim()}
             onChange={(e) => setForm((p) => ({ ...p, country: e.target.value, latitude: undefined, longitude: undefined, timezoneOverride: '' }))}
             className="h-11 px-3 rounded-lg bg-surface-container-low border border-border-sand text-body-sm"
           />

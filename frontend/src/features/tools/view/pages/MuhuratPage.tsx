@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { PageShell } from '../../../../components/layout/PageShell';
 import { ApiNotice, CachedBadge } from '../../../../components/vedic/ApiNotice';
 import { addDays, clockTime, humanize, isoDate, toneClasses } from '../../../../components/vedic/format';
-import { DEFAULT_PLACE, PlaceSearchField, PlaceValue } from '../../../../components/vedic/PlaceSearchField';
+import { PlaceSearchField, PlaceValue } from '../../../../components/vedic/PlaceSearchField';
 import { useApiAction } from '../../../../components/vedic/useApiResource';
 import { searchMuhuratApi } from '../../../../services/vedicApiService';
 import { MuhuratPurpose } from '../../../../types/vedicTypes';
@@ -14,6 +14,7 @@ import {
   BirthPersonValue,
   cardClass,
   emptyPerson,
+  missingBirthDetails,
   inputClass,
   labelClass,
   SubmitButton,
@@ -36,20 +37,31 @@ export function MuhuratPage() {
   const [purpose, setPurpose] = useState<MuhuratPurpose>('general_work');
   const [start, setStart] = useState(today);
   const [end, setEnd] = useState(addDays(today, 30));
-  const [place, setPlace] = useState<PlaceValue>(DEFAULT_PLACE);
+  const [place, setPlace] = useState<PlaceValue | null>(null);
   const [personal, setPersonal] = useState(false);
-  const [subject, setSubject] = useState<BirthPersonValue>(emptyPerson('', '1994-08-19', '14:35'));
-  const [rangeError, setRangeError] = useState<string | null>(null);
+  const [subject, setSubject] = useState<BirthPersonValue>(emptyPerson());
+  const [formError, setFormError] = useState<string | null>(null);
+  const [attempted, setAttempted] = useState(false);
   const search = useApiAction(searchMuhuratApi);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
+    setAttempted(true);
     const days = (new Date(end).getTime() - new Date(start).getTime()) / 86400000;
     if (Number.isNaN(days) || days < 0 || days > 30) {
-      setRangeError('Choose an end date on or after the start date, at most 31 days in all.');
+      setFormError('Choose an end date on or after the start date, at most 31 days in all.');
       return;
     }
-    setRangeError(null);
+    if (!place) {
+      setFormError('Enter the place of the event and pick it from the list.');
+      return;
+    }
+    const subjectError = personal ? missingBirthDetails(subject, 'Your birth details') : null;
+    if (subjectError) {
+      setFormError(subjectError);
+      return;
+    }
+    setFormError(null);
     search.run({
       purpose,
       startDate: start,
@@ -58,7 +70,7 @@ export function MuhuratPage() {
       longitude: place.longitude,
       timezoneOverride: place.timezone,
       limit: 10,
-      subject: personal ? toMatchPerson(subject) : undefined,
+      subject: personal && subject.place ? toMatchPerson({ ...subject, place: subject.place }) : undefined,
     });
   };
 
@@ -87,7 +99,7 @@ export function MuhuratPage() {
               <input id="muhurat-end" type="date" required value={end} onChange={(e) => setEnd(e.target.value)} className={inputClass} />
             </div>
             <div className="md:col-span-4">
-              <PlaceSearchField id="muhurat-place" label="Place of the event" value={place} onChange={setPlace} />
+              <PlaceSearchField id="muhurat-place" label="Place of the event" value={place} onChange={setPlace} invalid={attempted && !place} />
             </div>
           </div>
 
@@ -97,11 +109,11 @@ export function MuhuratPage() {
           </label>
           {personal && (
             <div className="max-w-xl">
-              <BirthPersonFields idPrefix="muhurat-subject" legend="Your birth details" value={subject} onChange={setSubject} />
+              <BirthPersonFields idPrefix="muhurat-subject" legend="Your birth details" value={subject} onChange={setSubject} showErrors={attempted} />
             </div>
           )}
 
-          {rangeError && <p role="alert" className="text-error font-label-md text-label-md">{rangeError}</p>}
+          {formError && <p role="alert" className="text-error font-label-md text-label-md">{formError}</p>}
           <SubmitButton busy={search.loading}>Find muhurat</SubmitButton>
         </form>
 

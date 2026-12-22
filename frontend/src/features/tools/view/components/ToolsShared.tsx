@@ -3,7 +3,7 @@ import React from 'react';
 import { NavLink } from 'react-router-dom';
 
 import { VEDIC_TOOLS } from '../../../../components/layout/SiteHeader';
-import { DEFAULT_PLACE, PlaceSearchField, PlaceValue } from '../../../../components/vedic/PlaceSearchField';
+import { PlaceSearchField, PlaceValue } from '../../../../components/vedic/PlaceSearchField';
 
 export const cardClass = 'bg-surface-card rounded-xl p-space-lg shadow-sm border border-border-sand/60';
 export const inputClass =
@@ -72,17 +72,28 @@ export interface BirthPersonValue {
   name: string;
   birthDate: string;
   birthTime: string;
-  place: PlaceValue;
+  place: PlaceValue | null;
 }
 
-export const emptyPerson = (name: string, birthDate: string, birthTime: string): BirthPersonValue => ({
-  name,
-  birthDate,
-  birthTime,
-  place: DEFAULT_PLACE,
+export const emptyPerson = (): BirthPersonValue => ({
+  name: '',
+  birthDate: '',
+  birthTime: '',
+  place: null,
 });
 
-export function toMatchPerson(p: BirthPersonValue) {
+/** What is still missing before a person can be sent, or null when complete. */
+export function missingBirthDetails(p: BirthPersonValue, who: string): string | null {
+  const missing = [
+    !p.birthDate && 'date of birth',
+    !p.birthTime && 'time of birth',
+    !p.place && 'birthplace (pick it from the list)',
+  ].filter(Boolean);
+  return missing.length ? `${who}: enter the ${missing.join(', ')}.` : null;
+}
+
+/** Call only after missingBirthDetails returned null. */
+export function toMatchPerson(p: BirthPersonValue & { place: PlaceValue }) {
   return {
     name: p.name.trim(),
     birthDate: p.birthDate,
@@ -98,11 +109,13 @@ export function BirthPersonFields({
   legend,
   value,
   onChange,
+  showErrors = false,
 }: {
   idPrefix: string;
   legend: string;
   value: BirthPersonValue;
   onChange: (v: BirthPersonValue) => void;
+  showErrors?: boolean;
 }) {
   const set = (patch: Partial<BirthPersonValue>) => onChange({ ...value, ...patch });
   return (
@@ -117,15 +130,18 @@ export function BirthPersonFields({
         <div className="flex flex-col gap-1.5">
           <label htmlFor={`${idPrefix}-date`} className={labelClass}>Date of birth</label>
           <input id={`${idPrefix}-date`} type="date" required value={value.birthDate}
+            aria-invalid={(showErrors && !value.birthDate) || undefined}
             onChange={(e) => set({ birthDate: e.target.value })} className={inputClass} />
         </div>
         <div className="flex flex-col gap-1.5">
           <label htmlFor={`${idPrefix}-time`} className={labelClass}>Time of birth</label>
           <input id={`${idPrefix}-time`} type="time" required value={value.birthTime}
+            aria-invalid={(showErrors && !value.birthTime) || undefined}
             onChange={(e) => set({ birthTime: e.target.value })} className={inputClass} />
         </div>
       </div>
-      <PlaceSearchField id={`${idPrefix}-place`} label="Birthplace" value={value.place} onChange={(place) => set({ place })} />
+      <PlaceSearchField id={`${idPrefix}-place`} label="Birthplace" value={value.place} onChange={(place) => set({ place })}
+        invalid={showErrors && !value.place} />
     </fieldset>
   );
 }

@@ -13,6 +13,7 @@ import {
   BirthPersonValue,
   cardClass,
   emptyPerson,
+  missingBirthDetails,
   inputClass,
   labelClass,
   LanguageToggle,
@@ -43,8 +44,9 @@ function NakshatraFields({ idPrefix, legend, value, onChange }: { idPrefix: stri
       <div className="grid grid-cols-3 gap-3">
         <div className="col-span-2 flex flex-col gap-1.5">
           <label htmlFor={`${idPrefix}-nak`} className={labelClass}>Moon nakshatra</label>
-          <select id={`${idPrefix}-nak`} value={value.nakshatra}
+          <select id={`${idPrefix}-nak`} value={value.nakshatra} required
             onChange={(e) => onChange({ ...value, nakshatra: Number(e.target.value) })} className={inputClass}>
+            <option value={0} disabled>Select nakshatra</option>
             {NAKSHATRAS.map((n, i) => (
               <option key={n} value={i + 1}>{n}</option>
             ))}
@@ -52,8 +54,9 @@ function NakshatraFields({ idPrefix, legend, value, onChange }: { idPrefix: stri
         </div>
         <div className="flex flex-col gap-1.5">
           <label htmlFor={`${idPrefix}-pada`} className={labelClass}>Pada</label>
-          <select id={`${idPrefix}-pada`} value={value.pada}
+          <select id={`${idPrefix}-pada`} value={value.pada} required
             onChange={(e) => onChange({ ...value, pada: Number(e.target.value) })} className={inputClass}>
+            <option value={0} disabled>Select</option>
             {[1, 2, 3, 4].map((p) => (
               <option key={p} value={p}>{p}</option>
             ))}
@@ -171,18 +174,31 @@ export function KundliMatchingPage() {
   usePageMetadata(routeMeta('/matching'));
   const [mode, setMode] = useState<Mode>('birth');
   const [lang, setLang] = useState<ToolLanguage>('en');
-  const [p1, setP1] = useState<BirthPersonValue>(emptyPerson('', '1994-08-19', '14:35'));
-  const [p2, setP2] = useState<BirthPersonValue>(emptyPerson('', '1996-02-11', '09:10'));
-  const [n1, setN1] = useState<NakPerson>({ name: '', nakshatra: 4, pada: 1 });
-  const [n2, setN2] = useState<NakPerson>({ name: '', nakshatra: 13, pada: 2 });
+  const [p1, setP1] = useState<BirthPersonValue>(emptyPerson());
+  const [p2, setP2] = useState<BirthPersonValue>(emptyPerson());
+  // 0 = not chosen yet; the selects show a "Select" placeholder.
+  const [n1, setN1] = useState<NakPerson>({ name: '', nakshatra: 0, pada: 0 });
+  const [n2, setN2] = useState<NakPerson>({ name: '', nakshatra: 0, pada: 0 });
+  const [formError, setFormError] = useState<string | null>(null);
+  const [attempted, setAttempted] = useState(false);
   const birth = useApiAction(matchKundliApi);
   const quick = useApiAction(quickCompatibilityApi);
   const active = mode === 'birth' ? birth : quick;
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (mode === 'birth') birth.run(toMatchPerson(p1), toMatchPerson(p2), lang);
-    else quick.run(n1, n2, lang);
+    setAttempted(true);
+    if (mode === 'birth') {
+      const error = missingBirthDetails(p1, 'First person') ?? missingBirthDetails(p2, 'Second person');
+      setFormError(error);
+      if (error || !p1.place || !p2.place) return;
+      birth.run(toMatchPerson({ ...p1, place: p1.place }), toMatchPerson({ ...p2, place: p2.place }), lang);
+    } else {
+      const incomplete = [n1, n2].some((n) => !n.nakshatra || !n.pada);
+      setFormError(incomplete ? 'Choose the Moon nakshatra and pada for both people.' : null);
+      if (incomplete) return;
+      quick.run(n1, n2, lang);
+    }
   };
 
   return (
@@ -211,8 +227,8 @@ export function KundliMatchingPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
             {mode === 'birth' ? (
               <>
-                <BirthPersonFields idPrefix="p1" legend="First person" value={p1} onChange={setP1} />
-                <BirthPersonFields idPrefix="p2" legend="Second person" value={p2} onChange={setP2} />
+                <BirthPersonFields idPrefix="p1" legend="First person" value={p1} onChange={setP1} showErrors={attempted} />
+                <BirthPersonFields idPrefix="p2" legend="Second person" value={p2} onChange={setP2} showErrors={attempted} />
               </>
             ) : (
               <>
@@ -221,6 +237,7 @@ export function KundliMatchingPage() {
               </>
             )}
           </div>
+          {formError && <p role="alert" className="text-error font-label-md text-label-md">{formError}</p>}
           <SubmitButton busy={active.loading}>Match charts</SubmitButton>
         </form>
 

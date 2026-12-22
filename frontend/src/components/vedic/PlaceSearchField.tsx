@@ -21,23 +21,27 @@ export const DEFAULT_PLACE: PlaceValue = {
 interface PlaceSearchFieldProps {
   id: string;
   label: string;
-  value: PlaceValue;
-  onChange: (place: PlaceValue) => void;
+  /** null until the user picks a place from the suggestions. */
+  value: PlaceValue | null;
+  onChange: (place: PlaceValue | null) => void;
+  invalid?: boolean;
 }
 
 /** City search backed by the Astra API's OpenStreetMap lookup. */
-export function PlaceSearchField({ id, label, value, onChange }: PlaceSearchFieldProps) {
-  const [query, setQuery] = useState(value.label);
+export function PlaceSearchField({ id, label, value, onChange, invalid }: PlaceSearchFieldProps) {
+  const [query, setQuery] = useState(value?.label ?? '');
   const [suggestions, setSuggestions] = useState<LocationSuggestion[]>([]);
   const [open, setOpen] = useState(false);
   const timer = useRef<number | undefined>(undefined);
 
-  useEffect(() => setQuery(value.label), [value.label]);
+  useEffect(() => setQuery(value?.label ?? ''), [value?.label]);
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const search = (text: string) => {
     setQuery(text);
     setOpen(true);
+    // Typing again means the earlier pick no longer matches the text.
+    if (value && text !== value.label) onChange(null);
     window.clearTimeout(timer.current);
     if (text.trim().length < 2) {
       setSuggestions([]);
@@ -69,6 +73,7 @@ export function PlaceSearchField({ id, label, value, onChange }: PlaceSearchFiel
           aria-expanded={open && suggestions.length > 0}
           aria-controls={`${id}-list`}
           aria-autocomplete="list"
+          aria-invalid={invalid || undefined}
           value={query}
           onChange={(e) => search(e.target.value)}
           onBlur={() => window.setTimeout(() => setOpen(false), 150)}
@@ -77,8 +82,9 @@ export function PlaceSearchField({ id, label, value, onChange }: PlaceSearchFiel
         />
       </div>
       <p className="font-label-sm text-label-sm text-text-muted">
-        {value.latitude.toFixed(4)}°, {value.longitude.toFixed(4)}°
-        {value.timezone ? ` • ${value.timezone}` : ''}
+        {value
+          ? `${value.latitude.toFixed(4)}°, ${value.longitude.toFixed(4)}°${value.timezone ? ` • ${value.timezone}` : ''}`
+          : 'Type a city, then pick it from the list.'}
       </p>
       {open && suggestions.length > 0 && (
         <ul
