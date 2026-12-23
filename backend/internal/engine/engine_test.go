@@ -62,7 +62,7 @@ func TestGenerateMapsCalculateResponse(t *testing.T) {
 	}
 	req := calls[0].Body
 	if req["tz_str"] != "Asia/Kolkata" || req["hour"] != 10.0 || req["minute"] != 20.0 || req["house_system"] != "whole_sign" ||
-		req["dasha_levels"] != 3.0 || req["reference_date"] != "2026-12-19" || len(req["vargas"].([]any)) != 16 {
+		req["dasha_levels"] != 3.0 || req["reference_date"] != "2026-12-19" || len(req["vargas"].([]any)) != 17 {
 		t.Fatalf("calculate request = %v", req)
 	}
 	if tr := calls[1].Body; tr["lat"] != 0.0 || tr["tz_str"] != "UTC" || tr["day"] != 19.0 {
@@ -96,7 +96,7 @@ func TestGenerateMapsCalculateResponse(t *testing.T) {
 		t.Fatalf("house 3 %+v", h)
 	}
 
-	if len(k.DivisionalCharts) != 16 {
+	if len(k.DivisionalCharts) != 17 {
 		t.Fatalf("vargas %d", len(k.DivisionalCharts))
 	}
 	d9 := k.DivisionalCharts.Get("D9")
@@ -165,7 +165,7 @@ func TestGenerateMapsCalculateResponse(t *testing.T) {
 		t.Fatal("record not saved")
 	}
 	var round engine.Kundali
-	if err := json.Unmarshal(st.saved[0].Payload, &round); err != nil || len(round.DivisionalCharts) != 16 {
+	if err := json.Unmarshal(st.saved[0].Payload, &round); err != nil || len(round.DivisionalCharts) != 17 {
 		t.Fatalf("payload round-trip: %v", err)
 	}
 }

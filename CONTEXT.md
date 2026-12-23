@@ -119,7 +119,7 @@ Request schema: `BirthInput` in `backend/internal/engine/types.go`, validated in
 `Orchestrator.Generate` (`backend/internal/engine/orchestrator.go`):
 
 1. Timezone → IANA zone name (`internal/geo/timezone.go`)
-2. **One** `POST /api/v2/vedic/calculate` call (`freeastro_adapter.go`): chart, 16 vargas (D1–D60 incl. D40/D45), Vimshottari dasha to 3 levels, yogas and doshas, Shadbala, Ashtakavarga and birth Panchang
+2. **One** `POST /api/v2/vedic/calculate` call (`freeastro_adapter.go`): chart, all 17 vargas the API offers (D1–D60 incl. D5, D40, D45), Vimshottari dasha to 3 levels, yogas and doshas, Shadbala, Ashtakavarga and birth Panchang
 3. One `POST /api/v2/vedic/chart` call for today's transits, at a fixed location (lat 0, lng 0, UTC), so one cached call a day serves every user. House positions and Sade Sati are worked out against the natal chart locally
 4. Mapping into the existing `engine.Kundali` JSON (Descendant, combustion, dignity, vargottama, house occupants and formatting are derived locally), interpretations, then saved to PostgreSQL (`kundali_records.payload`) with `engineVersion` `2.0.0-freeastroapi-v2` and `metadata.source`
 

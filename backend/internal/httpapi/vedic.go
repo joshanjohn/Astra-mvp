@@ -201,7 +201,7 @@ func (s *Server) gochar(c *gin.Context) {
 	s.passThrough(c, freeastro.Request{Method: "POST", Path: "/api/v2/vedic/gochar/timeline", Body: body, TTL: freeastro.TTLDaily})
 }
 
-var visualDivisions = map[int]bool{1: true, 2: true, 3: true, 4: true, 7: true, 9: true, 10: true, 12: true,
+var visualDivisions = map[int]bool{1: true, 2: true, 3: true, 4: true, 5: true, 7: true, 9: true, 10: true, 12: true,
 	16: true, 20: true, 24: true, 27: true, 30: true, 40: true, 45: true, 60: true}
 
 var visualStyles = map[string]string{"north": "north_indian", "south": "south_indian", "east": "east_indian"}
@@ -215,7 +215,7 @@ func (s *Server) visualChart(c *gin.Context) {
 	if raw := c.Query("division"); raw != "" {
 		n, err := strconv.Atoi(strings.TrimPrefix(strings.ToUpper(raw), "D"))
 		if err != nil || !visualDivisions[n] {
-			detail(c, http.StatusBadRequest, "division must be one of D1, D2, D3, D4, D7, D9, D10, D12, D16, D20, D24, D27, D30, D40, D45 or D60.")
+			detail(c, http.StatusBadRequest, "division must be one of D1, D2, D3, D4, D5, D7, D9, D10, D12, D16, D20, D24, D27, D30, D40, D45 or D60.")
 			return
 		}
 		division = n

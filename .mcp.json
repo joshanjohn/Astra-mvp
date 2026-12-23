@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "freeastroapi": {
+      "type": "http",
+      "url": "https://api.freeastroapi.com/mcp",
+      "headers": {
+        "x-api-key": "${FREE_ASTRO_API_KEY}"
+      }
+    }
+  }
+}

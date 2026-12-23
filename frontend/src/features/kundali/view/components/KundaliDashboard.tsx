@@ -42,7 +42,7 @@ type DashboardTabId =
   | 'transits'
   | 'interpretations';
 
-const VARGA_ORDER = [1, 2, 3, 4, 7, 9, 10, 12, 16, 20, 24, 27, 30, 40, 45, 60];
+const VARGA_ORDER = [1, 2, 3, 4, 5, 7, 9, 10, 12, 16, 20, 24, 27, 30, 40, 45, 60];
 
 function vargaCodes(charts: KundaliResponse['divisionalCharts']): string[] {
   return Object.keys(charts).sort(
@@ -73,6 +73,7 @@ export function KundaliDashboard({ kundali, onEditClick }: KundaliDashboardProps
     kundali.birthDetails.chartStyle ?? 'north',
   );
   const [selectedVarga, setSelectedVarga] = useState<string>('D9');
+  const [vargaView, setVargaView] = useState<'all' | 'single'>('all');
   const [svgError, setSvgError] = useState<unknown>(null);
   const [svgBusy, setSvgBusy] = useState(false);
 
@@ -278,6 +279,28 @@ export function KundaliDashboard({ kundali, onEditClick }: KundaliDashboardProps
           <div className="space-y-space-lg">
             {/* Varga Selector & Style Switcher */}
             <div className="bg-surface-card rounded-xl p-space-md shadow-sm border border-border-sand/60 flex flex-wrap items-center justify-between gap-3">
+              <div role="group" aria-label="Divisional chart view" className="inline-flex rounded-lg bg-surface-container-low p-0.5">
+                {(
+                  [
+                    ['all', `All charts (${varga.length})`],
+                    ['single', 'One chart'],
+                  ] as const
+                ).map(([view, label]) => (
+                  <button
+                    key={view}
+                    type="button"
+                    aria-pressed={vargaView === view}
+                    onClick={() => setVargaView(view)}
+                    className={`px-3 py-1 rounded text-label-sm font-semibold ${
+                      vargaView === view ? 'bg-secondary text-on-secondary' : 'text-text-muted'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+
+              {vargaView === 'single' && (
               <div className="flex flex-wrap gap-1.5">
                 {varga.map((code) => (
                   <button
@@ -294,6 +317,7 @@ export function KundaliDashboard({ kundali, onEditClick }: KundaliDashboardProps
                   </button>
                 ))}
               </div>
+              )}
 
               <div className="inline-flex rounded-lg bg-surface-container-low p-0.5">
                 {(['north', 'south', 'east'] as ChartStyleChoice[]).map((style) => (
@@ -310,6 +334,7 @@ export function KundaliDashboard({ kundali, onEditClick }: KundaliDashboardProps
                     {style}
                   </button>
                 ))}
+                {vargaView === 'single' && (
                 <button
                   type="button"
                   onClick={downloadSvg}
@@ -318,11 +343,34 @@ export function KundaliDashboard({ kundali, onEditClick }: KundaliDashboardProps
                 >
                   {svgBusy ? 'Preparing…' : `Download ${activeVarga} chart (SVG)`}
                 </button>
+                )}
               </div>
             </div>
 
             {svgError ? <ApiNotice error={svgError} /> : null}
 
+            {vargaView === 'all' && (
+              <ul className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-space-md">
+                {varga.map((code) => (
+                  <li key={code} className="space-y-2">
+                    <KundaliChartRenderer chart={kundali.divisionalCharts[code]} chartStyle={chartStyle} compact />
+                    <p className="font-body-sm text-body-sm text-text-muted px-1">{kundali.divisionalCharts[code].focus}</p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedVarga(code);
+                        setVargaView('single');
+                      }}
+                      className="px-1 font-label-md text-label-md font-semibold text-primary hover:underline"
+                    >
+                      {code} placements and details →
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {vargaView === 'single' && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
               <div className="lg:col-span-6">
                 <KundaliChartRenderer
@@ -366,6 +414,7 @@ export function KundaliDashboard({ kundali, onEditClick }: KundaliDashboardProps
                 </table>
               </div>
             </div>
+            )}
           </div>
         )}
 

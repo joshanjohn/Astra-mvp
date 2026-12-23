@@ -160,7 +160,7 @@ func TestFullKundaliFlow(t *testing.T) {
 		t.Fatal(err)
 	}
 	id := k.Metadata.ID
-	if len(k.Planets) != 9 || k.Ashtakavarga.TotalSarvashtakavargaBindus != 337 || len(k.DivisionalCharts) != 16 ||
+	if len(k.Planets) != 9 || k.Ashtakavarga.TotalSarvashtakavargaBindus != 337 || len(k.DivisionalCharts) != 17 ||
 		k.TimezoneConversion.UtcIso != "1994-08-19T09:05:00+00:00" || len(k.Transits.Planets) != 9 {
 		t.Fatalf("payload looks wrong: %d planets, SAV %d", len(k.Planets), k.Ashtakavarga.TotalSarvashtakavargaBindus)
 	}
@@ -314,7 +314,7 @@ func TestKundaliLinkedFeatures(t *testing.T) {
 	if b := calls[len(calls)-1].Body; b["chart_style"] != "south_indian" || b["divisions"].([]any)[0] != 9.0 {
 		t.Fatalf("visual request %v", b)
 	}
-	if w := do(t, h, "GET", "/api/kundali/"+id+"/visual-chart?division=D5", nil); w.Code != 400 {
+	if w := do(t, h, "GET", "/api/kundali/"+id+"/visual-chart?division=D6", nil); w.Code != 400 {
 		t.Fatalf("bad division %d", w.Code)
 	}
 	if w := do(t, h, "GET", "/api/kundali/knd-missing/kp", nil); w.Code != 404 {

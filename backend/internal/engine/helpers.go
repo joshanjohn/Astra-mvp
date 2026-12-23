@@ -113,6 +113,7 @@ var divisionalMetadata = []vargaMeta{
 	{2, "D2", "Hora Chart", "Hora", "Wealth, liquid resources, and financial prosperity"},
 	{3, "D3", "Drekkana Chart", "Drekkana", "Siblings, courage, initiative, and self-effort"},
 	{4, "D4", "Chaturthamsha Chart", "Chaturthamsha", "Fixed assets, property, home, and fortune"},
+	{5, "D5", "Panchamsha Chart", "Panchamsha", "Fame, power, authority, and merit from past deeds"},
 	{7, "D7", "Saptamsha Chart", "Saptamsha", "Children, progeny, and creative legacy"},
 	{9, "D9", "Navamsa Chart", "Navamsa", "Marriage, dharma, inner strength, and planetary fruit"},
 	{10, "D10", "Dashamsha Chart", "Dashamsha", "Career, profession, authority, and public status"},

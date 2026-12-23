@@ -648,7 +648,7 @@ func (d *doc) transits(k *engine.Kundali) {
 
 func (d *doc) remainingVargas(k *engine.Kundali) {
 	var codes []string
-	for _, code := range []string{"D2", "D3", "D4", "D7", "D12", "D16", "D20", "D24", "D27", "D30", "D40", "D45", "D60"} {
+	for _, code := range []string{"D2", "D3", "D4", "D5", "D7", "D12", "D16", "D20", "D24", "D27", "D30", "D40", "D45", "D60"} {
 		if k.DivisionalCharts.Get(code) != nil {
 			codes = append(codes, code)
 		}
