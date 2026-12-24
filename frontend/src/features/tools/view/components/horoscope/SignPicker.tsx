@@ -1,8 +1,7 @@
 import { useEffect, useRef } from 'react';
 
-import { ZODIAC } from '../../../../../components/sacred/ZodiacWheel';
-
-const TEXT = '\uFE0E';
+import { RashiGlyph } from '../../../../../components/sacred/RashiGlyph';
+import { RASHIS } from '../../../../../data/jyotish';
 
 interface SignPickerProps {
   value: string;
@@ -19,8 +18,8 @@ export function SignPicker({ value, onChange }: SignPickerProps) {
   }, [value]);
 
   const move = (step: number) => {
-    const i = ZODIAC.findIndex((z) => z.key === value);
-    const next = ZODIAC[(i + step + ZODIAC.length) % ZODIAC.length];
+    const i = RASHIS.findIndex((z) => z.key === value);
+    const next = RASHIS[(i + step + RASHIS.length) % RASHIS.length];
     onChange(next.key);
     requestAnimationFrame(() =>
       listRef.current?.querySelector<HTMLElement>(`[data-sign="${next.key}"]`)?.focus(),
@@ -43,7 +42,7 @@ export function SignPicker({ value, onChange }: SignPickerProps) {
       }}
       className="no-scrollbar flex gap-1.5 overflow-x-auto snap-x snap-mandatory -mx-gutter-mobile px-gutter-mobile md:mx-0 md:px-0 lg:grid lg:grid-cols-12 lg:overflow-visible pb-1"
     >
-      {ZODIAC.map((z) => {
+      {RASHIS.map((z) => {
         const active = z.key === value;
         return (
           <button
@@ -54,19 +53,13 @@ export function SignPicker({ value, onChange }: SignPickerProps) {
             data-sign={z.key}
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(z.key)}
-            className={`snap-center shrink-0 w-[76px] lg:w-auto min-h-[72px] flex flex-col items-center justify-center gap-0.5 rounded-lg border transition-colors ${
+            className={`snap-center shrink-0 w-[76px] lg:w-auto min-h-[84px] flex flex-col items-center justify-center gap-1.5 rounded-t-[36px] border transition-colors ${
               active
-                ? 'border-primary bg-primary text-on-primary'
-                : 'border-border-sand bg-surface-card text-on-surface hover:border-primary'
+                ? 'border-gold-hairline bg-kumkum text-night-ivory'
+                : 'border-gold-hairline/50 bg-night text-on-surface hover:border-primary'
             }`}
           >
-            <span
-              aria-hidden="true"
-              className={`text-[22px] leading-none ${active ? 'text-on-primary' : 'text-primary'}`}
-              style={{ fontFamily: "'Apple Symbols', 'Segoe UI Symbol', 'Noto Sans Symbols 2', serif" }}
-            >
-              {z.glyph + TEXT}
-            </span>
+            <RashiGlyph sign={z.key} className={`w-7 h-7 ${active ? '' : 'text-primary'}`} />
             <span className="font-label-md text-label-md">{z.name}</span>
           </button>
         );

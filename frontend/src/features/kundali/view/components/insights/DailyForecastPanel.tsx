@@ -73,19 +73,19 @@ export function DailyForecastPanel({ kundaliId }: { kundaliId: string }) {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               {d.narrative.opportunity && (
                 <div className="p-3 rounded-lg bg-status-success/10">
-                  <p className="font-label-sm text-label-sm uppercase text-status-success font-semibold">Opportunity</p>
+                  <p className="font-label-sm text-label-sm text-status-success font-semibold">Opportunity</p>
                   <p className="font-body-sm text-body-sm">{d.narrative.opportunity}</p>
                 </div>
               )}
               {d.narrative.caution && (
                 <div className="p-3 rounded-lg bg-status-danger/10">
-                  <p className="font-label-sm text-label-sm uppercase text-status-danger font-semibold">Caution</p>
+                  <p className="font-label-sm text-label-sm text-status-danger font-semibold">Caution</p>
                   <p className="font-body-sm text-body-sm">{d.narrative.caution}</p>
                 </div>
               )}
               {d.narrative.best_use && (
                 <div className="p-3 rounded-lg bg-surface-container-low">
-                  <p className="font-label-sm text-label-sm uppercase text-secondary font-semibold">Best use of the day</p>
+                  <p className="font-label-sm text-label-sm text-secondary font-semibold">Best use of the day</p>
                   <p className="font-body-sm text-body-sm">{d.narrative.best_use}</p>
                 </div>
               )}
@@ -95,7 +95,7 @@ export function DailyForecastPanel({ kundaliId }: { kundaliId: string }) {
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
             {Object.entries(d.scores).map(([key, s]) => (
               <div key={key} className="p-3 rounded-xl bg-surface-card border border-border-sand/60 text-center">
-                <p className="font-label-sm text-label-sm uppercase text-text-muted">{SCORE_LABELS[key] ?? humanize(key)}</p>
+                <p className="font-label-sm text-label-sm text-text-muted">{SCORE_LABELS[key] ?? humanize(key)}</p>
                 <p className="font-headline-md text-headline-md text-on-surface">{s.score}</p>
                 <span className={`px-2 py-0.5 rounded text-label-sm font-semibold ${toneClasses(s.band)}`}>{humanize(s.band)}</span>
               </div>

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 
-import { OfferImage } from '../../../../components/offers/OfferImage';
+import { Plate } from '../../../../components/sacred/Plate';
 import { MaterialIcon } from '../../../../components/ui/MaterialIcon';
 import { CONSULTATION, rupees } from '../../../../data/offers';
 import { Reveal } from '../../../../components/motion/Reveal';
@@ -8,12 +8,11 @@ import { Reveal } from '../../../../components/motion/Reveal';
 export function ConsultationBand() {
   const c = CONSULTATION;
   return (
-    <div className="grid grid-cols-1 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-space-lg md:gap-space-xl items-center bg-surface-card border border-border-sand rounded-xl p-space-md md:p-space-lg">
-      <OfferImage src={c.image} alt={c.imageAlt} fallbackIcon="support_agent" className="w-full aspect-[4/3] rounded-lg" />
+    <div className="grid grid-cols-1 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-space-lg md:gap-space-xl items-center ">
+      <Plate name={c.art} alt={c.imageAlt} className="w-full aspect-[4/3]" />
       <div>
-        <p className="font-label-md text-label-md text-text-muted">One-time · 60 minutes</p>
-        <Reveal as="h3" variant="wipe" className="mt-1 font-headline-md text-headline-sm md:text-headline-md text-on-surface">Talk to an astrologer</Reveal>
-        <p className="mt-space-sm font-body-lg text-body-md md:text-body-lg text-on-surface-variant max-w-[52ch]">{c.promise}</p>
+        <Reveal as="h3" variant="wipe" className="font-headline-md text-[28px] leading-9 md:text-[34px] md:leading-[42px] text-on-surface">Talk to an astrologer</Reveal>
+        <p className="mt-space-sm font-body-lg text-[18px] leading-7 md:text-body-lg text-on-surface-variant max-w-[52ch]">{c.promise}</p>
         <ul className="mt-space-md space-y-2">
           {c.includes.map((i) => (
             <li key={i} className="flex gap-2.5 font-body-md text-body-md text-on-surface">

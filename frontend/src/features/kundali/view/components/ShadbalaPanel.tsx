@@ -17,7 +17,7 @@ export function ShadbalaPanel({ shadbala }: ShadbalaPanelProps) {
 
       <table className="w-full text-left border-collapse min-w-[760px]">
         <thead>
-          <tr className="border-b border-border-sand bg-surface-container-low font-label-sm text-label-sm uppercase text-secondary">
+          <tr className="border-b border-border-sand bg-surface-container-low font-label-sm text-label-sm text-secondary">
             <th scope="col" className="py-2 px-2.5">Planet</th>
             <th scope="col" className="py-2 px-2.5">Sthana</th>
             <th scope="col" className="py-2 px-2.5">Dig</th>

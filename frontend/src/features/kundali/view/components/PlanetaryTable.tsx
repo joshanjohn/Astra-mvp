@@ -20,7 +20,7 @@ export function PlanetaryTable({ planets }: PlanetaryTableProps) {
           Sidereal Planetary Longitudes, Nakshatras &amp; Vedic Dignities
         </caption>
         <thead>
-          <tr className="border-b border-border-sand bg-surface-container-low font-label-sm text-label-sm uppercase text-secondary">
+          <tr className="border-b border-border-sand bg-surface-container-low font-label-sm text-label-sm text-secondary">
             <th scope="col" className="py-2.5 px-3">Body</th>
             <th scope="col" className="py-2.5 px-3">Sidereal°</th>
             <th scope="col" className="py-2.5 px-3">Rashi (Sign)</th>

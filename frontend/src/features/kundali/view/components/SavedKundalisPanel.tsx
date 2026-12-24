@@ -50,7 +50,7 @@ export function SavedKundalisPanel({
                   <span className="font-title-md text-title-md text-on-surface font-bold truncate">
                     {rec.fullName}
                   </span>
-                  <span className="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-surface-card text-secondary">
+                  <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-surface-card text-secondary">
                     {rec.ayanamsa}
                   </span>
                 </div>

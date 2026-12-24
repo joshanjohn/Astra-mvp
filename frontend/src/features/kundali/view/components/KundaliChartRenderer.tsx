@@ -98,7 +98,7 @@ export function KundaliChartRenderer({
       canvas.height = 800;
       const ctx = canvas.getContext('2d');
       if (ctx) {
-        ctx.fillStyle = '#fcf9f4';
+        ctx.fillStyle = '#EED9A8';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.drawImage(img, 0, 0, 800, 800);
         canvas.toBlob((pngBlob) => {
@@ -137,25 +137,25 @@ export function KundaliChartRenderer({
               y="10"
               width="380"
               height="380"
-              fill="#fcf9f4"
-              stroke="#4a607a"
+              fill="#EED9A8"
+              stroke="#64200F"
               strokeWidth="2.2"
             />
             <polygon
               points="200,10 390,200 200,390 10,200"
-              fill="#ffffff"
-              stroke="#4a607a"
+              fill="#F6E8C6"
+              stroke="#64200F"
               strokeWidth="2"
             />
-            <line x1="10" y1="10" x2="390" y2="390" stroke="#4a607a" strokeWidth="1.5" />
-            <line x1="10" y1="390" x2="390" y2="10" stroke="#4a607a" strokeWidth="1.5" />
+            <line x1="10" y1="10" x2="390" y2="390" stroke="#64200F" strokeWidth="1.5" />
+            <line x1="10" y1="390" x2="390" y2="10" stroke="#64200F" strokeWidth="1.5" />
             <text
               x="200"
               y="52"
               textAnchor="middle"
               fontSize="10"
               fontWeight="bold"
-              fill="#944600"
+              fill="#8E2A16"
             >
               ASC • {chart.ascendant.signAbbr}
             </text>
@@ -173,7 +173,7 @@ export function KundaliChartRenderer({
                     cx={pt.x}
                     cy={pt.y - 17}
                     r="11"
-                    fill={isSelected ? '#ffdbc7' : 'transparent'}
+                    fill={isSelected ? '#E0B04A' : 'transparent'}
                   />
                   <text
                     x={pt.x}
@@ -181,7 +181,7 @@ export function KundaliChartRenderer({
                     textAnchor="middle"
                     fontSize="10"
                     fontFamily="monospace"
-                    fill={house.houseNumber === 1 ? '#944600' : '#4a607a'}
+                    fill={house.houseNumber === 1 ? '#8E2A16' : '#64200F'}
                     fontWeight={house.houseNumber === 1 ? 'bold' : 'normal'}
                   >
                     {house.signNumber}
@@ -197,7 +197,7 @@ export function KundaliChartRenderer({
                         textAnchor="middle"
                         fontSize="11.5"
                         fontWeight="bold"
-                        fill={p.isRetrograde ? '#b95a00' : '#1c1c19'}
+                        fill={p.isRetrograde ? '#A93A20' : '#2A1508'}
                         onMouseEnter={() => setHoveredPlanet(p)}
                         onMouseLeave={() => setHoveredPlanet(null)}
                       >
@@ -219,8 +219,8 @@ export function KundaliChartRenderer({
               y="10"
               width="380"
               height="380"
-              fill="#fcf9f4"
-              stroke="#4a607a"
+              fill="#EED9A8"
+              stroke="#64200F"
               strokeWidth="2.2"
             />
             <rect
@@ -228,8 +228,8 @@ export function KundaliChartRenderer({
               y="105"
               width="190"
               height="190"
-              fill="#f6f3ee"
-              stroke="#4a607a"
+              fill="#EAD29B"
+              stroke="#64200F"
               strokeWidth="1.5"
             />
             <text
@@ -238,11 +238,11 @@ export function KundaliChartRenderer({
               textAnchor="middle"
               fontSize="14"
               fontWeight="bold"
-              fill="#944600"
+              fill="#8E2A16"
             >
               {chart.code} • {chart.sanskrit}
             </text>
-            <text x="200" y="214" textAnchor="middle" fontSize="11" fill="#4a607a">
+            <text x="200" y="214" textAnchor="middle" fontSize="11" fill="#64200F">
               Lagna: {chart.ascendant.signName}
             </text>
             {Object.entries(SOUTH_BOXES).map(([sNumStr, box]) => {
@@ -263,8 +263,8 @@ export function KundaliChartRenderer({
                     y={y}
                     width="95"
                     height="95"
-                    fill={isSel ? '#ffdbc7' : isAsc ? '#fff3eb' : '#ffffff'}
-                    stroke="#4a607a"
+                    fill={isSel ? '#E0B04A' : isAsc ? '#EFC98A' : '#F6E8C6'}
+                    stroke="#64200F"
                     strokeWidth="1.2"
                   />
                   <text
@@ -272,7 +272,7 @@ export function KundaliChartRenderer({
                     y={y + 15}
                     fontSize="9.5"
                     fontWeight="bold"
-                    fill={isAsc ? '#944600' : '#4a607a'}
+                    fill={isAsc ? '#8E2A16' : '#64200F'}
                   >
                     {house.signAbbr}
                     {isAsc ? ' (Asc)' : ''}
@@ -284,7 +284,7 @@ export function KundaliChartRenderer({
                       y={y + 34 + Math.floor(idx / 2) * 16}
                       fontSize="11"
                       fontWeight="bold"
-                      fill={p.isRetrograde ? '#b95a00' : '#1c1c19'}
+                      fill={p.isRetrograde ? '#A93A20' : '#2A1508'}
                       onMouseEnter={() => setHoveredPlanet(p)}
                       onMouseLeave={() => setHoveredPlanet(null)}
                     >
@@ -305,29 +305,29 @@ export function KundaliChartRenderer({
               y="10"
               width="380"
               height="380"
-              fill="#ffffff"
-              stroke="#4a607a"
+              fill="#F6E8C6"
+              stroke="#64200F"
               strokeWidth="2.2"
             />
-            <line x1="136.6" y1="10" x2="136.6" y2="390" stroke="#4a607a" strokeWidth="1.5" />
-            <line x1="263.3" y1="10" x2="263.3" y2="390" stroke="#4a607a" strokeWidth="1.5" />
-            <line x1="10" y1="136.6" x2="390" y2="136.6" stroke="#4a607a" strokeWidth="1.5" />
-            <line x1="10" y1="263.3" x2="390" y2="263.3" stroke="#4a607a" strokeWidth="1.5" />
-            <line x1="10" y1="10" x2="136.6" y2="136.6" stroke="#4a607a" strokeWidth="1.2" />
-            <line x1="390" y1="10" x2="263.3" y2="136.6" stroke="#4a607a" strokeWidth="1.2" />
-            <line x1="10" y1="390" x2="136.6" y2="263.3" stroke="#4a607a" strokeWidth="1.2" />
-            <line x1="390" y1="390" x2="263.3" y2="263.3" stroke="#4a607a" strokeWidth="1.2" />
+            <line x1="136.6" y1="10" x2="136.6" y2="390" stroke="#64200F" strokeWidth="1.5" />
+            <line x1="263.3" y1="10" x2="263.3" y2="390" stroke="#64200F" strokeWidth="1.5" />
+            <line x1="10" y1="136.6" x2="390" y2="136.6" stroke="#64200F" strokeWidth="1.5" />
+            <line x1="10" y1="263.3" x2="390" y2="263.3" stroke="#64200F" strokeWidth="1.5" />
+            <line x1="10" y1="10" x2="136.6" y2="136.6" stroke="#64200F" strokeWidth="1.2" />
+            <line x1="390" y1="10" x2="263.3" y2="136.6" stroke="#64200F" strokeWidth="1.2" />
+            <line x1="10" y1="390" x2="136.6" y2="263.3" stroke="#64200F" strokeWidth="1.2" />
+            <line x1="390" y1="390" x2="263.3" y2="263.3" stroke="#64200F" strokeWidth="1.2" />
             <text
               x="200"
               y="194"
               textAnchor="middle"
               fontSize="14"
               fontWeight="bold"
-              fill="#944600"
+              fill="#8E2A16"
             >
               {chart.code} • East Indian
             </text>
-            <text x="200" y="214" textAnchor="middle" fontSize="10.5" fill="#4a607a">
+            <text x="200" y="214" textAnchor="middle" fontSize="10.5" fill="#64200F">
               Asc: {chart.ascendant.signName}
             </text>
             {Object.entries(EAST_COORDS).map(([sNumStr, pt]) => {
@@ -346,7 +346,7 @@ export function KundaliChartRenderer({
                     textAnchor="middle"
                     fontSize="9.5"
                     fontWeight="bold"
-                    fill={isAsc ? '#944600' : '#4a607a'}
+                    fill={isAsc ? '#8E2A16' : '#64200F'}
                   >
                     {house.signAbbr}
                     {isAsc ? '*' : ''}
@@ -359,7 +359,7 @@ export function KundaliChartRenderer({
                       textAnchor="middle"
                       fontSize="10.5"
                       fontWeight="bold"
-                      fill={p.isRetrograde ? '#b95a00' : '#1c1c19'}
+                      fill={p.isRetrograde ? '#A93A20' : '#2A1508'}
                       onMouseEnter={() => setHoveredPlanet(p)}
                       onMouseLeave={() => setHoveredPlanet(null)}
                     >
@@ -380,7 +380,7 @@ export function KundaliChartRenderer({
     <div className="bg-surface-card rounded-xl p-space-md md:p-space-lg shadow-sm border border-border-sand/60 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span className="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">
+          <span className="font-label-sm text-label-sm text-primary font-bold">
             {chart.code} • {chart.sanskrit}
           </span>
           <h3 className="font-title-lg text-title-lg text-on-surface">{chart.name}</h3>

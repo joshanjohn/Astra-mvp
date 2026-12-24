@@ -22,7 +22,7 @@ export function StickyCheckoutBar({ price, isSubmitting, formId }: StickyCheckou
           type="submit"
           form={formId}
           disabled={isSubmitting}
-          className="w-full h-12 bg-primary active:bg-primary-container text-on-primary rounded-lg font-label-lg text-label-lg uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.99] disabled:opacity-75"
+          className="w-full h-12 bg-primary active:bg-primary-container text-on-primary rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.99] disabled:opacity-75"
         >
           {isSubmitting ? (
             <>

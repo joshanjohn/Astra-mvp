@@ -112,7 +112,7 @@ export function TransitDashboard({ kundaliId, initialTransits }: TransitDashboar
             Planetary Transits for {transits.transitDate}
           </caption>
           <thead>
-            <tr className="border-b border-border-sand bg-surface-container-low font-label-sm text-label-sm uppercase text-secondary">
+            <tr className="border-b border-border-sand bg-surface-container-low font-label-sm text-label-sm text-secondary">
               <th scope="col" className="py-2 px-3">Planet</th>
               <th scope="col" className="py-2 px-3">Transit Sign</th>
               <th scope="col" className="py-2 px-3">Degree</th>

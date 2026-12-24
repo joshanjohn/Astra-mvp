@@ -34,7 +34,7 @@ export function KpSystemPanel({ kundaliId }: { kundaliId: string }) {
         <table className="w-full text-left border-collapse min-w-[720px]">
           <caption className="text-left font-title-lg text-title-lg text-on-surface pb-3">Cuspal sub-lords &amp; house significators</caption>
           <thead>
-            <tr className="border-b border-border-sand bg-surface-container-low font-label-sm text-label-sm uppercase text-secondary">
+            <tr className="border-b border-border-sand bg-surface-container-low font-label-sm text-label-sm text-secondary">
               <th scope="col" className={th}>Cusp</th>
               <th scope="col" className={th}>Sign</th>
               <th scope="col" className={th}>Degree</th>
@@ -65,7 +65,7 @@ export function KpSystemPanel({ kundaliId }: { kundaliId: string }) {
           <table className="w-full text-left border-collapse min-w-[600px]">
             <caption className="text-left font-title-lg text-title-lg text-on-surface pb-3">Planets: star &amp; sub lords</caption>
             <thead>
-              <tr className="border-b border-border-sand bg-surface-container-low font-label-sm text-label-sm uppercase text-secondary">
+              <tr className="border-b border-border-sand bg-surface-container-low font-label-sm text-label-sm text-secondary">
                 <th scope="col" className={th}>Planet</th>
                 <th scope="col" className={th}>Sign &amp; degree</th>
                 <th scope="col" className={th}>House</th>

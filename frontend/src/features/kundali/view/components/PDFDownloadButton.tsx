@@ -33,7 +33,7 @@ export function PDFDownloadButton({ kundaliId, fullName }: PDFDownloadButtonProp
         type="button"
         onClick={handleDownload}
         disabled={downloading}
-        className="h-12 px-5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg uppercase tracking-wider shadow-md inline-flex items-center gap-2 transition-colors disabled:opacity-70"
+        className="h-12 px-5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg shadow-md inline-flex items-center gap-2 transition-colors disabled:opacity-70"
       >
         {downloading ? (
           <>

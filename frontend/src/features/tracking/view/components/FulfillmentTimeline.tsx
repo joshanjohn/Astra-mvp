@@ -16,7 +16,7 @@ export function FulfillmentTimeline() {
             Order Progress
           </Reveal>
         </div>
-        <span className="font-label-sm text-label-sm px-2.5 py-1 rounded bg-secondary-fixed text-on-secondary-fixed font-bold uppercase tracking-wider shrink-0">
+        <span className="font-label-sm text-label-sm px-2.5 py-1 rounded bg-secondary-fixed text-on-secondary-fixed font-bold shrink-0">
           Step 3 of 4
         </span>
       </div>
@@ -35,7 +35,7 @@ export function FulfillmentTimeline() {
           return (
             <li
               key={milestone.id}
-              className={`relative flex items-start gap-space-md ${isPending ? 'opacity-70' : ''}`}
+              className={`relative flex items-start gap-space-md ${isPending ? 'opacity-80' : ''}`}
             >
               {isDone && (
                 <div className="relative z-10 w-6 h-6 -ml-6 rounded-full bg-status-success text-on-primary flex items-center justify-center ring-4 ring-surface-container-lowest shrink-0">
@@ -73,7 +73,7 @@ export function FulfillmentTimeline() {
                       {milestone.title}
                     </Reveal>
                     {isActive && (
-                      <span className="px-2 py-0.5 rounded bg-primary text-on-primary font-label-sm text-label-sm font-bold uppercase tracking-wide">
+                      <span className="px-2 py-0.5 rounded bg-primary text-on-primary font-label-sm text-label-sm font-bold ">
                         ACTIVE
                       </span>
                     )}

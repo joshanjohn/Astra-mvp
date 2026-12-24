@@ -23,7 +23,7 @@ export function EssentialDignitiesList({ dignities }: EssentialDignitiesListProp
             className="p-2.5 rounded-lg bg-surface-container-low flex items-center justify-between gap-2"
           >
             <div>
-              <p className="font-label-sm text-label-sm text-text-muted uppercase">
+              <p className="font-label-sm text-label-sm text-text-muted ">
                 {metric.label}
               </p>
               <p className="font-title-md text-title-md text-on-surface">{metric.value}</p>

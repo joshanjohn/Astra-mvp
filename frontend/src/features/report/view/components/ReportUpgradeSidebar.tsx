@@ -14,7 +14,7 @@ export function ReportUpgradeSidebar() {
       <div className="bg-surface-card rounded-xl p-space-lg shadow-sm relative overflow-hidden border border-border-sand/40">
         <div className="space-y-space-sm">
           <div className="flex items-center justify-between">
-            <span className="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-bold ">
               Recommended Next Step
             </span>
             <div className="flex items-baseline gap-1">
@@ -43,7 +43,7 @@ export function ReportUpgradeSidebar() {
 
           <Link
             to="/orders/tracking"
-            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg uppercase tracking-wider transition-colors shadow-sm"
+            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg transition-colors shadow-sm"
           >
             <span>Book 60 Mins Private Session</span>
             <MaterialIcon name="arrow_forward" className="text-[18px]" />

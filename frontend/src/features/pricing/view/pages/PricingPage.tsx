@@ -6,7 +6,6 @@ import { FaqList } from '../../../../components/offers/FaqList';
 import { PlanCards } from '../../../../components/offers/PlanCards';
 import { PlanComparison } from '../../../../components/offers/PlanComparison';
 import { FeaturedReportCard, TopicReportGrid } from '../../../../components/offers/ReportCards';
-import { OrnamentBand } from '../../../../components/sacred/OrnamentBand';
 import { MaterialIcon } from '../../../../components/ui/MaterialIcon';
 import { PRICING_FAQ } from '../../../../data/offers';
 import { routeMeta } from '../../../../seo/routes';
@@ -29,13 +28,11 @@ export function PricingPage() {
 
   return (
     <PageShell mobileHeaderTitle="Pricing">
-      <div className="relative max-w-[1200px] mx-auto px-gutter-mobile md:px-margin pt-space-lg md:pt-space-xl">
-        <OrnamentBand variant="lattice" orientation="vertical" className="hidden 2xl:block absolute -left-12 top-8 bottom-8 opacity-25" />
-        <OrnamentBand variant="lattice" orientation="vertical" className="hidden 2xl:block absolute -right-12 top-8 bottom-8 opacity-25" />
+      <div className="relative max-w-[1280px] mx-auto px-gutter-mobile md:px-margin pt-space-lg md:pt-space-xl">
 
         <header className="max-w-[60ch] pb-space-lg">
           <TextReveal as="h1" className="font-display-lg text-[40px] leading-[1.1] md:text-[56px] text-secondary">Prices and plans</TextReveal>
-          <Reveal as="p" delay={180} className="mt-space-sm font-body-lg text-body-md md:text-body-lg text-on-surface-variant">
+          <Reveal as="p" delay={180} className="mt-space-sm font-body-lg text-[18px] leading-7 md:text-body-lg text-on-surface-variant">
             Start free, follow your own chart all year, or order a single report. Every paid report is checked by an
             astrologer before you get it.
           </Reveal>
@@ -74,7 +71,7 @@ export function PricingPage() {
           intro="A PDF written from your birth chart, checked by an astrologer and emailed to you, usually within 2–4 hours."
         >
           <FeaturedReportCard />
-          <div className="mt-space-lg">
+          <div className="mt-space-2xl">
             <TopicReportGrid />
           </div>
           <p className="mt-space-lg font-body-md text-body-md text-on-surface-variant">

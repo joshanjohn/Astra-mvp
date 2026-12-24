@@ -16,11 +16,11 @@ export function InfluenceLeaves({ items }: { items: { text: string; tone: Horosc
       </Reveal>
       <ol className="relative flex flex-col gap-3">
         {/* the cord threading every leaf */}
-        <span aria-hidden="true" className="absolute z-10 left-[28px] -translate-x-1/2 top-2 bottom-2 w-[2px] bg-sandstone rounded" />
+        <span aria-hidden="true" className="absolute z-10 left-[28px] -translate-x-1/2 top-2 bottom-2 w-[2px] bg-kumkum" />
         {items.map((it, i) => {
           const tone = TONE_META[toneOf(it.tone)];
           return (
-            <Reveal as="li" key={it.text} delay={i * 70} className="relative thali-olla rounded-[18px] pl-14 pr-space-md py-3.5 flex items-start gap-2">
+            <Reveal as="li" key={it.text} delay={i * 70} className="folio relative thali-olla pl-14 pr-space-md py-3.5 flex items-start gap-2">
               <span aria-hidden="true" className="thali-olla-hole absolute left-[22px] top-1/2 -translate-y-1/2" />
               <MaterialIcon name={tone.icon} className="text-[18px] text-on-primary-fixed-variant mt-0.5 shrink-0" />
               <p className="font-body-editorial text-body-md md:text-body-lg text-on-primary-fixed">

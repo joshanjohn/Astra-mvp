@@ -21,7 +21,7 @@ export function DashaCycleLedger() {
 
       <div className="p-space-md rounded-xl bg-surface-container-low flex flex-col md:flex-row md:items-center justify-between gap-space-md">
         <div className="space-y-1">
-          <p className="font-label-sm text-label-sm text-text-muted uppercase tracking-wider">
+          <p className="font-label-sm text-label-sm text-text-muted ">
             Governing Major &amp; Sub-Period
           </p>
           <div className="flex items-baseline gap-2 flex-wrap">

@@ -1,49 +1,43 @@
-# Astra MVP — Design System ("Vedic Sanctum")
+# Astra MVP — Design System ("Gold Ink by Night")
 
-> Visual language, tokens and UI patterns. Source of truth: `frontend/tailwind.config.js` + `frontend/src/styles/index.css`.
-> Origin: Stitch **Astra-mvp-design** design system.
+> Visual language, tokens and UI patterns. Source of truth: `frontend/src/styles/pigments.css` (colour values) + `frontend/tailwind.config.js` + `frontend/src/styles/index.css`.
 >
-> **Last reviewed:** 2026-12-19
+> **Last reviewed:** 2026-12-24
 
 ---
 
 ## 1. Design intent
 
-A **warm, scholarly, hand-crafted** feel. Think aged manuscript and temple study, not mystical neon. The cues are handmade paper, palm-leaf manuscripts, sandalwood and botanical edges, and gold hairlines. The copy and visuals should come across as authoritative and human-reviewed rather than horoscope-app gimmicky.
+Indian manuscripts written in **gold ink on indigo-dyed leaves**, and the painted ceilings of temples that map the sky. Night is the ground, gold is the ink, sindoor red marks what is active, and palm leaf appears where there is something to read closely.
 
 Principles:
-- **Parchment first.** Pages sit on textured paper (`.paper-bg`). Cards are white or palm-leaf, never dark mode by default.
-- **Ornament is quiet.** Texture overlays use `mix-blend-mode: multiply` at 9–20% opacity and never compete with content.
-- **Trust signals are design elements.** Scholar verification, SLA timers, DPDP shields and credentials are given visual weight.
-- **Accessible by default.** Visible focus rings, `:user-invalid` validation that only fires after interaction, reduced-motion support and 48px touch targets.
+- **The sky is real.** The home page wheel shows where the nine grahas actually are, and the Moon's actual phase. Never replace it with a decorative spin.
+- **One bold thing per screen.** The wheel on the home page, the arch plate or Om mandala on a tool page. Everything around it stays quiet.
+- **Two grounds.** Night by default. Add `.folio` (with `.thali-olla` for the leaf texture) and every token inside re-inks itself for a light ground.
+- **Artwork is drawn, not stock.** SVG in code, original to Astra. New dependencies, icons and pictures must be MIT, Apache-2.0 or AI-made. Existing web fonts are SIL Open Font License.
+- **No template habits:** no all-caps labels, no eyebrow line above headings, no rounded shadow cards by default, no single coloured word in a title.
 
 ## 2. Color tokens
 
-Material-3-style roles (`on-*`, `*-container`, `*-fixed`) are defined in `frontend/tailwind.config.js`. The ones you'll use most:
+Material-3-style roles (`on-*`, `*-container`, `*-fixed`). Each has a night, a palm-leaf (`.folio`) and a print value in `pigments.css`. The ones you'll use most:
 
-| Token | Hex | Use |
-|---|---|---|
-| `surface` / `background` | `#fcf9f4` | Page parchment |
-| `surface-card` | `#FFFFFF` | Cards |
-| `surface-container-low` → `-highest` | `#f6f3ee` → `#e5e2dd` | Raised or nested areas |
-| `on-surface` | `#1c1c19` | Body text |
-| `on-surface-variant` | `#564337` | Secondary text (warm) |
-| `text-muted` | `#4A5568` | Meta and labels (cool) |
-| `primary` | `#944600` | Saffron-brown: CTAs, active nav, focus ring |
-| `primary-container` | `#b95a00` | Hover and emphasis |
-| `primary-fixed` | `#ffdbc7` | Soft saffron tint backgrounds |
-| `secondary` | `#4a607a` | Slate blue: info, secondary actions |
-| `tertiary` | `#535b74` | Rarely used neutral accent |
-| `gold-hairline` | `#D4AF37` | Dividers, premium borders, ornaments |
-| `night` / `night-ivory` | `#140d08` / `#efe6d2` | The one dark band (horoscope night sky) and its text |
-| `kumkum` / `sandstone` | `#8B261D` / `#B59F8A` | Ornament bands only (`OrnamentBand`), at 25–60% opacity; never text |
-| `border-sand` | `#E6DFD3` | Default card and input borders |
-| `outline` / `outline-variant` | `#897265` / `#ddc1b2` | Stronger / softer outlines |
-| `status-success` | `#059669` | Verified, done, valid input |
-| `status-warning` | `#D97706` | SLA pending, caution |
-| `status-danger` / `error` | `#DC2626` / `#ba1a1a` | Errors, invalid input |
+| Token | Night | Folio | Use |
+|---|---|---|---|
+| `surface` | `#11163D` | `#EED9A8` | Ground |
+| `surface-card`, `surface-container*` | `#1A2054` … | `#F4E3BA` … | Panels |
+| `surface-container-lowest` | `#0C1030` | `#FAF0D6` | Input wells |
+| `on-surface` / `on-surface-variant` / `text-muted` | `#F5EACF` / `#D6CBB6` / `#B3B0C6` | `#2A1508` / `#553319` / `#674525` | Text |
+| `primary` | `#E6B950` gold | `#8E2A16` madder ink | Main buttons, links, focus ring |
+| `secondary` | `#F2DDA4` | `#64200F` | Titles, selected toggles |
+| `gold-hairline` | `#D9A441` | `#A8741A` | Rules and outlines |
+| `kumkum` | `#BF3A21` | `#9C2A1C` | Active marks, the binding cord |
+| `madder` | `#7E1D1A` | same | Red bands (Moon signs, Complete plan) |
+| `night` / `night-ivory` | `#0B0F2E` / `#F5EACF` | | Footer, niches |
+| `status-*`, `error` | light tints | deep tints | Always with an icon or label |
 
-Rule: **Don't hard-code hex in components.** Use the token. The only hard-coded colours live in `index.css` texture classes.
+Every text/ground pair above is at least 4.5:1. Recheck after changing a value.
+
+Rule: **Don't hard-code hex in components.** Use the token. Hard-coded colours are allowed only in drawn artwork (`Plate.tsx`, the Moon in `SkyWheel.tsx`) and in `KundaliChartRenderer`, whose SVG is exported as a file.
 
 ## 3. Typography
 
@@ -51,11 +45,11 @@ Fonts are loaded from Google Fonts in `frontend/index.html`.
 
 | Role | Family | Token(s) |
 |---|---|---|
-| Display / headlines | **Yatra One** → Cormorant Garamond | `display-lg` 48/56, `headline-lg` 36/44, `headline-md` 24/32, `headline-sm` 20/28 (plus `-mobile` variants 34/42, 28/36) |
-| Titles | **Cormorant Garamond** 600 | `title-lg` 18/26, `title-md` 16/24 |
-| Narrative / report prose | **Crimson Pro** | `body-editorial` |
-| UI body | **Plus Jakarta Sans** | `body-lg` 18/28, `body-md` 15/24 (default on `<body>`), `body-sm` 13/20 |
-| Labels | **Plus Jakarta Sans** 500–600 | `label-lg` 14, `label-md` 12, `label-sm` 11 (+0.05em tracking) |
+| Display / headlines | **Yatra One** → Tiro Devanagari | `display-lg` 48/56, `headline-lg` 36/44, `headline-md` 24/32, `headline-sm` 20/28 (plus `-mobile` variants 34/42, 28/36) |
+| Titles | **Crimson Pro** 600 | `title-lg` 21/28, `title-md` 18/25 |
+| Intros, narrative, report prose | **Crimson Pro** | `body-lg` 20/30, `body-editorial` |
+| UI body | **Plus Jakarta Sans** | `body-md` 15/24 (default on `<body>`), `body-sm` 13/20 |
+| Labels | **Plus Jakarta Sans** 500–600 | `label-lg` 14, `label-md` 12, `label-sm` 11. Sentence case |
 | Sanskrit / Devanagari | **Tiro Devanagari Sanskrit** | `scripture` |
 | Icons | Material Symbols Outlined | via `<MaterialIcon name="…" />` |
 
@@ -65,22 +59,19 @@ Pair each family token with its matching size token: `font-headline-md text-head
 
 - **Spacing:** `space-xs` 4 · `space-sm` 8 · `space-md` 16 · `space-lg` 24 · `space-xl` 40 · `space-2xl` 64
 - **Page margins:** `margin` 40px desktop / `margin-mobile` 16px. **Gutters:** `gutter` 24 / `gutter-mobile` 16
-- **Radius:** deliberately tight. `DEFAULT` 2px, `lg` 4px, `xl` 8px, `full` 12px. ⚠️ `rounded-full` is **12px, not a pill or circle**. For true circles use `rounded-[9999px]`.
+- **Radius:** deliberately tight. `DEFAULT` 2px, `lg` 3px, `xl` 4px, `full` 12px. ⚠️ `rounded-full` is **12px, not a pill or circle**. For true circles use `rounded-[9999px]`.
 - **Header offset:** `<main>` uses `pt-16 md:pt-20`. Bottom padding `pb-24` clears the mobile tab bar.
 - **Breakpoints:** the bottom nav shows below `lg` (1024px) and the header's full nav from `lg` up, so tablets and small laptops keep a nav. The compact mobile header switches at `md`.
 
-## 5. Textures & motifs (`frontend/src/styles/index.css`)
+## 5. Textures & motifs
 
 | Class / component | What it does |
 |---|---|
-| `.paper-bg` | Tiled `paper-texture.png` under a parchment wash, set on `<body>` |
-| `.floral-edges-top` / `.powder-edges-bottom` | Fixed full-viewport botanical (top) and sandalwood powder (bottom) fades, rendered by `<AmbientBackdrop>` |
-| `<SectionAccent variant="floral\|powder\|leaves\|sacred">` | Absolute background accent inside a `relative` section |
-| `<ThaliOllaCard holePlacement="top\|sides">` / `.thali-olla` | Palm-leaf manuscript card with ruled lines, inset shadows and binding holes. Used for premium content (Talapatra edition) |
-| `.zodiac-spin` | 90s rotating zodiac wheel. Stops under `prefers-reduced-motion` |
-| `<BrandEmblem>` | Surya emblem logo (`/images/surya-emblem.png`) |
-
-Images live in `frontend/public/images/` (astrologer portraits, edges, palm leaves, sacred symbols, paper).
+| `.night-paper` | Indigo ground with sparse gold flecks (inline SVG tile), on `<body>` |
+| `.folio` | Switches every token inside to the palm-leaf inks |
+| `.thali-olla` / `<ThaliOllaCard>` | Palm-leaf texture (`leaf-texture.webp`) and binding holes. Always with `.folio` |
+| `.plate` | Gold outline standing off a picture |
+| `<BrandEmblem>` | Sun yantra mark; the favicon is the same drawing |
 
 ## 6. Component patterns
 
@@ -93,33 +84,38 @@ Images live in `frontend/public/images/` (astrologer portraits, edges, palm leav
   - `<Reveal variant="wipe">`: card and panel headings, written left to right. `<Reveal>` (rise): intros and short lists; stagger a row with `delay` in 70–90ms steps.
   - `<CountUp>`: headline scores only. Never prices.
   - Do not animate form labels, tables, errors or navigation. Hidden start states live only inside `@media screen and (prefers-reduced-motion: no-preference)`, so print and reduced motion always show the full text.
-- **Sacred motifs** (`frontend/src/components/sacred/`, original drawings, all `aria-hidden`):
+- **Navigation marks:** one shared framer-motion `layoutId` mark slides to the page you open. Menus unroll with `AnimatePresence`.
+- **Sacred motifs** (`frontend/src/components/sacred/`, original drawings, all `aria-hidden` unless given `alt`):
 
-| Component | Inspired by | Where | Motion |
-|---|---|---|---|
-| `ParticleField variant="mandala"` | carved concentric mandala | landing hero, behind today's Panchang | WebGL gold dust in 13 ornament rings (beads, teeth, petals) turning in alternate directions, loose dust drifting out, parts around the mouse |
-| `ParticleField variant="stars"` | night sky | landing horoscope band (`bg-night`) | WebGL twinkling starfield drifting slowly |
-| `ZodiacWheel` | 12-sign wheel with ruling planets | horoscope band; `compact` on the Kundali page header | draws itself in on view; turns to the hovered or focused sign; centre sun turns slowly |
-| `OmMandala` | ॐ in a lotus mandala | every tool page header (`ToolHeader`) | petals open on mount; outer ring turns slowly |
-| `SuryaHalo` | sun halo with flame rays and a peacock-feather eye | consultation band | rays rise on view; ring turns slowly |
-| `MandalaSpinner` | ornament rings | `LoadingBlock` | three rings counter-rotate |
-| `OrnamentBand` | hand-printed textile borders: `beads` (bead chain with rosettes), `lattice` (eight-point stars), `vine` (flowering vine) | `beads` between landing sections and under the horoscope sign picker; `vine` above the horoscope footnote; `lattice` as page-edge rails from `2xl` | none (a repeating SVG pattern) |
-| palm-leaf slips (`.thali-olla` + `.thali-olla-hole`, threaded on one cord) | bound palm-leaf manuscripts | horoscope "Longer-term influences" | none |
+| Component | Where | Motion |
+|---|---|---|
+| `SkyWheel` + `utils/sky.ts` | home hero | Rings turn into alignment, grahas travel from 0° Mesha to their place once, then rest. Pointing at a graha reads out its sign |
+| `Plate` (ten subjects) | tools, reports, consultation | none |
+| `RashiGlyph` | wheel, niches, sign picker | draws itself when a niche is pointed at |
+| Sign niches (`SkySection`) | home, on `bg-madder` | a red lamp glow rises on hover or focus |
+| `Diya` | consultation | flame wavers; still under reduced motion |
+| `LotusMoulding` | top of the red band and footer | none |
+| `ManuscriptRule` | between page sections | none |
+| Binding cord (`ProcessSection`) | order steps | drawn by scroll position |
+| `OmMandala` | tool page headers | petals open on mount; outer ring turns slowly |
+| `ParticleField variant="stars"` | home hero | WebGL twinkling starfield |
+| `MandalaSpinner` | `LoadingBlock` | three rings counter-rotate |
+
+  `utils/sky.ts` is a low-precision picture of the sky (within about 0.2°). Charts, Panchang and reports always use the API.
 
 - **Horoscope charts** (`features/tools/view/components/horoscope/`): one hue (primary) for magnitude. Area scores are meters (8px bar on `surface-container-high`) coloured by tone, always with the tone's icon and label (Favourable / Mixed / Take care). Multi-day periods add a column chart (≤24px columns, 4px rounded tops, 2px gaps, 0/50/100 axis); the strongest column is solid and labelled, the rest at 30%. Hover or focus shows the day's numbers; a visually hidden table carries every value.
 
   WebGL rules (`ParticleField.tsx`): no library; one static buffer and one draw call per frame, with all motion in the vertex shader. Device pixel ratio is capped at 1.75. The particle budget follows screen width (7,000 mandala grains on desktop, 3,200 on phones; stars by area). The loop runs only while the canvas is on screen and the tab is visible. Reduced motion draws one still frame. Without WebGL the layer is simply absent. Measured at 1440×900: about 0.7–1 ms of GPU time per frame.
 - **Offers** (`frontend/src/components/offers/`, data from `src/data/offers.ts`):
-  - `PlanCards`: three plans; **Complete** is the anchor card (`bg-night`, gold "Best value" badge, struck-through worth, "Save ₹264"). Personal has the primary button, Free an outline button.
-  - `FeaturedReportCard` (ThaliOllaCard, sections checklist, ₹399 against a struck-through ₹597) and `ReportCard` (image, pages, promise, "Answers questions like", price, "Order now"). `TopicReportGrid` sets its columns to the card count so no card sits alone on a row.
+  - `PlanCards`: three plans; **Complete** is the anchor card (`bg-madder`, gold "Best value" badge, struck-through worth, "Save ₹264"). Personal has the primary button, Free an outline button.
+  - `FeaturedReportCard` (ThaliOllaCard, sections checklist, ₹399 against a struck-through ₹597) and `ReportCard` (plate, promise, "Answers questions like", price, "Order now"). `TopicReportGrid` sets its columns to the card count so no card sits alone on a row.
   - `PlanComparison` (real `<table>`, Complete column tinted), `FaqList` (`<details>` with an `h3` in each summary), `Assurances` (reviewed by an astrologer, 2–4 hours, three languages, private).
-  - `OfferImage`: lazy image with an icon panel fallback (`aria-hidden` when decorative).
   - Pricing tactics in use: anchor the bundle first, show the saving and the per-day price ("About ₹1 a day"), repeat assurances near every price, one primary action per card. Never invent urgency, fake counters or fake reviews.
 - **Downloadable PDF** (`backend/internal/pdf`, fpdf core fonts): Times bold for headings (slate, 20pt) over a kumkum bead rule, Helvetica 9.5pt body at 1.38 line height, 16mm margins. Tables have sand header rows, zebra rows and hairline rules (no grid); the current dasha row is tinted `#fde9d9`. Callouts are white with a gold left bar. The cover has a vector mandala in a double gold frame. Plain-language sections come first, reference tables after.
-- **Forms:** inputs use `.input-field` to get `:user-invalid` (red border, `#fff6f5` fill) and `:user-valid` (green border). Use real `autocomplete` attributes. Sticky checkout bar on intake.
-- **Cards:** white `surface-card` + `border-sand` + small radius. Premium = `ThaliOllaCard` or a gold hairline.
+- **Forms:** inputs use `.input-field` to get `:user-invalid` (red border, tinted fill) and `:user-valid` (green border). Use real `autocomplete` attributes. Sticky checkout bar on intake.
+- **Cards:** `surface-card` + `border-sand`, near-square corners. Premium = `ThaliOllaCard` or a gold hairline.
 - **Badges:** small `label-sm` uppercase pills, toned `primary | secondary | success | neutral` (see `DignityMetric.badgeTone`).
-- **Charts:** Kundali charts are SVG with North (diamond), South (grid) and East styles. They support hover/house inspection, a fullscreen `<dialog>`, and PNG/SVG export (`KundaliChartRenderer`). The backend has its own SVG renderer for PDFs (`chartSvgService.py`). **Keep the two visually consistent.**
+- **Charts:** Kundali charts are SVG with North (diamond), South (grid) and East styles. They support hover/house inspection, a fullscreen `<dialog>`, and PNG/SVG export (`KundaliChartRenderer`). The backend has its own SVG renderer for PDFs (`chartSvgService.py`). The web chart is madder ink on palm leaf; the PDF keeps its own light print palette. Keep geometry and labels the same.
 - **Print:** `@media print` hides header, footer, nav and `.no-print`. Report pages are print-friendly.
 
 ## 7. Accessibility checklist

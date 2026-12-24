@@ -87,7 +87,7 @@ export function DashaInsightsPanel({ kundaliId }: { kundaliId: string }) {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {running.map((f) => (
             <div key={f.id} className="p-4 rounded-lg bg-surface-container-low">
-              <p className="font-label-sm text-label-sm uppercase text-text-muted">{f.evidence.level_label}</p>
+              <p className="font-label-sm text-label-sm text-text-muted">{f.evidence.level_label}</p>
               <p className="font-title-md text-title-md text-on-surface font-bold">{titleCase(f.evidence.lord)}</p>
               <p className="font-label-sm text-label-sm text-primary">
                 {f.evidence.start_date} → {f.evidence.end_date}

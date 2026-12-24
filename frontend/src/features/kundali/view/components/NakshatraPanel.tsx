@@ -15,7 +15,7 @@ export function NakshatraPanel({ planets }: NakshatraPanelProps) {
         <section className="bg-surface-card rounded-xl p-space-lg shadow-sm border border-gold-hairline/50 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span className="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">
+              <span className="font-label-sm text-label-sm text-primary font-bold">
                 Janma Nakshatra (Birth Star)
               </span>
               <Reveal as="h3" variant="wipe" className="font-headline-md text-headline-md text-on-surface">
@@ -29,23 +29,23 @@ export function NakshatraPanel({ planets }: NakshatraPanelProps) {
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-body-sm">
             <div className="p-3 rounded-lg bg-surface-container-low">
-              <span className="block font-label-sm text-label-sm text-text-muted uppercase">Deity</span>
+              <span className="block font-label-sm text-label-sm text-text-muted ">Deity</span>
               <span className="font-semibold text-on-surface">{moon.nakshatra.deity}</span>
             </div>
             <div className="p-3 rounded-lg bg-surface-container-low">
-              <span className="block font-label-sm text-label-sm text-text-muted uppercase">Symbol &amp; Gana</span>
+              <span className="block font-label-sm text-label-sm text-text-muted ">Symbol &amp; Gana</span>
               <span className="font-semibold text-on-surface">
                 {moon.nakshatra.symbol} ({moon.nakshatra.gana})
               </span>
             </div>
             <div className="p-3 rounded-lg bg-surface-container-low">
-              <span className="block font-label-sm text-label-sm text-text-muted uppercase">Longitude Arc</span>
+              <span className="block font-label-sm text-label-sm text-text-muted ">Longitude Arc</span>
               <span className="font-mono font-semibold text-on-surface">
                 {moon.nakshatra.startLongitude.toFixed(2)}° – {moon.nakshatra.endLongitude.toFixed(2)}°
               </span>
             </div>
             <div className="p-3 rounded-lg bg-surface-container-low">
-              <span className="block font-label-sm text-label-sm text-text-muted uppercase">Navamsa Rashi</span>
+              <span className="block font-label-sm text-label-sm text-text-muted ">Navamsa Rashi</span>
               <span className="font-semibold text-on-surface">{moon.nakshatra.navamsaRashi}</span>
             </div>
           </div>
@@ -63,7 +63,7 @@ export function NakshatraPanel({ planets }: NakshatraPanelProps) {
             27-Nakshatra Graha Distribution
           </caption>
           <thead>
-            <tr className="border-b border-border-sand bg-surface-container-low font-label-sm text-label-sm uppercase text-secondary">
+            <tr className="border-b border-border-sand bg-surface-container-low font-label-sm text-label-sm text-secondary">
               <th scope="col" className="py-2 px-3">Graha</th>
               <th scope="col" className="py-2 px-3">Nakshatra (#)</th>
               <th scope="col" className="py-2 px-3">Pada</th>

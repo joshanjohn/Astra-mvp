@@ -15,7 +15,7 @@ export function ThaliOllaCard({
   holePlacement = 'top',
 }: ThaliOllaCardProps) {
   return (
-    <div className={`relative thali-olla rounded-xl overflow-hidden ${className}`}>
+    <div className={`folio relative thali-olla ${className}`}>
       {holePlacement === 'top' ? (
         <>
           <div aria-hidden="true" className="thali-olla-hole absolute top-3 left-3" />
@@ -23,8 +23,8 @@ export function ThaliOllaCard({
         </>
       ) : (
         <>
-          <div aria-hidden="true" className="thali-olla-hole absolute left-2.5 top-1/2 -translate-y-1/2" />
-          <div aria-hidden="true" className="thali-olla-hole absolute right-2.5 top-1/2 -translate-y-1/2" />
+          <div aria-hidden="true" className="thali-olla-hole hidden md:block absolute left-8 top-1/2 -translate-y-1/2" />
+          <div aria-hidden="true" className="thali-olla-hole hidden md:block absolute right-8 top-1/2 -translate-y-1/2" />
         </>
       )}
       {children}

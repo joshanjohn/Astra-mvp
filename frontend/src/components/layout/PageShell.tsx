@@ -1,6 +1,5 @@
 import React from 'react';
 
-import { AmbientBackdrop } from './AmbientBackdrop';
 import { MobileBottomNav } from './MobileBottomNav';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
@@ -14,7 +13,7 @@ interface PageShellProps {
 }
 
 /**
- * Provides the consistent Vedic Sanctum ambient parchment frame, header, footer, and mobile nav.
+ * The frame every page sits in: header, main, footer and the phone tab bar.
  */
 export function PageShell({
   children,
@@ -25,7 +24,6 @@ export function PageShell({
 }: PageShellProps) {
   return (
     <div className="min-h-screen flex flex-col relative">
-      <AmbientBackdrop />
       <SiteHeader mobileTitle={mobileHeaderTitle} showBackButton={showBackButton} />
 
       <main

@@ -98,6 +98,8 @@ export interface ReportOffer {
   /** What is inside, section by section. */
   sections: { title: string; text: string }[];
   image: string;
+  /** Drawn plate shown for this report (components/sacred/Plate). */
+  art: 'full' | 'career' | 'love' | 'money';
   imageAlt: string;
   featured?: boolean;
   /** For the full report: what the topic reports cost separately. */
@@ -127,7 +129,8 @@ export const REPORT_OFFERS: ReportOffer[] = [
       { title: 'Simple remedies', text: 'Practical, low-cost remedies an astrologer suggests for the difficult periods.' },
     ],
     image: '/images/offers/full-horoscope.webp',
-    imageAlt: 'Illustrated palm-leaf manuscript opened over a birth chart',
+    art: 'full',
+    imageAlt: 'A bound palm-leaf manuscript under a gold sun',
     featured: true,
     worth: 199 * 3,
   },
@@ -150,7 +153,8 @@ export const REPORT_OFFERS: ReportOffer[] = [
       { title: 'Business or job', text: 'Whether your chart leans towards running something of your own.' },
     ],
     image: '/images/offers/career.webp',
-    imageAlt: 'Illustrated rising sun over a path of steps and a ledger',
+    art: 'career',
+    imageAlt: 'Steps climbing towards a rising sun',
   },
   {
     id: 'love-marriage',
@@ -171,7 +175,8 @@ export const REPORT_OFFERS: ReportOffer[] = [
       { title: 'Manglik check and remedies', text: 'Whether Mars affects your match, and simple ways to ease it.' },
     ],
     image: '/images/offers/love-marriage.webp',
-    imageAlt: 'Illustrated pair of lotus flowers joined by a garland',
+    art: 'love',
+    imageAlt: 'Two lotus flowers joined by a garland under a crescent moon',
   },
   {
     id: 'financial-wealth',
@@ -192,7 +197,8 @@ export const REPORT_OFFERS: ReportOffer[] = [
       { title: 'Remedies', text: 'Simple practices traditionally linked to steadier finances.' },
     ],
     image: '/images/offers/money-wealth.webp',
-    imageAlt: 'Illustrated brass pot of coins with a lamp and leaves',
+    art: 'money',
+    imageAlt: 'A brass kalash with mango leaves, a coconut and coins',
     note: 'This report describes astrological patterns. It is not investment advice and makes no promise of returns.',
   },
 ];
@@ -204,7 +210,8 @@ export const CONSULTATION = {
   promise: 'Ask an astrologer anything about your chart on a scheduled call.',
   includes: ['A full hour, booked at a time that suits you', 'Your chart prepared before the call', 'Ask about career, marriage, money or anything else'],
   image: '/images/offers/consultation.webp',
-  imageAlt: 'Illustrated astrologer’s desk with a lamp, chart and open book',
+  art: 'consultation' as const,
+  imageAlt: 'A lit brass lamp over an open book with a birth chart',
 };
 
 /** Promises every paid product keeps. Facts only: no ratings or counts we can't back. */

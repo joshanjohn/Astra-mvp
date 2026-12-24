@@ -166,7 +166,7 @@ export function BirthDetailsForm({
       <div className="flex flex-wrap items-center justify-between gap-3 pb-space-sm border-b border-surface-container">
         <div>
           <Reveal as="h2" variant="wipe" className="font-headline-md text-headline-md text-on-surface">
-            {editingId ? 'Edit Birth Details & Recalculate Kundali' : 'Enter Birth Coordinates'}
+            {editingId ? 'Edit Birth Details & Recalculate Kundali' : 'Enter your birth details'}
           </Reveal>
         </div>
 
@@ -268,7 +268,7 @@ export function BirthDetailsForm({
         {/* Autocomplete Birthplace Search */}
         <div className="flex flex-col gap-1.5 lg:col-span-2 relative">
           <label htmlFor="kundali-place-search" className="font-label-md text-label-md text-secondary">
-            Birthplace Search (Autocomplete) <span aria-hidden="true" className="text-primary">*</span>
+            Birthplace <span aria-hidden="true" className="text-primary">*</span>
           </label>
           <div className="relative flex items-center">
             <MaterialIcon
@@ -550,7 +550,7 @@ export function BirthDetailsForm({
         <button
           type="submit"
           disabled={isSubmitting || Boolean(tzError)}
-          className="h-12 px-7 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg uppercase tracking-wider shadow-md flex items-center gap-2 transition-colors disabled:opacity-60"
+          className="h-12 px-7 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg shadow-md flex items-center gap-2 transition-colors disabled:opacity-60"
         >
           {isSubmitting ? (
             <>
@@ -560,7 +560,7 @@ export function BirthDetailsForm({
           ) : (
             <>
               <MaterialIcon name="auto_awesome" className="text-[18px]" />
-              <span>{editingId ? 'Recalculate Kundali' : 'Generate Complete Kundali'}</span>
+              <span>{editingId ? 'Recalculate Kundali' : 'Make my birth chart'}</span>
             </>
           )}
         </button>

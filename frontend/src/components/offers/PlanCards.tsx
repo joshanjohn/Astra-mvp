@@ -10,21 +10,20 @@ function PlanCard({ plan }: { plan: Plan }) {
   return (
     <article
       aria-labelledby={`plan-${plan.id}`}
-      className={`relative flex flex-col rounded-xl p-space-lg md:p-space-xl ${
+      className={`relative flex flex-col p-space-lg md:p-space-xl ${
         featured
-          ? 'bg-night text-night-ivory ring-1 ring-gold-hairline shadow-[0_18px_50px_-20px_rgba(20,13,8,0.6)] lg:-my-4'
+          ? 'bg-madder text-night-ivory outline outline-1 outline-gold-hairline outline-offset-4 lg:-my-3'
           : plan.id === 'personal'
-            ? 'bg-surface-card border border-border-sand'
+            ? 'bg-surface-container border border-gold-hairline/50'
             : 'border border-border-sand'
       }`}
     >
       {plan.badge && (
-        <span className="absolute -top-3 left-space-lg inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-gold-hairline text-night font-label-md text-label-md">
-          <MaterialIcon name="workspace_premium" className="text-[16px]" />
+        <span className="absolute -top-3 left-space-lg inline-flex items-center gap-1 px-3 py-1 bg-gold-hairline text-night font-label-md text-label-md">
           {plan.badge}
         </span>
       )}
-      <Reveal as="h3" variant="wipe" id={`plan-${plan.id}`} className={`font-headline-md text-headline-sm ${featured ? 'text-night-ivory' : 'text-secondary'}`}>
+      <Reveal as="h3" variant="wipe" id={`plan-${plan.id}`} className={`font-headline-md text-headline-md ${featured ? 'text-night-ivory' : 'text-secondary'}`}>
         {plan.name}
       </Reveal>
       <p className={`mt-1 font-body-md text-body-md ${featured ? 'text-night-ivory/80' : 'text-on-surface-variant'}`}>{plan.pitch}</p>
@@ -34,13 +33,13 @@ function PlanCard({ plan }: { plan: Plan }) {
           <span className={`font-display-lg text-[48px] leading-none ${featured ? 'text-night-ivory' : 'text-on-surface'}`}>
             {plan.price ? rupees(plan.price) : '₹0'}
           </span>
-          {plan.price > 0 && <span className={featured ? 'text-night-ivory/70' : 'text-text-muted'}>/ year</span>}
+          {plan.price > 0 && <span className={featured ? 'text-night-ivory/90' : 'text-text-muted'}>/ year</span>}
         </p>
-        <p className={`mt-1.5 font-body-sm text-body-sm ${featured ? 'text-night-ivory/75' : 'text-text-muted'}`}>
+        <p className={`mt-1.5 font-body-sm text-body-sm ${featured ? 'text-night-ivory/90' : 'text-text-muted'}`}>
           {plan.worth ? (
             <>
-              <s className="opacity-80">{rupees(plan.worth)}</s> if bought separately ·{' '}
-              <span className="text-gold-hairline font-semibold">save {rupees(saving)}</span>
+              <s className="opacity-80">{rupees(plan.worth)}</s> bought separately,{' '}
+              <span className="font-semibold text-night-ivory">save {rupees(saving)}</span>
             </>
           ) : (
             plan.priceNote

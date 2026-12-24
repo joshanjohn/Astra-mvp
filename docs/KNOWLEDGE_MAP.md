@@ -17,7 +17,7 @@ Astra-mvp/
 │   ├── KNOWLEDGE_MAP.md       This file
 │   └── application-context.md Earlier feature summary (historical)
 ├── frontend/
-│   ├── index.html             Fonts, meta/OG tags, favicon, <body class="paper-bg">
+│   ├── index.html             Fonts, meta/OG tags, favicon, <body class="night-paper">
 │   ├── tailwind.config.js     ▶ Design tokens (colors, type, spacing, radius)
 │   ├── vite.config.ts         /api proxy → 127.0.0.1:8000 (dev)
 │   ├── wrangler.jsonc         Cloudflare Worker `astra-mvp` (static assets + SPA fallback)
@@ -41,7 +41,7 @@ Astra-mvp/
 │       ├── components/
 │       │   ├── layout/        PageShell, SiteHeader, SiteFooter, MobileBottomNav, AmbientBackdrop
 │       │   ├── ui/            MaterialIcon, BrandEmblem, SectionAccent, ThaliOllaCard
-│       │   ├── offers/        PlanCards, ReportCards, PlanComparison, FaqList, Assurances, OfferImage
+│       │   ├── offers/        PlanCards, ReportCards, PlanComparison, FaqList, Assurances
 │       │   └── vedic/         ApiNotice (503 quota notice), PlaceSearchField, useApiResource, format
 │       └── features/<name>/view/{pages,components}/
 │           ├── catalog/       Home: hero, featured Talapatra, report cards, council, shloka…

@@ -3,8 +3,8 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { PageShell } from '../../../../components/layout/PageShell';
 import { Assurances } from '../../../../components/offers/Assurances';
 import { FaqList } from '../../../../components/offers/FaqList';
-import { OfferImage } from '../../../../components/offers/OfferImage';
-import { FeaturedReportCard, orderPath, REPORT_ICON, TopicReportGrid } from '../../../../components/offers/ReportCards';
+import { Plate } from '../../../../components/sacred/Plate';
+import { FeaturedReportCard, orderPath, TopicReportGrid } from '../../../../components/offers/ReportCards';
 import { MaterialIcon } from '../../../../components/ui/MaterialIcon';
 import { PLANS, PRICING_FAQ, REPORT_OFFERS, rupees } from '../../../../data/offers';
 import { reportPath, routeMeta } from '../../../../seo/routes';
@@ -31,7 +31,7 @@ export function ReportDetailPage() {
 
   return (
     <PageShell mobileHeaderTitle={report.title} showBackButton>
-      <div className="max-w-[1200px] mx-auto px-gutter-mobile md:px-margin pt-space-md md:pt-space-lg pb-28 lg:pb-0">
+      <div className="max-w-[1280px] mx-auto px-gutter-mobile md:px-margin pt-space-md md:pt-space-lg pb-28 lg:pb-0">
         <nav aria-label="Breadcrumb" className="pb-space-md">
           <ol className="flex flex-wrap items-center gap-1 font-body-sm text-body-sm text-text-muted">
             <li>
@@ -72,21 +72,14 @@ export function ReportDetailPage() {
               Usually ready in 2–4 hours · English, Hindi or Telugu
             </p>
           </div>
-          <OfferImage
-            src={report.image}
-            alt={report.imageAlt}
-            fallbackIcon={REPORT_ICON[report.id]}
-            eager
-            className="w-full aspect-[4/3] rounded-xl shadow-[0_20px_50px_-24px_rgba(68,42,14,0.45)]"
-          />
+          <Plate name={report.art} alt={report.imageAlt} className="w-full aspect-[4/3]" />
         </header>
 
         <PageSection id="answers" title="Questions this report answers">
           <ul className="grid grid-cols-1 md:grid-cols-3 gap-space-md md:gap-gutter">
             {report.answers.map((a, i) => (
-              <Reveal as="li" key={a} delay={i * 90} className="thali-olla rounded-xl p-space-lg font-body-editorial text-body-lg text-on-primary-fixed">
-                <MaterialIcon name="format_quote" className="text-[26px] text-primary/70" />
-                <p className="mt-1">{a}</p>
+              <Reveal as="li" key={a} delay={i * 90} className="folio thali-olla p-space-lg font-body-editorial text-body-lg text-on-primary-fixed">
+                <p>{a}</p>
               </Reveal>
             ))}
           </ul>

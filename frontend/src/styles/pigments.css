@@ -1,0 +1,196 @@
+/*
+ * Pigments. Night: gold ink on indigo-dyed leaves. Folio: madder ink on palm leaf.
+ * Values are RGB triplets so Tailwind can add opacity.
+ */
+:root {
+  color-scheme: dark;
+  --c-surface: 17 22 61; /* #11163D */
+  --c-surface-bright: 24 30 80; /* #181E50 */
+  --c-surface-card: 26 32 84; /* #1A2054 */
+  --c-surface-container-lowest: 12 16 48; /* #0C1030 */
+  --c-surface-container-low: 22 27 73; /* #161B49 */
+  --c-surface-container: 31 38 96; /* #1F2660 */
+  --c-surface-container-high: 40 48 112; /* #283070 */
+  --c-surface-container-highest: 50 58 128; /* #323A80 */
+  --c-surface-variant: 50 58 128; /* #323A80 */
+  --c-surface-dim: 12 16 48; /* #0C1030 */
+  --c-surface-tint: 230 185 80; /* #E6B950 */
+  --c-background: 17 22 61; /* #11163D */
+  --c-on-surface: 245 234 207; /* #F5EACF */
+  --c-on-background: 245 234 207; /* #F5EACF */
+  --c-on-surface-variant: 214 203 182; /* #D6CBB6 */
+  --c-primary: 230 185 80; /* #E6B950 */
+  --c-primary-container: 244 207 116; /* #F4CF74 */
+  --c-primary-fixed: 59 43 82; /* #3B2B52 */
+  --c-primary-fixed-dim: 201 154 59; /* #C99A3B */
+  --c-on-primary: 29 18 48; /* #1D1230 */
+  --c-on-primary-container: 29 18 48; /* #1D1230 */
+  --c-on-primary-fixed: 251 231 184; /* #FBE7B8 */
+  --c-on-primary-fixed-variant: 240 206 134; /* #F0CE86 */
+  --c-secondary: 242 221 164; /* #F2DDA4 */
+  --c-secondary-container: 43 52 120; /* #2B3478 */
+  --c-secondary-fixed: 42 50 114; /* #2A3272 */
+  --c-secondary-fixed-dim: 169 180 234; /* #A9B4EA */
+  --c-on-secondary: 23 27 69; /* #171B45 */
+  --c-on-secondary-container: 227 231 255; /* #E3E7FF */
+  --c-on-secondary-fixed: 227 231 255; /* #E3E7FF */
+  --c-on-secondary-fixed-variant: 201 208 247; /* #C9D0F7 */
+  --c-tertiary: 185 191 230; /* #B9BFE6 */
+  --c-tertiary-container: 43 52 120; /* #2B3478 */
+  --c-tertiary-fixed: 38 45 104; /* #262D68 */
+  --c-tertiary-fixed-dim: 169 180 234; /* #A9B4EA */
+  --c-on-tertiary: 17 22 61; /* #11163D */
+  --c-on-tertiary-container: 227 231 255; /* #E3E7FF */
+  --c-on-tertiary-fixed: 227 231 255; /* #E3E7FF */
+  --c-on-tertiary-fixed-variant: 201 208 247; /* #C9D0F7 */
+  --c-outline: 128 136 196; /* #8088C4 */
+  --c-outline-variant: 75 84 156; /* #4B549C */
+  --c-border-sand: 50 58 124; /* #323A7C */
+  --c-text-muted: 179 176 198; /* #B3B0C6 */
+  --c-gold-hairline: 217 164 65; /* #D9A441 */
+  --c-night: 11 15 46; /* #0B0F2E */
+  --c-madder: 126 29 26; /* #7E1D1A */
+  --c-kumkum: 191 58 33; /* #BF3A21 */
+  --c-sandstone: 154 139 168; /* #9A8BA8 */
+  --c-night-ivory: 245 234 207; /* #F5EACF */
+  --c-status-success: 127 214 168; /* #7FD6A8 */
+  --c-status-warning: 243 178 78; /* #F3B24E */
+  --c-status-danger: 255 156 138; /* #FF9C8A */
+  --c-error: 255 156 138; /* #FF9C8A */
+  --c-error-container: 86 27 43; /* #561B2B */
+  --c-on-error: 43 7 16; /* #2B0710 */
+  --c-on-error-container: 255 220 212; /* #FFDCD4 */
+  --c-inverse-surface: 245 234 207; /* #F5EACF */
+  --c-inverse-on-surface: 28 20 64; /* #1C1440 */
+  --c-inverse-primary: 138 58 18; /* #8A3A12 */
+}
+
+/* A palm leaf laid on the night: everything inside re-inks itself for a light ground. */
+.folio {
+  color-scheme: light;
+  --c-surface: 238 217 168; /* #EED9A8 */
+  --c-surface-bright: 246 232 198; /* #F6E8C6 */
+  --c-surface-card: 244 227 186; /* #F4E3BA */
+  --c-surface-container-lowest: 250 240 214; /* #FAF0D6 */
+  --c-surface-container-low: 234 210 155; /* #EAD29B */
+  --c-surface-container: 228 201 141; /* #E4C98D */
+  --c-surface-container-high: 219 189 124; /* #DBBD7C */
+  --c-surface-container-highest: 209 176 108; /* #D1B06C */
+  --c-surface-variant: 209 176 108; /* #D1B06C */
+  --c-surface-dim: 221 196 140; /* #DDC48C */
+  --c-surface-tint: 142 42 22; /* #8E2A16 */
+  --c-background: 238 217 168; /* #EED9A8 */
+  --c-on-surface: 42 21 8; /* #2A1508 */
+  --c-on-background: 42 21 8; /* #2A1508 */
+  --c-on-surface-variant: 85 51 25; /* #553319 */
+  --c-primary: 142 42 22; /* #8E2A16 */
+  --c-primary-container: 169 58 32; /* #A93A20 */
+  --c-primary-fixed: 239 201 138; /* #EFC98A */
+  --c-primary-fixed-dim: 217 166 90; /* #D9A65A */
+  --c-on-primary: 255 244 218; /* #FFF4DA */
+  --c-on-primary-container: 255 244 218; /* #FFF4DA */
+  --c-on-primary-fixed: 58 26 8; /* #3A1A08 */
+  --c-on-primary-fixed-variant: 99 48 15; /* #63300F */
+  --c-secondary: 100 32 15; /* #64200F */
+  --c-secondary-container: 217 190 134; /* #D9BE86 */
+  --c-secondary-fixed: 230 204 150; /* #E6CC96 */
+  --c-secondary-fixed-dim: 201 167 104; /* #C9A768 */
+  --c-on-secondary: 255 241 210; /* #FFF1D2 */
+  --c-on-secondary-container: 58 26 8; /* #3A1A08 */
+  --c-on-secondary-fixed: 58 26 8; /* #3A1A08 */
+  --c-on-secondary-fixed-variant: 90 52 22; /* #5A3416 */
+  --c-tertiary: 90 52 22; /* #5A3416 */
+  --c-tertiary-container: 217 190 134; /* #D9BE86 */
+  --c-tertiary-fixed: 230 204 150; /* #E6CC96 */
+  --c-tertiary-fixed-dim: 201 167 104; /* #C9A768 */
+  --c-on-tertiary: 255 241 210; /* #FFF1D2 */
+  --c-on-tertiary-container: 58 26 8; /* #3A1A08 */
+  --c-on-tertiary-fixed: 58 26 8; /* #3A1A08 */
+  --c-on-tertiary-fixed-variant: 90 52 22; /* #5A3416 */
+  --c-outline: 138 98 49; /* #8A6231 */
+  --c-outline-variant: 189 148 80; /* #BD9450 */
+  --c-border-sand: 207 174 110; /* #CFAE6E */
+  --c-text-muted: 103 69 37; /* #674525 */
+  --c-gold-hairline: 168 116 26; /* #A8741A */
+  --c-night: 26 17 71; /* #1A1147 */
+  --c-madder: 126 29 26; /* #7E1D1A */
+  --c-kumkum: 156 42 28; /* #9C2A1C */
+  --c-sandstone: 138 106 72; /* #8A6A48 */
+  --c-night-ivory: 245 234 207; /* #F5EACF */
+  --c-status-success: 20 80 58; /* #14503A */
+  --c-status-warning: 106 64 0; /* #6A4000 */
+  --c-status-danger: 134 19 19; /* #861313 */
+  --c-error: 134 19 19; /* #861313 */
+  --c-error-container: 240 195 166; /* #F0C3A6 */
+  --c-on-error: 255 244 218; /* #FFF4DA */
+  --c-on-error-container: 107 16 16; /* #6B1010 */
+  --c-inverse-surface: 42 21 8; /* #2A1508 */
+  --c-inverse-on-surface: 246 232 198; /* #F6E8C6 */
+  --c-inverse-primary: 240 192 96; /* #F0C060 */
+}
+
+@media print {
+  :root,
+  .folio {
+    color-scheme: light;
+    --c-surface: 255 255 255; /* #FFFFFF */
+    --c-surface-bright: 246 232 198; /* #F6E8C6 */
+    --c-surface-card: 255 255 255; /* #FFFFFF */
+    --c-surface-container-lowest: 255 255 255; /* #FFFFFF */
+    --c-surface-container-low: 248 243 230; /* #F8F3E6 */
+    --c-surface-container: 243 236 219; /* #F3ECDB */
+    --c-surface-container-high: 219 189 124; /* #DBBD7C */
+    --c-surface-container-highest: 209 176 108; /* #D1B06C */
+    --c-surface-variant: 209 176 108; /* #D1B06C */
+    --c-surface-dim: 221 196 140; /* #DDC48C */
+    --c-surface-tint: 142 42 22; /* #8E2A16 */
+    --c-background: 255 255 255; /* #FFFFFF */
+    --c-on-surface: 42 21 8; /* #2A1508 */
+    --c-on-background: 42 21 8; /* #2A1508 */
+    --c-on-surface-variant: 85 51 25; /* #553319 */
+    --c-primary: 142 42 22; /* #8E2A16 */
+    --c-primary-container: 169 58 32; /* #A93A20 */
+    --c-primary-fixed: 239 201 138; /* #EFC98A */
+    --c-primary-fixed-dim: 217 166 90; /* #D9A65A */
+    --c-on-primary: 255 244 218; /* #FFF4DA */
+    --c-on-primary-container: 255 244 218; /* #FFF4DA */
+    --c-on-primary-fixed: 58 26 8; /* #3A1A08 */
+    --c-on-primary-fixed-variant: 99 48 15; /* #63300F */
+    --c-secondary: 100 32 15; /* #64200F */
+    --c-secondary-container: 217 190 134; /* #D9BE86 */
+    --c-secondary-fixed: 230 204 150; /* #E6CC96 */
+    --c-secondary-fixed-dim: 201 167 104; /* #C9A768 */
+    --c-on-secondary: 255 241 210; /* #FFF1D2 */
+    --c-on-secondary-container: 58 26 8; /* #3A1A08 */
+    --c-on-secondary-fixed: 58 26 8; /* #3A1A08 */
+    --c-on-secondary-fixed-variant: 90 52 22; /* #5A3416 */
+    --c-tertiary: 90 52 22; /* #5A3416 */
+    --c-tertiary-container: 217 190 134; /* #D9BE86 */
+    --c-tertiary-fixed: 230 204 150; /* #E6CC96 */
+    --c-tertiary-fixed-dim: 201 167 104; /* #C9A768 */
+    --c-on-tertiary: 255 241 210; /* #FFF1D2 */
+    --c-on-tertiary-container: 58 26 8; /* #3A1A08 */
+    --c-on-tertiary-fixed: 58 26 8; /* #3A1A08 */
+    --c-on-tertiary-fixed-variant: 90 52 22; /* #5A3416 */
+    --c-outline: 138 98 49; /* #8A6231 */
+    --c-outline-variant: 189 148 80; /* #BD9450 */
+    --c-border-sand: 216 205 180; /* #D8CDB4 */
+    --c-text-muted: 103 69 37; /* #674525 */
+    --c-gold-hairline: 168 116 26; /* #A8741A */
+    --c-night: 26 17 71; /* #1A1147 */
+    --c-madder: 126 29 26; /* #7E1D1A */
+    --c-kumkum: 156 42 28; /* #9C2A1C */
+    --c-sandstone: 138 106 72; /* #8A6A48 */
+    --c-night-ivory: 245 234 207; /* #F5EACF */
+    --c-status-success: 20 80 58; /* #14503A */
+    --c-status-warning: 106 64 0; /* #6A4000 */
+    --c-status-danger: 134 19 19; /* #861313 */
+    --c-error: 134 19 19; /* #861313 */
+    --c-error-container: 240 195 166; /* #F0C3A6 */
+    --c-on-error: 255 244 218; /* #FFF4DA */
+    --c-on-error-container: 107 16 16; /* #6B1010 */
+    --c-inverse-surface: 42 21 8; /* #2A1508 */
+    --c-inverse-on-surface: 246 232 198; /* #F6E8C6 */
+    --c-inverse-primary: 240 192 96; /* #F0C060 */
+  }
+}

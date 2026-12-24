@@ -53,7 +53,7 @@ export function ReportDeliveryPage() {
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-space-md gap-space-sm">
                   <div>
-                    <span className="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">
+                    <span className="font-label-sm text-label-sm text-primary font-bold">
                       Diagnostic Reading
                     </span>
                     <Reveal as="h2" variant="wipe"

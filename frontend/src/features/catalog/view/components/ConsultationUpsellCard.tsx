@@ -9,7 +9,7 @@ export function ConsultationUpsellCard() {
 
       <div className="flex flex-col gap-space-sm relative z-10">
         <div className="flex items-center justify-between">
-          <span className="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-fixed font-label-sm text-label-sm font-semibold uppercase tracking-wider">
+          <span className="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-fixed font-label-sm text-label-sm font-semibold ">
             LIVE AUDIO / VIDEO
           </span>
         </div>

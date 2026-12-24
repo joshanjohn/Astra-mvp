@@ -27,7 +27,7 @@ export function DashaTimeline({ dasha }: DashaTimelineProps) {
       {/* Birth Balance & Active Running Dasha Summary */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
         <div className="bg-surface-card rounded-xl p-4 shadow-sm border border-border-sand/60">
-          <span className="font-label-sm text-label-sm uppercase text-text-muted">Birth Mahadasha Balance</span>
+          <span className="font-label-sm text-label-sm text-text-muted">Birth Mahadasha Balance</span>
           <p className="font-title-lg text-title-lg text-primary font-bold mt-1">
             {dasha.birthMahadashaLord}: {dasha.birthBalanceFormatted}
           </p>
@@ -37,7 +37,7 @@ export function DashaTimeline({ dasha }: DashaTimelineProps) {
         </div>
 
         <div className="bg-surface-card rounded-xl p-4 shadow-sm border border-border-sand/60">
-          <span className="font-label-sm text-label-sm uppercase text-text-muted">Running Mahadasha</span>
+          <span className="font-label-sm text-label-sm text-text-muted">Running Mahadasha</span>
           <p className="font-title-lg text-title-lg text-on-surface font-bold mt-1">
             {dasha.currentMahadasha.lord}
           </p>
@@ -47,7 +47,7 @@ export function DashaTimeline({ dasha }: DashaTimelineProps) {
         </div>
 
         <div className="bg-surface-card rounded-xl p-4 shadow-sm border border-border-sand/60">
-          <span className="font-label-sm text-label-sm uppercase text-text-muted">Running Antardasha</span>
+          <span className="font-label-sm text-label-sm text-text-muted">Running Antardasha</span>
           <p className="font-title-lg text-title-lg text-secondary font-bold mt-1">
             {dasha.currentAntardasha.lord}
           </p>
@@ -57,7 +57,7 @@ export function DashaTimeline({ dasha }: DashaTimelineProps) {
         </div>
 
         <div className="bg-surface-card rounded-xl p-4 shadow-sm border border-border-sand/60">
-          <span className="font-label-sm text-label-sm uppercase text-text-muted">Running Pratyantardasha</span>
+          <span className="font-label-sm text-label-sm text-text-muted">Running Pratyantardasha</span>
           <p className="font-title-lg text-title-lg text-primary font-bold mt-1">
             {dasha.currentPratyantardasha.lord}
           </p>
@@ -104,7 +104,7 @@ export function DashaTimeline({ dasha }: DashaTimelineProps) {
                 <div className="flex items-center justify-between gap-1">
                   <span className="font-label-lg text-label-lg font-bold">{m.lord}</span>
                   {m.isCurrent && (
-                    <span className="px-1.5 py-0.5 rounded bg-primary text-on-primary text-[9px] uppercase font-bold">
+                    <span className="px-1.5 py-0.5 rounded bg-primary text-on-primary text-[9px] font-bold">
                       Now
                     </span>
                   )}
@@ -160,7 +160,7 @@ export function DashaTimeline({ dasha }: DashaTimelineProps) {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-border-sand bg-surface-container-low font-label-sm text-label-sm uppercase text-secondary">
+                <tr className="border-b border-border-sand bg-surface-container-low font-label-sm text-label-sm text-secondary">
                   <th scope="col" className="py-2 px-2.5">Sub-Lord</th>
                   <th scope="col" className="py-2 px-2.5">Days</th>
                   <th scope="col" className="py-2 px-2.5">Start Date</th>

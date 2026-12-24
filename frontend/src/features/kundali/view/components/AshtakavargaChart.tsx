@@ -62,7 +62,7 @@ export function AshtakavargaChart({ ashtakavarga }: AshtakavargaChartProps) {
             Bhinnashtakavarga (Individual Grahas) &amp; Sarvashtakavarga Table
           </caption>
           <thead>
-            <tr className="border-b border-border-sand bg-surface-container-low font-label-sm text-label-sm uppercase text-secondary">
+            <tr className="border-b border-border-sand bg-surface-container-low font-label-sm text-label-sm text-secondary">
               <th scope="col" className="py-2 px-2.5">Sign</th>
               <th scope="col" className="py-2 px-2.5">House</th>
               {PLANET_COLUMNS.map((pl) => (

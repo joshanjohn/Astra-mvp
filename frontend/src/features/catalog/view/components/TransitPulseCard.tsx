@@ -12,7 +12,7 @@ export function TransitPulseCard() {
           <MaterialIcon name="orbit" className="text-[24px]" />
         </div>
         <div className="flex flex-col">
-          <span className="font-label-sm text-label-sm text-primary font-bold uppercase tracking-wider">
+          <span className="font-label-sm text-label-sm text-primary font-bold ">
             Daily Planetary Alignment
           </span>
           <h3 className="font-title-lg text-title-lg text-on-surface">Astra Transit Pulse</h3>

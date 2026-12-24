@@ -3,8 +3,9 @@ import { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 
 import { PageShell } from '../../../../components/layout/PageShell';
-import { OrnamentBand } from '../../../../components/sacred/OrnamentBand';
-import { ZODIAC } from '../../../../components/sacred/ZodiacWheel';
+import { ManuscriptRule } from '../../../../components/sacred/Ornaments';
+import { RashiGlyph } from '../../../../components/sacred/RashiGlyph';
+import { RASHIS } from '../../../../data/jyotish';
 import { MaterialIcon } from '../../../../components/ui/MaterialIcon';
 import { ApiNotice, LoadingBlock } from '../../../../components/vedic/ApiNotice';
 import { useApiResource } from '../../../../components/vedic/useApiResource';
@@ -25,41 +26,21 @@ import { TextReveal } from '../../../../components/motion/TextReveal';
 import { CountUp } from '../../../../components/motion/CountUp';
 
 const SIGN_KEY = 'astra.moonSign';
-const TEXT = '\uFE0E';
 
 function savedSign() {
   try {
     const s = localStorage.getItem(SIGN_KEY);
-    return s && ZODIAC.some((z) => z.key === s) ? s : null;
+    return s && RASHIS.some((z) => z.key === s) ? s : null;
   } catch {
     return null;
   }
 }
 
-function SignMedallion({ glyph }: { glyph: string }) {
+/** The chosen sign in its niche, as on the home page. */
+function SignNiche({ sign }: { sign: string }) {
   return (
-    <div aria-hidden="true" className="relative w-16 h-16 md:w-24 md:h-24 shrink-0">
-      <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full">
-        <circle cx={50} cy={50} r={47} className="fill-surface-card stroke-gold-hairline" strokeWidth={1.5} />
-        <circle
-          cx={50}
-          cy={50}
-          r={40}
-          className="fill-none stroke-kumkum/60"
-          strokeWidth={1}
-          strokeDasharray="1 4.2"
-          strokeLinecap="round"
-        />
-        <circle cx={50} cy={50} r={34} className="fill-primary-fixed/40" />
-      </svg>
-      <span
-        className="absolute inset-0 flex items-center justify-center text-primary text-[32px] md:text-[46px] leading-none"
-        style={{
-          fontFamily: "'Apple Symbols', 'Segoe UI Symbol', 'Noto Sans Symbols 2', serif",
-        }}
-      >
-        {glyph + TEXT}
-      </span>
+    <div className="shrink-0 w-20 h-24 md:w-28 md:h-32 rounded-t-[56px] border-2 border-gold-hairline bg-kumkum text-night-ivory flex items-center justify-center">
+      <RashiGlyph sign={sign} className="w-10 h-10 md:w-14 md:h-14" />
     </div>
   );
 }
@@ -73,13 +54,13 @@ export function HoroscopePage() {
 
   // Each sign has its own address (/horoscope/leo); old ?sign= links still work.
   const legacySign = params.get('sign');
-  const isSign = (s: string | null | undefined): s is string => ZODIAC.some((z) => z.key === s);
+  const isSign = (s: string | null | undefined): s is string => RASHIS.some((z) => z.key === s);
   const sign = isSign(pathSign) ? pathSign : isSign(legacySign) ? legacySign : (savedSign() ?? 'aries');
   const periodParam = params.get('period') as HoroscopePeriod | null;
   const period: HoroscopePeriod = PERIODS.some((p) => p.key === periodParam)
     ? (periodParam as HoroscopePeriod)
     : 'today';
-  const zodiac = ZODIAC.find((z) => z.key === sign) ?? ZODIAC[0];
+  const zodiac = RASHIS.find((z) => z.key === sign) ?? RASHIS[0];
   const periodLabel = PERIODS.find((p) => p.key === period)?.label ?? 'Today';
 
   const baseMeta = routeMeta(isSign(pathSign) ? `/horoscope/${sign}` : '/horoscope');
@@ -115,24 +96,13 @@ export function HoroscopePage() {
   return (
     <PageShell mobileHeaderTitle="Horoscope">
       <div className="relative max-w-[1280px] mx-auto px-gutter-mobile md:px-margin py-space-md md:py-space-xl">
-        {/* light lattice rails at the page edges on wide screens */}
-        <OrnamentBand
-          variant="lattice"
-          orientation="vertical"
-          className="hidden 2xl:block absolute -left-10 top-8 bottom-8 opacity-25"
-        />
-        <OrnamentBand
-          variant="lattice"
-          orientation="vertical"
-          className="hidden 2xl:block absolute -right-10 top-8 bottom-8 opacity-25"
-        />
 
         <ToolHeader title="Horoscope" intro="Daily, weekly, monthly and yearly forecasts for your Moon sign." />
 
         <div className="mt-space-lg">
           <SignPicker value={sign} onChange={(s) => update({ sign: s })} />
         </div>
-        <OrnamentBand variant="beads" className="my-space-lg opacity-60" />
+        <ManuscriptRule className="my-space-lg" />
 
         <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-space-lg lg:gap-space-xl">
           <aside className="lg:sticky lg:top-28 lg:self-start flex flex-col gap-space-md">
@@ -145,7 +115,7 @@ export function HoroscopePage() {
           <div className="min-w-0 flex flex-col gap-space-xl">
             <section aria-labelledby="reading-title" className="flex flex-col gap-space-md">
               <div className="flex items-center gap-space-md">
-                <SignMedallion glyph={zodiac.glyph} />
+                <SignNiche sign={zodiac.key} />
                 <div className="min-w-0 flex-1">
                   <TextReveal as="h2"
                     id="reading-title"
@@ -238,7 +208,7 @@ export function HoroscopePage() {
               )}
             </section>
 
-            <OrnamentBand variant="vine" className="opacity-50" />
+            <ManuscriptRule />
             <p className="font-body-sm text-body-sm text-text-muted max-w-[70ch]">
               <strong className="font-semibold text-on-surface-variant">How scores work.</strong> Each area&rsquo;s
               score is half the reading&rsquo;s tone and half the share of that area&rsquo;s planetary influences that

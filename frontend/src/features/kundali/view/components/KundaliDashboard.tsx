@@ -105,7 +105,7 @@ export function KundaliDashboard({ kundali, onEditClick }: KundaliDashboardProps
       <div className="bg-surface-card rounded-xl p-space-lg shadow-sm border border-gold-hairline/60 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-bold uppercase">
+            <span className="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-bold ">
               {astro.ayanamsaLabel}
               {astro.ayanamsaDegrees ? ` (${astro.ayanamsaDegrees.toFixed(4)}°)` : ''}
             </span>
@@ -155,7 +155,7 @@ export function KundaliDashboard({ kundali, onEditClick }: KundaliDashboardProps
             key={item.label}
             className="bg-surface-card rounded-xl p-3.5 shadow-sm border border-border-sand/50"
           >
-            <span className="font-label-sm text-label-sm uppercase text-text-muted block">
+            <span className="font-label-sm text-label-sm text-text-muted block">
               {item.label}
             </span>
             <span className="font-title-md text-title-md text-on-surface font-semibold mt-0.5 block">
@@ -223,7 +223,7 @@ export function KundaliDashboard({ kundali, onEditClick }: KundaliDashboardProps
                       .filter((ang): ang is NonNullable<typeof ang> => Boolean(ang))
                       .map((ang) => (
                       <div key={ang.label} className="p-3 rounded-lg bg-surface-container-low">
-                        <span className="font-label-sm text-label-sm uppercase text-text-muted block">
+                        <span className="font-label-sm text-label-sm text-text-muted block">
                           {ang.label}
                         </span>
                         <span className="font-title-md text-title-md text-on-surface font-bold">
@@ -255,7 +255,7 @@ export function KundaliDashboard({ kundali, onEditClick }: KundaliDashboardProps
                         .filter(([, v]) => v && String(v).trim())
                         .map(([k, v]) => (
                           <div key={k} className="p-2.5 rounded-lg bg-surface-container-low">
-                            <dt className="font-label-sm text-label-sm uppercase text-text-muted">{k}</dt>
+                            <dt className="font-label-sm text-label-sm text-text-muted">{k}</dt>
                             <dd className="font-label-lg text-label-lg text-on-surface font-semibold">{v}</dd>
                           </div>
                         ))}
@@ -387,7 +387,7 @@ export function KundaliDashboard({ kundali, onEditClick }: KundaliDashboardProps
                 </Reveal>
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-border-sand bg-surface-container-low font-label-sm text-label-sm uppercase text-secondary">
+                    <tr className="border-b border-border-sand bg-surface-container-low font-label-sm text-label-sm text-secondary">
                       <th scope="col" className="py-2 px-2.5">Graha</th>
                       <th scope="col" className="py-2 px-2.5">Varga Sign</th>
                       <th scope="col" className="py-2 px-2.5">House</th>
@@ -429,7 +429,7 @@ export function KundaliDashboard({ kundali, onEditClick }: KundaliDashboardProps
                   12 Houses, Cusps &amp; House-Lordship Overview
                 </caption>
                 <thead>
-                  <tr className="border-b border-border-sand bg-surface-container-low font-label-sm text-label-sm uppercase text-secondary">
+                  <tr className="border-b border-border-sand bg-surface-container-low font-label-sm text-label-sm text-secondary">
                     <th scope="col" className="py-2 px-3">House</th>
                     <th scope="col" className="py-2 px-3">Sign</th>
                     <th scope="col" className="py-2 px-3">Cusp Degree</th>

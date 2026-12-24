@@ -104,7 +104,7 @@ export function MuhuratPage() {
             </div>
           </div>
 
-          <label className="inline-flex items-center gap-2 font-label-lg text-label-lg text-on-surface">
+          <label className="flex w-fit items-center gap-2 min-h-[44px] font-label-lg text-label-lg text-on-surface">
             <input type="checkbox" checked={personal} onChange={(e) => setPersonal(e.target.checked)} className="w-5 h-5 accent-primary" />
             Personalise with my birth details
           </label>
@@ -124,7 +124,7 @@ export function MuhuratPage() {
           <div className="space-y-space-lg">
             {result.best_moment && (
               <div className={`${cardClass} border-gold-hairline/60`}>
-                <p className="font-label-sm text-label-sm uppercase text-text-muted">Best single moment for you</p>
+                <p className="font-label-sm text-label-sm text-text-muted">Best single moment for you</p>
                 <p className="font-headline-md text-title-lg md:text-headline-md text-on-surface">
                   {result.best_moment.datetime.slice(0, 10)} at {result.best_moment.time.slice(0, 5)}
                 </p>

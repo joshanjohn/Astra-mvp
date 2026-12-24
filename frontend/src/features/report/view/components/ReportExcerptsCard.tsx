@@ -5,7 +5,7 @@ export function ReportExcerptsCard() {
   return (
     <section
       aria-labelledby="excerpts-heading"
-      className="bg-surface-card rounded-xl p-space-lg shadow-sm space-y-space-md border border-border-sand/40"
+      className="folio thali-olla p-space-lg md:p-space-xl space-y-space-md"
     >
       <div className="flex items-center justify-between gap-2">
         <Reveal as="h2" variant="wipe" id="excerpts-heading" className="font-title-lg text-title-lg text-on-surface">
@@ -18,10 +18,10 @@ export function ReportExcerptsCard() {
         {REPORT_EXCERPTS.map((excerpt) => (
           <article
             key={excerpt.chapterTitle}
-            className="p-space-md rounded-lg bg-surface-container-low space-y-1"
+            className="pt-space-md border-t border-primary/40 space-y-1"
           >
             <Reveal as="h3" variant="wipe" className="font-title-md text-title-md text-on-surface">{excerpt.chapterTitle}</Reveal>
-            <p className="font-body-sm text-body-sm">{excerpt.quote}</p>
+            <p className="font-body-editorial text-[18px] leading-7 text-on-surface-variant">{excerpt.quote}</p>
           </article>
         ))}
       </div>

@@ -18,7 +18,7 @@ export function FeaturedTalapatraCard({ product, onSelect }: FeaturedTalapatraCa
   return (
     <ThaliOllaCard className="p-space-lg md:p-space-xl flex flex-col gap-space-sm md:gap-space-md">
       <div className="flex items-center justify-between pt-3 md:pt-2">
-        <span className="px-2.5 py-0.5 bg-[#8B261D] text-[#FCF9F4] font-label-sm text-label-sm uppercase tracking-wider rounded-full shadow-sm inline-flex items-center gap-1">
+        <span className="px-2.5 py-0.5 bg-[#8B261D] text-[#FCF9F4] font-label-sm text-label-sm rounded-full shadow-sm inline-flex items-center gap-1">
           <MaterialIcon name="workspace_premium" className="text-[13px]" />
           {product.editionLabel}
         </span>
@@ -65,7 +65,7 @@ export function FeaturedTalapatraCard({ product, onSelect }: FeaturedTalapatraCa
         <button
           type="button"
           onClick={() => onSelect(product)}
-          className="w-full sm:w-auto sm:min-w-[280px] h-12 px-6 bg-primary hover:bg-[#733500] text-on-primary font-label-lg text-label-lg tracking-wider rounded-lg shadow-sm flex items-center justify-center gap-2 active:scale-[0.99] transition-all"
+          className="w-full sm:w-auto sm:min-w-[280px] h-12 px-6 bg-primary hover:bg-[#733500] text-on-primary font-label-lg text-label-lg rounded-lg shadow-sm flex items-center justify-center gap-2 active:scale-[0.99] transition-all"
         >
           <span>{product.ctaLabel}</span>
           <MaterialIcon name="arrow_forward" className="text-[18px]" />

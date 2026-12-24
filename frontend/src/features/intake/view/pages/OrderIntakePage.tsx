@@ -134,7 +134,7 @@ export function OrderIntakePage() {
                 <MaterialIcon name="verified" className="text-[18px]" />
               </div>
               <div className="flex flex-col min-w-0">
-                <span className="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+                <span className="font-label-sm text-label-sm text-on-surface-variant ">
                   Product Selected
                 </span>
                 <span className="font-title-md text-title-md text-on-surface truncate">
@@ -213,7 +213,7 @@ export function OrderIntakePage() {
               <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="product-selector"
-                  className="font-label-sm text-label-sm uppercase text-text-muted"
+                  className="font-label-sm text-label-sm text-text-muted"
                 >
                   Selected Report Edition
                 </label>
@@ -246,7 +246,7 @@ export function OrderIntakePage() {
                 type="submit"
                 form={FORM_ID}
                 disabled={isSubmitting}
-                className="w-full h-12 bg-primary hover:bg-primary-container text-on-primary rounded-lg font-label-lg text-label-lg uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-colors disabled:opacity-75"
+                className="w-full h-12 bg-primary hover:bg-primary-container text-on-primary rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-md transition-colors disabled:opacity-75"
               >
                 {isSubmitting ? (
                   <>

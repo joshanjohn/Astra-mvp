@@ -28,7 +28,7 @@ function Element({ label, el }: { label: string; el?: PanchangElement }) {
   if (!el) return null;
   return (
     <div className="p-3 rounded-lg bg-surface-container-low">
-      <p className="font-label-sm text-label-sm uppercase text-text-muted">{label}</p>
+      <p className="font-label-sm text-label-sm text-text-muted">{label}</p>
       <p className="font-title-md text-title-md text-on-surface font-semibold">
         {el.paksha ? `${el.paksha} ` : ''}
         {el.name}
@@ -58,7 +58,7 @@ function QuestionPanel({ question, place, lang }: { question: QaQuestion; place:
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[480px]">
             <thead>
-              <tr className="border-b border-border-sand bg-surface-container-low font-label-sm text-label-sm uppercase text-secondary">
+              <tr className="border-b border-border-sand bg-surface-container-low font-label-sm text-label-sm text-secondary">
                 <th scope="col" className="py-2 px-2.5">Period</th>
                 <th scope="col" className="py-2 px-2.5">Time</th>
                 <th scope="col" className="py-2 px-2.5">Quality</th>
@@ -127,7 +127,7 @@ export function PanchangPage() {
           </div>
           <div className="md:col-span-2"><LanguageToggle value={lang} onChange={setLang} /></div>
           <div className="md:col-span-2">
-            <button type="submit" className="h-12 w-full px-4 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg font-semibold uppercase tracking-wider">
+            <button type="submit" className="h-12 w-full px-4 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg font-semibold ">
               Show
             </button>
           </div>

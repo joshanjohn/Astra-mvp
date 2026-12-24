@@ -61,7 +61,7 @@ export function SlaCountdownCard() {
               <span className="font-headline-md text-headline-md text-on-surface leading-none">
                 72<span className="text-primary text-[16px] font-sans font-bold">%</span>
               </span>
-              <span className="font-label-sm text-label-sm text-text-muted uppercase mt-0.5">
+              <span className="font-label-sm text-label-sm text-text-muted mt-0.5">
                 Calculated
               </span>
             </div>
@@ -70,7 +70,7 @@ export function SlaCountdownCard() {
           <div className="space-y-1">
             <div className="flex items-center gap-1.5 text-primary">
               <MaterialIcon name="schedule" className="text-[18px]" />
-              <span className="font-label-sm text-label-sm font-semibold uppercase tracking-wider">
+              <span className="font-label-sm text-label-sm font-semibold ">
                 Expected delivery
               </span>
             </div>
@@ -82,10 +82,10 @@ export function SlaCountdownCard() {
 
         {/* Live Countdown Box */}
         <div className="w-full sm:w-auto bg-surface-container-low p-space-md rounded-lg text-center shrink-0">
-          <span className="font-label-sm text-label-sm text-text-muted uppercase block tracking-wider mb-1">
+          <span className="font-label-sm text-label-sm text-text-muted block mb-1">
             Time Remaining
           </span>
-          <div className="font-title-lg text-title-lg font-mono text-primary font-bold tracking-tight">
+          <div className="font-title-lg text-title-lg font-mono text-primary font-bold ">
             {formatRemainingTime(secondsRemaining)}
           </div>
         </div>

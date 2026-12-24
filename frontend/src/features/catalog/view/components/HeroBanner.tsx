@@ -62,19 +62,19 @@ export function HeroBanner() {
 
       {/* Main Editorial Headline */}
       <div className="relative z-10 flex flex-col gap-2 md:gap-4 pr-6 md:max-w-3xl">
-        <h1 className="font-headline-lg-mobile md:font-display-lg text-headline-lg-mobile md:text-display-lg text-secondary tracking-tight leading-[1.15]">
+        <h1 className="font-headline-lg-mobile md:font-display-lg text-headline-lg-mobile md:text-display-lg text-secondary leading-[1.15]">
           Vedic horoscope reports,
           <br />
           <span className="text-primary italic">reviewed by an astrologer.</span>
         </h1>
-        <p className="font-body-editorial md:font-body-lg text-body-md md:text-body-lg text-on-surface-variant max-w-2xl">
+        <p className="font-body-editorial md:font-body-lg text-[18px] leading-7 md:text-body-lg text-on-surface-variant max-w-2xl">
           Personal reports prepared from your birth date, time and place, and checked by an
           astrologer before they reach you.
         </p>
         <div className="flex flex-wrap items-center gap-3 pt-1">
           <Link
             to="/kundali"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg uppercase tracking-wider shadow-md transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg shadow-md transition-colors"
           >
             <MaterialIcon name="auto_awesome" className="text-[18px]" />
             <span>Free Kundali Generator</span>

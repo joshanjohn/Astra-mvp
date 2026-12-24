@@ -1,4 +1,5 @@
 import { OmMandala } from '../../../../components/sacred/OmMandala';
+import { ManuscriptRule } from '../../../../components/sacred/Ornaments';
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 
@@ -7,10 +8,10 @@ import { PlaceSearchField, PlaceValue } from '../../../../components/vedic/Place
 import { Reveal } from '../../../../components/motion/Reveal';
 import { TextReveal } from '../../../../components/motion/TextReveal';
 
-export const cardClass = 'bg-surface-card rounded-xl p-space-lg shadow-sm border border-border-sand/60';
+export const cardClass = 'bg-surface-container-low p-space-lg border border-gold-hairline/35';
 export const inputClass =
   'h-12 px-3 rounded-lg bg-surface-container-lowest border border-border-sand font-body-md text-body-md text-on-surface';
-export const labelClass = 'font-label-md text-label-md text-secondary';
+export const labelClass = 'font-label-lg text-label-lg text-secondary';
 
 export function ToolHeader({ title, intro }: { title: string; intro: string }) {
   return (
@@ -21,8 +22,8 @@ export function ToolHeader({ title, intro }: { title: string; intro: string }) {
             key={t.to}
             to={t.to}
             className={({ isActive }) =>
-              `flex-none px-3 py-1.5 rounded-full font-label-md text-label-md whitespace-nowrap ${
-                isActive ? 'bg-secondary text-on-secondary font-semibold' : 'bg-surface-container-low text-text-muted hover:text-on-surface'
+              `flex-none inline-flex items-center min-h-[44px] px-3 border-b-2 font-label-lg text-label-lg whitespace-nowrap transition-colors ${
+                isActive ? 'border-kumkum text-primary' : 'border-transparent text-text-muted hover:text-on-surface'
               }`
             }
           >
@@ -31,14 +32,15 @@ export function ToolHeader({ title, intro }: { title: string; intro: string }) {
         ))}
       </nav>
       <div className="flex items-center gap-space-md md:gap-space-lg pt-space-xs">
-        <OmMandala className="w-16 h-16 md:w-24 md:h-24 shrink-0" />
+        <OmMandala className="w-20 h-20 md:w-32 md:h-32 shrink-0" />
         <div className="space-y-1">
-          <TextReveal as="h1" className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-secondary">
+          <TextReveal as="h1" className="font-headline-lg-mobile md:font-headline-lg text-[32px] leading-10 md:text-[48px] md:leading-[56px] text-secondary">
             {title}
           </TextReveal>
-          <Reveal as="p" delay={180} className="font-body-md text-body-md text-text-muted max-w-3xl">{intro}</Reveal>
+          <Reveal as="p" delay={180} className="font-body-lg text-[18px] leading-7 md:text-body-lg text-on-surface-variant max-w-[60ch]">{intro}</Reveal>
         </div>
       </div>
+      <ManuscriptRule className="!mt-space-lg" />
     </div>
   );
 }
@@ -153,7 +155,7 @@ export function SubmitButton({ busy, children }: { busy: boolean; children: Reac
     <button
       type="submit"
       disabled={busy}
-      className="h-12 px-6 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg font-semibold uppercase tracking-wider hover:bg-primary-container disabled:opacity-60"
+      className="h-12 px-6 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg font-semibold hover:bg-primary-container disabled:opacity-60"
     >
       {busy ? 'Calculating…' : children}
     </button>

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 
+import { LotusMoulding } from '../sacred/Ornaments';
 import { BrandEmblem } from '../ui/BrandEmblem';
 import { Reveal } from '../../components/motion/Reveal';
 
@@ -30,13 +31,14 @@ const FOOTER_COLUMNS: { title: string; links: [string, string][] }[] = [
 
 export function SiteFooter() {
   return (
-    <footer className="relative z-10 w-full bg-surface-container-low border-t border-border-sand/50">
+    <footer className="relative z-10 w-full bg-night">
+      <LotusMoulding />
       <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin pt-space-xl md:pt-space-2xl pb-28 md:pb-space-xl">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-space-xl">
           <div className="space-y-space-md md:pr-space-lg">
             <div className="flex items-center gap-space-sm">
               <BrandEmblem size="sm" />
-              <span className="font-headline-md text-headline-md tracking-tight text-on-surface">
+              <span className="font-headline-md text-headline-md text-on-surface">
                 Astra
               </span>
             </div>
@@ -49,10 +51,10 @@ export function SiteFooter() {
             {FOOTER_COLUMNS.map((col) => (
               <div key={col.title} className="space-y-space-sm">
                 <Reveal as="h2" variant="wipe" className="font-title-md text-title-md text-on-surface">{col.title}</Reveal>
-                <ul className="space-y-space-xs font-body-sm text-body-sm text-text-muted">
+                <ul className="font-body-md text-body-md text-on-surface-variant">
                   {col.links.map(([to, label]) => (
                     <li key={to}>
-                      <Link to={to} className="link-draw hover:text-primary">
+                      <Link to={to} className="link-draw inline-block py-1.5 hover:text-primary">
                         {label}
                       </Link>
                     </li>

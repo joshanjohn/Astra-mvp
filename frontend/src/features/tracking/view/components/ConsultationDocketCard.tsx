@@ -33,14 +33,14 @@ export function ConsultationDocketCard({ orderIntake }: ConsultationDocketCardPr
             Consultation Docket
           </Reveal>
         </div>
-        <span className="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-text-muted font-bold uppercase">
+        <span className="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-text-muted font-bold ">
           {orderIntake.productTitle}
         </span>
       </div>
 
       <div className="grid grid-cols-2 gap-space-sm text-left">
         <div className="p-2.5 rounded bg-surface-container-low">
-          <span className="font-label-sm text-label-sm uppercase text-text-muted block">
+          <span className="font-label-sm text-label-sm text-text-muted block">
             Subject Name
           </span>
           <span className="font-title-md text-title-md text-on-surface font-semibold">
@@ -49,7 +49,7 @@ export function ConsultationDocketCard({ orderIntake }: ConsultationDocketCardPr
         </div>
 
         <div className="p-2.5 rounded bg-surface-container-low">
-          <span className="font-label-sm text-label-sm uppercase text-text-muted block">
+          <span className="font-label-sm text-label-sm text-text-muted block">
             Date of Birth
           </span>
           <span className="font-title-md text-title-md text-on-surface font-semibold">
@@ -58,7 +58,7 @@ export function ConsultationDocketCard({ orderIntake }: ConsultationDocketCardPr
         </div>
 
         <div className="p-2.5 rounded bg-surface-container-low">
-          <span className="font-label-sm text-label-sm uppercase text-text-muted block">
+          <span className="font-label-sm text-label-sm text-text-muted block">
             Exact Time of Birth
           </span>
           <span className="font-title-md text-title-md text-on-surface font-semibold">
@@ -67,7 +67,7 @@ export function ConsultationDocketCard({ orderIntake }: ConsultationDocketCardPr
         </div>
 
         <div className="p-2.5 rounded bg-surface-container-low">
-          <span className="font-label-sm text-label-sm uppercase text-text-muted block">
+          <span className="font-label-sm text-label-sm text-text-muted block">
             Birth Location
           </span>
           <span

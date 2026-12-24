@@ -24,7 +24,7 @@ export function DeliveryHeroHeader() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center">
         <div className="lg:col-span-8 space-y-space-sm">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm uppercase tracking-widest">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm ">
             <MaterialIcon name="auto_awesome" className="text-[14px]" />
             Sample Report
           </div>
@@ -33,7 +33,7 @@ export function DeliveryHeroHeader() {
             Your 12-Page Career &amp; Business Vedic Report is Ready
           </TextReveal>
 
-          <Reveal as="p" delay={180} className="font-body-md md:font-body-lg text-body-md md:text-body-lg text-text-muted max-w-3xl leading-relaxed">
+          <Reveal as="p" delay={180} className="font-body-md md:font-body-lg text-[18px] leading-7 md:text-body-lg text-text-muted max-w-3xl leading-relaxed">
             Prepared using the Parashara system, current planetary transits and Vimshottari Dasha.
           </Reveal>
 
@@ -57,7 +57,7 @@ export function DeliveryHeroHeader() {
           <button
             type="button"
             onClick={handleDownloadPdf}
-            className="group relative w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-lg bg-primary hover:bg-primary-container text-on-primary transition-all duration-200 shadow-md font-label-lg text-label-lg uppercase tracking-wider text-center"
+            className="group relative w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-lg bg-primary hover:bg-primary-container text-on-primary transition-all duration-200 shadow-md font-label-lg text-label-lg text-center"
           >
             {downloadState === 'idle' && (
               <>

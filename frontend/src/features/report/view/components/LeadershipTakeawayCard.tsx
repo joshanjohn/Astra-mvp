@@ -14,7 +14,7 @@ export function LeadershipTakeawayCard() {
 
         <div className="space-y-space-xs">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-primary text-on-primary font-label-sm text-label-sm uppercase tracking-wider">
+            <span className="px-2 py-0.5 rounded bg-primary text-on-primary font-label-sm text-label-sm ">
               High Probability Window
             </span>
             <span className="font-body-sm text-body-sm text-text-muted">

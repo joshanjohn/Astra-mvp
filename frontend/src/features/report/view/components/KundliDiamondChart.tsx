@@ -34,7 +34,7 @@ export function KundliDiamondChart({ houses, chartTitle }: KundliDiamondChartPro
           <line x1="390" x2="200" y1="390" y2="200" />
 
           {houses.map((house) => (
-            <g key={house.houseNumber}>
+            <g key={house.houseNumber} className="stroke-none">
               <text
                 className="fill-text-muted text-[10px] font-mono"
                 textAnchor="middle"

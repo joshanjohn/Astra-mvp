@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ReactNode, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 
 import { useAstraOrder } from '../../context/AstraOrderContext';
@@ -72,11 +73,40 @@ const REPORT_MENU = [
 ];
 
 const linkClass = (active: boolean) =>
-  `inline-flex items-center gap-0.5 font-label-lg text-label-lg py-space-xs whitespace-nowrap border-b-2 transition-colors ${
-    active
-      ? 'text-primary font-bold border-primary'
-      : 'text-on-surface-variant border-transparent hover:text-on-surface'
+  `relative inline-flex items-center gap-0.5 min-h-[44px] font-label-lg text-[15px] whitespace-nowrap transition-colors ${
+    active ? 'text-primary' : 'text-on-surface-variant hover:text-on-surface'
   }`;
+
+/** One gold mark shared by the whole nav: it slides to the page you open. */
+function ActiveMark() {
+  return (
+    <motion.span
+      layoutId="nav-mark"
+      aria-hidden="true"
+      className="absolute inset-x-0 bottom-1 h-[3px] bg-kumkum border-t border-primary"
+      transition={{ type: 'spring', stiffness: 380, damping: 34 }}
+    />
+  );
+}
+
+/** A menu that unrolls from the bar. */
+function MenuSheet({ open, className, children }: { open: boolean; className: string; children: ReactNode }) {
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.ul
+          initial={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
+          animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)' }}
+          exit={{ opacity: 0, clipPath: 'inset(0 0 60% 0)' }}
+          transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+          className={`absolute top-full mt-3 z-50 p-1.5 bg-surface-container border border-gold-hairline/60 ${className}`}
+        >
+          {children}
+        </motion.ul>
+      )}
+    </AnimatePresence>
+  );
+}
 
 function useDismiss(open: boolean, setOpen: (v: boolean) => void) {
   const ref = useRef<HTMLDivElement>(null);
@@ -119,16 +149,16 @@ function NavMenu({
         className={linkClass(active)}
       >
         {label}
-        <MaterialIcon name={open ? 'expand_less' : 'expand_more'} className="text-[18px]" />
+        <MaterialIcon name="expand_more" className={`text-[18px] transition-transform ${open ? 'rotate-180' : ''}`} />
+        {active && <ActiveMark />}
       </button>
-      {open && (
-        <ul className="absolute left-0 top-full mt-3 w-72 bg-surface-card border border-border-sand rounded-lg shadow-xl p-1.5 z-50">
+      <MenuSheet open={open} className="left-0 w-80">
           {items.map((t) => (
             <li key={t.to}>
               <NavLink
                 to={t.to}
                 className={({ isActive }) =>
-                  `flex items-start gap-3 px-3 py-2.5 rounded-lg ${isActive ? 'bg-surface-container-low' : 'hover:bg-surface-container-low'}`
+                  `flex items-start gap-3 px-3 py-2.5 rounded-lg ${isActive ? 'bg-surface-container-highest' : 'hover:bg-surface-container-high'}`
                 }
               >
                 <MaterialIcon name={t.icon} className="text-[20px] text-primary mt-0.5" />
@@ -139,8 +169,7 @@ function NavMenu({
               </NavLink>
             </li>
           ))}
-        </ul>
-      )}
+        </MenuSheet>
     </div>
   );
 }
@@ -164,8 +193,7 @@ function LanguageMenu() {
         {current.fullLabel}
         <MaterialIcon name="expand_more" className="text-[18px]" />
       </button>
-      {open && (
-        <ul className="absolute right-0 top-full mt-2 w-40 bg-surface-card border border-border-sand rounded-lg shadow-xl p-1 z-50">
+      <MenuSheet open={open} className="right-0 w-40">
           {LANGUAGE_OPTIONS.map((l) => (
             <li key={l.code}>
               <button
@@ -185,8 +213,7 @@ function LanguageMenu() {
               </button>
             </li>
           ))}
-        </ul>
-      )}
+        </MenuSheet>
     </div>
   );
 }
@@ -196,7 +223,7 @@ export function SiteHeader({ mobileTitle, showBackButton = false }: SiteHeaderPr
   const navigate = useNavigate();
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe">
+    <header className="fixed top-0 inset-x-0 z-50 bg-surface/95 backdrop-blur-md border-b border-gold-hairline/50 pt-safe">
       <a
         href="#main-content"
         className="visually-hidden fixed top-2 left-2 z-[60] px-4 py-2 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg shadow-md"
@@ -209,7 +236,7 @@ export function SiteHeader({ mobileTitle, showBackButton = false }: SiteHeaderPr
         <Link to="/" className="flex items-center gap-space-sm shrink-0">
           <BrandEmblem size="md" />
           <div className="flex flex-col">
-            <span className="font-headline-md text-headline-md tracking-tight text-on-surface leading-none">Astra</span>
+            <span className="font-headline-md text-headline-md text-on-surface leading-none">Astra</span>
             <span className="font-label-sm text-label-sm text-text-muted mt-0.5 whitespace-nowrap">
               Vedic astrology
             </span>
@@ -219,24 +246,33 @@ export function SiteHeader({ mobileTitle, showBackButton = false }: SiteHeaderPr
         <nav aria-label="Primary" className="hidden lg:flex items-center gap-7">
           {PRIMARY_LINKS.map((item) => (
             <NavLink key={item.to} to={item.to} className={({ isActive }) => linkClass(isActive)}>
-              {item.label}
+              {({ isActive }) => (
+                <>
+                  {item.label}
+                  {isActive && <ActiveMark />}
+                </>
+              )}
             </NavLink>
           ))}
           <NavMenu label="Free tools" items={TOOL_MENU} />
           <NavMenu label="Reports" items={REPORT_MENU} />
           <NavLink to="/pricing" className={({ isActive }) => linkClass(isActive)}>
-            Pricing
+            {({ isActive }) => (
+              <>
+                Pricing
+                {isActive && <ActiveMark />}
+              </>
+            )}
           </NavLink>
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">
           <LanguageMenu />
           <Link
-            to="/orders/tracking"
-            className="inline-flex items-center gap-1.5 px-4 min-h-[44px] rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container transition-colors whitespace-nowrap"
+            to="/kundali"
+            className="inline-flex items-center px-5 min-h-[44px] rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container whitespace-nowrap"
           >
-            <MaterialIcon name="local_shipping" className="text-[18px]" />
-            Track order
+            Free birth chart
           </Link>
         </div>
       </div>
@@ -256,22 +292,11 @@ export function SiteHeader({ mobileTitle, showBackButton = false }: SiteHeaderPr
           )}
 
           <Link to="/" className="flex items-center gap-space-sm min-w-0">
-            <img
-              src="/images/surya-emblem.png"
-              alt="Traditional Vedic Surya sacred sun emblem"
-              className="h-8 w-auto object-contain shrink-0"
-            />
+            <BrandEmblem size="sm" />
             {mobileTitle ? (
-              <span className="font-title-md text-title-md text-on-surface tracking-tight truncate">{mobileTitle}</span>
+              <span className="font-title-md text-title-md text-on-surface truncate">{mobileTitle}</span>
             ) : (
-              <div className="flex flex-col truncate">
-                <span className="font-headline-md text-title-md text-secondary tracking-tight leading-none">
-                  JYOTIRVIDYA
-                </span>
-                <span className="font-label-sm text-label-sm text-primary tracking-widest uppercase">
-                  Vedic Jyotish
-                </span>
-              </div>
+              <span className="font-headline-md text-headline-md text-on-surface leading-none">Astra</span>
             )}
           </Link>
         </div>
@@ -293,8 +318,8 @@ export function SiteHeader({ mobileTitle, showBackButton = false }: SiteHeaderPr
                   onClick={() => setActiveLanguage(lang.code)}
                   className={
                     isSelected
-                      ? 'h-7 px-2 rounded-full bg-secondary text-on-secondary font-label-sm text-label-sm flex items-center justify-center'
-                      : 'h-7 px-1.5 text-text-muted hover:text-on-surface font-label-sm text-label-sm flex items-center justify-center'
+                      ? 'h-9 min-w-9 px-2 rounded-full bg-secondary text-on-secondary font-label-sm text-label-sm flex items-center justify-center'
+                      : 'h-9 min-w-9 px-1.5 text-text-muted hover:text-on-surface font-label-sm text-label-sm flex items-center justify-center'
                   }
                 >
                   {lang.shortLabel}
@@ -305,18 +330,10 @@ export function SiteHeader({ mobileTitle, showBackButton = false }: SiteHeaderPr
 
           <Link
             to="/orders/tracking"
-            aria-label="Help & Trust Verification"
-            className="w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center text-secondary hover:text-primary transition-colors"
+            aria-label="Track my order"
+            className="w-11 h-11 flex items-center justify-center text-primary"
           >
-            <MaterialIcon name="verified_user" className="text-[19px]" />
-          </Link>
-
-          <Link
-            to="/report"
-            aria-label="Report Vault"
-            className="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"
-          >
-            <MaterialIcon name="person" className="text-on-primary text-[18px]" />
+            <MaterialIcon name="local_shipping" className="text-[22px]" />
           </Link>
         </div>
       </div>

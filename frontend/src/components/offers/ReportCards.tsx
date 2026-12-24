@@ -4,15 +4,8 @@ import { REPORT_OFFERS, ReportOffer, rupees } from '../../data/offers';
 import { reportPath } from '../../seo/routes';
 import { MaterialIcon } from '../ui/MaterialIcon';
 import { ThaliOllaCard } from '../ui/ThaliOllaCard';
-import { OfferImage } from './OfferImage';
+import { Plate } from '../sacred/Plate';
 import { Reveal } from '../../components/motion/Reveal';
-
-export const REPORT_ICON: Record<ReportOffer['id'], string> = {
-  'full-kundli': 'auto_stories',
-  'career-business': 'trending_up',
-  'love-marriage': 'favorite',
-  'financial-wealth': 'savings',
-};
 
 export const orderPath = (r: ReportOffer) => `/order?product=${r.id}`;
 
@@ -21,20 +14,16 @@ export function FeaturedReportCard({ headingLevel = 'h3' }: { headingLevel?: 'h2
   const r = REPORT_OFFERS[0];
   const H = headingLevel;
   return (
-    <ThaliOllaCard className="p-space-md md:p-space-lg">
+    <ThaliOllaCard holePlacement="sides" className="p-space-lg md:px-20 md:py-space-xl">
       <div className="grid grid-cols-1 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-space-lg items-center">
-        <OfferImage src={r.image} alt={r.imageAlt} fallbackIcon={REPORT_ICON[r.id]} className="w-full aspect-[4/3] rounded-lg" />
+        <Plate name={r.art} alt={r.imageAlt} className="w-full aspect-[4/3]" />
         <div className="flex flex-col gap-space-sm">
-          <p className="inline-flex items-center gap-1.5 font-label-md text-label-md text-on-primary-fixed-variant">
-            <MaterialIcon name="star" className="text-[16px]" />
-            Most complete · {r.pages}
-          </p>
-          <Reveal as={H} variant="wipe" className="font-headline-md text-headline-sm md:text-headline-md text-on-primary-fixed">
+          <Reveal as={H} variant="wipe" className="font-headline-md text-[28px] leading-9 md:text-[34px] md:leading-[42px] text-secondary">
             <Link to={reportPath(r)} className="hover:underline underline-offset-4">
               {r.title}
             </Link>
           </Reveal>
-          <p className="font-body-editorial text-body-md md:text-body-lg text-on-primary-fixed-variant max-w-[56ch]">{r.promise}</p>
+          <p className="font-body-editorial text-[18px] leading-7 md:text-[20px] text-on-primary-fixed-variant max-w-[52ch]">{r.promise} {r.pages}.</p>
           <ul className="grid sm:grid-cols-2 gap-x-space-md gap-y-1.5 font-body-sm text-body-sm text-on-primary-fixed">
             {r.sections.map((s) => (
               <li key={s.title} className="flex gap-1.5">
@@ -74,16 +63,10 @@ export function FeaturedReportCard({ headingLevel = 'h3' }: { headingLevel?: 'h2
 export function ReportCard({ report, headingLevel = 'h3' }: { report: ReportOffer; headingLevel?: 'h2' | 'h3' }) {
   const H = headingLevel;
   return (
-    <article className="group flex flex-col bg-surface-card border border-border-sand rounded-xl overflow-hidden">
-      <OfferImage
-        src={report.image}
-        alt={report.imageAlt}
-        fallbackIcon={REPORT_ICON[report.id]}
-        className="w-full aspect-[16/10]"
-      />
-      <div className="flex flex-col flex-1 p-space-md lg:p-space-lg">
-        <p className="font-label-md text-label-md text-text-muted">{report.pages} · PDF</p>
-        <Reveal as={H} variant="wipe" className="mt-1 font-title-lg text-[22px] leading-7 text-on-surface">
+    <article className="flex flex-col">
+      <Plate name={report.art} alt={report.imageAlt} className="w-full aspect-[16/10]" />
+      <div className="flex flex-col flex-1 pt-space-lg">
+        <Reveal as={H} variant="wipe" className="font-headline-sm text-[22px] leading-8 text-on-surface">
           <Link to={reportPath(report)} className="hover:text-primary">
             {report.title}
           </Link>
@@ -93,13 +76,16 @@ export function ReportCard({ report, headingLevel = 'h3' }: { report: ReportOffe
         <ul className="mt-1.5 flex-1 space-y-1.5">
           {report.answers.map((a) => (
             <li key={a} className="flex gap-2 font-body-sm text-body-sm text-on-surface-variant">
-              <MaterialIcon name="help" className="text-[17px] text-primary/80 shrink-0 mt-px" />
+              <span aria-hidden="true" className="mt-[7px] w-1.5 h-1.5 shrink-0 rotate-45 bg-kumkum" />
               {a}
             </li>
           ))}
         </ul>
         <div className="mt-space-lg pt-space-md border-t border-border-sand flex flex-wrap items-center justify-between gap-3">
-          <span className="font-headline-sm text-headline-sm text-on-surface">{rupees(report.price)}</span>
+          <p>
+            <span className="font-headline-md text-headline-md text-on-surface">{rupees(report.price)}</span>
+            <span className="block font-body-sm text-body-sm text-text-muted">PDF, {report.pages}</span>
+          </p>
           <Link
             to={orderPath(report)}
             aria-label={`Order the ${report.title} for ${rupees(report.price)}`}
@@ -118,7 +104,7 @@ export function TopicReportGrid({ exclude, headingLevel }: { exclude?: string; h
   // Match the column count to the number of cards so no card is left alone on a row.
   const cols = reports.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2';
   return (
-    <div className={`grid grid-cols-1 ${cols} gap-space-md lg:gap-gutter`}>
+    <div className={`grid grid-cols-1 ${cols} gap-x-space-xl gap-y-space-2xl`}>
       {reports.map((r) => (
         <ReportCard key={r.id} report={r} headingLevel={headingLevel} />
       ))}

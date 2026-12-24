@@ -2,25 +2,19 @@ interface BrandEmblemProps {
   size?: 'sm' | 'md';
 }
 
-/**
- * Geometric Vedic Yantra emblem used in the site header and archival footer.
- */
+/** Astra's mark: a sun yantra, eight petals around an eight-pointed star. */
 export function BrandEmblem({ size = 'md' }: BrandEmblemProps) {
-  const boxSize = size === 'sm' ? 'w-8 h-8' : 'w-10 h-10';
-  const iconSize = size === 'sm' ? 'w-5 h-5' : 'w-6 h-6';
-  const dotRadius = size === 'sm' ? 1.5 : 2;
-
   return (
-    <div className={`${boxSize} rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0`}>
-      <svg
-        aria-hidden="true"
-        className={`${iconSize} stroke-current fill-none stroke-[1.5]`}
-        viewBox="0 0 24 24"
-      >
-        <rect height="14" rx="0.5" transform="rotate(0 12 12)" width="14" x="5" y="5" />
-        <rect height="14" rx="0.5" transform="rotate(45 12 12)" width="14" x="5" y="5" />
-        <circle className="fill-primary stroke-none" cx="12" cy="12" r={dotRadius} />
-      </svg>
-    </div>
+    <svg aria-hidden="true" viewBox="0 0 48 48" className={`${size === 'sm' ? 'w-9 h-9' : 'w-9 h-9 md:w-12 md:h-12'} shrink-0`}>
+      {Array.from({ length: 8 }, (_, i) => (
+        <path key={i} d="M24 11C19.5 8 19.5 4.5 24 1C28.5 4.5 28.5 8 24 11Z" transform={`rotate(${i * 45} 24 24)`} className="fill-primary" />
+      ))}
+      <circle cx="24" cy="24" r="13.5" className="fill-madder stroke-primary" strokeWidth="1.6" />
+      <g className="fill-none stroke-primary" strokeWidth="1.3">
+        <rect x="17.5" y="17.5" width="13" height="13" />
+        <rect x="17.5" y="17.5" width="13" height="13" transform="rotate(45 24 24)" />
+      </g>
+      <circle cx="24" cy="24" r="2.6" className="fill-primary" />
+    </svg>
   );
 }

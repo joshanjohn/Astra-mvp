@@ -1,4 +1,4 @@
-import { ZodiacWheel } from '../../../../components/sacred/ZodiacWheel';
+import { Plate } from '../../../../components/sacred/Plate';
 import { useEffect, useState } from 'react';
 
 import { PageShell } from '../../../../components/layout/PageShell';
@@ -22,7 +22,7 @@ import { SavedKundalisPanel } from '../components/SavedKundalisPanel';
 import { TextReveal } from '../../../../components/motion/TextReveal';
 
 /**
- * Complete Vedic Kundali Generator page. Calculations come from the Astra API (FreeAstroAPI behind it).
+ * Complete Make your birth chart page. Calculations come from the Astra API (FreeAstroAPI behind it).
  */
 export function KundaliGeneratorPage() {
   usePageMetadata(routeMeta('/kundali'));
@@ -110,10 +110,10 @@ export function KundaliGeneratorPage() {
     <PageShell mobileHeaderTitle="Kundali Generator">
       <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin py-space-md md:py-space-xl space-y-space-lg">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-space-md">
-            <ZodiacWheel compact className="w-14 h-14 md:w-20 md:h-20 text-primary shrink-0" />
-            <TextReveal as="h1" className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-secondary">
-              Vedic Kundali Generator
+          <div className="flex items-center gap-space-lg">
+            <Plate name="kundali" className="w-20 h-20 md:w-32 md:h-32 shrink-0" />
+            <TextReveal as="h1" className="font-headline-lg-mobile md:font-headline-lg text-[32px] leading-10 md:text-[48px] md:leading-[56px] text-secondary">
+              Make your birth chart
             </TextReveal>
           </div>
 
