@@ -97,7 +97,7 @@ Pair each family token with its matching size token: `font-headline-md text-head
 | `LotusMoulding` | top of the red band and footer | none |
 | `ManuscriptRule` | between page sections | none |
 | Binding cord (`ProcessSection`) | order steps | drawn by scroll position |
-| `OmMandala` | tool page headers | petals open on mount; outer ring turns slowly |
+| `ToolWindow` | tool and birth chart page headers | one scene per tool in a temple window: tonight's Moon over its sign, five nights of Moon phases, a ghati water clock, two lamps under 36 lights, a birth chart. Plays once on load |
 | `ParticleField variant="stars"` | home hero | WebGL twinkling starfield |
 | `MandalaSpinner` | `LoadingBlock` | three rings counter-rotate |
 

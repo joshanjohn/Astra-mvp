@@ -115,7 +115,7 @@ export function PanchangPage() {
   return (
     <PageShell mobileHeaderTitle="Panchang">
       <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin py-space-md md:py-space-xl space-y-space-lg">
-        <ToolHeader title="Panchang & Daily Muhurat" intro="The five limbs of the day — tithi, vara, nakshatra, yoga and karana — with sunrise, Rahu Kalam and the traditional daily timing systems for any place." />
+        <ToolHeader scene="panchang" title="Panchang & Daily Muhurat" intro="The five limbs of the day — tithi, vara, nakshatra, yoga and karana — with sunrise, Rahu Kalam and the traditional daily timing systems for any place." />
 
         <form onSubmit={submit} className={`${cardClass} grid grid-cols-1 md:grid-cols-12 gap-4 items-end`}>
           <div className="md:col-span-3 flex flex-col gap-1.5">

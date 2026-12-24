@@ -81,7 +81,7 @@ export function MuhuratPage() {
   return (
     <PageShell mobileHeaderTitle="Muhurat">
       <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin py-space-md md:py-space-xl space-y-space-lg">
-        <ToolHeader title="Muhurat Finder" intro="Ranked auspicious windows over up to a month, checked for tithi, nakshatra, weekday, lunar month and inauspicious periods. Add your birth details to weigh them against your own chart." />
+        <ToolHeader scene="muhurat" title="Muhurat Finder" intro="Ranked auspicious windows over up to a month, checked for tithi, nakshatra, weekday, lunar month and inauspicious periods. Add your birth details to weigh them against your own chart." />
 
         <form onSubmit={submit} className={`${cardClass} space-y-space-lg`}>
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">

@@ -97,7 +97,7 @@ export function HoroscopePage() {
     <PageShell mobileHeaderTitle="Horoscope">
       <div className="relative max-w-[1280px] mx-auto px-gutter-mobile md:px-margin py-space-md md:py-space-xl">
 
-        <ToolHeader title="Horoscope" intro="Daily, weekly, monthly and yearly forecasts for your Moon sign." />
+        <ToolHeader scene="horoscope" title="Horoscope" intro="Daily, weekly, monthly and yearly forecasts for your Moon sign." />
 
         <div className="mt-space-lg">
           <SignPicker value={sign} onChange={(s) => update({ sign: s })} />

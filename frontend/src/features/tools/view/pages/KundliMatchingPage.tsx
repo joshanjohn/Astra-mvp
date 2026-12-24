@@ -205,7 +205,7 @@ export function KundliMatchingPage() {
   return (
     <PageShell mobileHeaderTitle="Kundli Matching">
       <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin py-space-md md:py-space-xl space-y-space-lg">
-        <ToolHeader title="Kundli Matching" intro="Ashtakoota Guna Milan out of 36, with Manglik, Nadi and Bhakoot checks. Use full birth details, or just the Moon nakshatra when the birth time is unknown." />
+        <ToolHeader scene="matching" title="Kundli Matching" intro="Ashtakoota Guna Milan out of 36, with Manglik, Nadi and Bhakoot checks. Use full birth details, or just the Moon nakshatra when the birth time is unknown." />
 
         <form onSubmit={submit} className={`${cardClass} space-y-space-lg`}>
           <div className="flex flex-wrap items-center justify-between gap-3">

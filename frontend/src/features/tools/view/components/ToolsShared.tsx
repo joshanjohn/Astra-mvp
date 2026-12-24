@@ -1,5 +1,5 @@
-import { OmMandala } from '../../../../components/sacred/OmMandala';
 import { ManuscriptRule } from '../../../../components/sacred/Ornaments';
+import { ToolScene, ToolWindow } from '../../../../components/sacred/ToolWindow';
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 
@@ -13,7 +13,7 @@ export const inputClass =
   'h-12 px-3 rounded-lg bg-surface-container-lowest border border-border-sand font-body-md text-body-md text-on-surface';
 export const labelClass = 'font-label-lg text-label-lg text-secondary';
 
-export function ToolHeader({ title, intro }: { title: string; intro: string }) {
+export function ToolHeader({ scene, title, intro }: { scene: ToolScene; title: string; intro: string }) {
   return (
     <div className="space-y-3">
       <nav aria-label="Vedic tools" className="no-scrollbar flex overflow-x-auto gap-1.5 -mx-1 px-1">
@@ -32,7 +32,7 @@ export function ToolHeader({ title, intro }: { title: string; intro: string }) {
         ))}
       </nav>
       <div className="flex items-center gap-space-md md:gap-space-lg pt-space-xs">
-        <OmMandala className="w-20 h-20 md:w-32 md:h-32 shrink-0" />
+        <ToolWindow key={scene} scene={scene} className="w-[84px] md:w-[136px] shrink-0" />
         <div className="space-y-1">
           <TextReveal as="h1" className="font-headline-lg-mobile md:font-headline-lg text-[32px] leading-10 md:text-[48px] md:leading-[56px] text-secondary">
             {title}

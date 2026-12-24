@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { useId, useMemo } from 'react';
 
 import { GRAHAS, NAKSHATRA_SCRIPT, RASHIS } from '../../data/jyotish';
-import { GrahaKey, Sky } from '../../utils/sky';
+import { GrahaKey, moonPath, Sky } from '../../utils/sky';
 import { rashiPath } from './RashiGlyph';
 
 /**
@@ -44,15 +44,6 @@ function withLanes(sky: Sky) {
     placed.push({ ...g, lane: lane < 0 ? 0 : lane });
   }
   return placed;
-}
-
-/** The lit part of the Moon. `elongation` is Moon minus Sun in degrees. */
-function moonPath(elongation: number, r: number) {
-  const waxing = elongation < 180;
-  const e = waxing ? elongation : 360 - elongation;
-  const rx = Math.abs(Math.cos((e * Math.PI) / 180)) * r;
-  const d = `M0 ${-r}A${r} ${r} 0 0 1 0 ${r}A${rx.toFixed(2)} ${r} 0 0 ${e < 90 ? 0 : 1} 0 ${-r}Z`;
-  return { d, flip: !waxing };
 }
 
 interface SkyWheelProps {

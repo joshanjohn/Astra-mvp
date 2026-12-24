@@ -1,4 +1,4 @@
-import { Plate } from '../../../../components/sacred/Plate';
+import { ToolWindow } from '../../../../components/sacred/ToolWindow';
 import { useEffect, useState } from 'react';
 
 import { PageShell } from '../../../../components/layout/PageShell';
@@ -111,7 +111,7 @@ export function KundaliGeneratorPage() {
       <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin py-space-md md:py-space-xl space-y-space-lg">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-space-lg">
-            <Plate name="kundali" className="w-20 h-20 md:w-32 md:h-32 shrink-0" />
+            <ToolWindow scene="kundali" className="w-[84px] md:w-[136px] shrink-0" />
             <TextReveal as="h1" className="font-headline-lg-mobile md:font-headline-lg text-[32px] leading-10 md:text-[48px] md:leading-[56px] text-secondary">
               Make your birth chart
             </TextReveal>
