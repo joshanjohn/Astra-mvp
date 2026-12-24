@@ -44,6 +44,9 @@ type Summary struct {
 type Store interface {
 	Save(ctx context.Context, r Record) error
 	Get(ctx context.Context, id string) ([]byte, error) // nil, nil when missing
+	// Owner returns the user id a record belongs to, or "" when there is none.
+	Owner(ctx context.Context, id string) (string, error)
+	// List returns only userID's records, newest first.
 	List(ctx context.Context, userID string, limit int) ([]Summary, error)
 	Delete(ctx context.Context, id string) (bool, error)
 }

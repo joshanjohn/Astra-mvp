@@ -16,6 +16,7 @@ import {
   HoroscopeReading,
 } from '../types/vedicTypes';
 import { API_BASE_URL, parseJsonOrThrow } from './kundaliApiService';
+import { visitorHeaders } from './visitor';
 
 // Calls to the FreeAstroAPI-backed features of the Astra API. The FreeAstroAPI
 // key stays on the server; the browser only ever talks to the Astra API.
@@ -26,7 +27,9 @@ async function getJson<T>(path: string, params?: Record<string, string | undefin
     if (v) query.set(k, v);
   });
   const qs = query.toString();
-  const res = await fetch(`${API_BASE_URL}${path}${qs ? `?${qs}` : ''}`);
+  const res = await fetch(`${API_BASE_URL}${path}${qs ? `?${qs}` : ''}`, {
+    headers: path.startsWith('/api/kundali/') ? visitorHeaders() : undefined,
+  });
   return parseJsonOrThrow<T>(res);
 }
 
@@ -66,7 +69,7 @@ export async function downloadVisualChartApi(
   style: string,
   fullName: string,
 ): Promise<void> {
-  const res = await fetch(visualChartUrl(id, division, style));
+  const res = await fetch(visualChartUrl(id, division, style), { headers: visitorHeaders() });
   if (!res.ok) {
     await parseJsonOrThrow<unknown>(res);
   }

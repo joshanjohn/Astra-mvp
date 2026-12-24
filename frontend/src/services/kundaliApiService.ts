@@ -6,6 +6,7 @@ import {
   TimezonePreviewResponse,
   TransitData,
 } from '../types/kundaliTypes';
+import { visitorHeaders } from './visitor';
 
 // Base URL of the Astra API. Empty means same origin (the Vite dev proxy);
 // production builds set VITE_API_BASE_URL to the DigitalOcean API host.
@@ -67,7 +68,7 @@ export async function previewTimezoneApi(payload: {
 export async function generateKundaliApi(payload: BirthInputPayload): Promise<KundaliResponse> {
   const res = await fetch(`${API_BASE_URL}/api/kundali/generate`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...visitorHeaders() },
     body: JSON.stringify(payload),
   });
   return parseJsonOrThrow<KundaliResponse>(res);
@@ -79,25 +80,26 @@ export async function updateKundaliApi(
 ): Promise<KundaliResponse> {
   const res = await fetch(`${API_BASE_URL}/api/kundali/${encodeURIComponent(kundaliId)}`, {
     method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...visitorHeaders() },
     body: JSON.stringify(payload),
   });
   return parseJsonOrThrow<KundaliResponse>(res);
 }
 
 export async function listKundalisApi(): Promise<SavedKundaliSummary[]> {
-  const res = await fetch(`${API_BASE_URL}/api/kundali`);
+  const res = await fetch(`${API_BASE_URL}/api/kundali`, { headers: visitorHeaders() });
   return parseJsonOrThrow<SavedKundaliSummary[]>(res);
 }
 
 export async function getKundaliApi(kundaliId: string): Promise<KundaliResponse> {
-  const res = await fetch(`${API_BASE_URL}/api/kundali/${encodeURIComponent(kundaliId)}`);
+  const res = await fetch(`${API_BASE_URL}/api/kundali/${encodeURIComponent(kundaliId)}`, { headers: visitorHeaders() });
   return parseJsonOrThrow<KundaliResponse>(res);
 }
 
 export async function deleteKundaliApi(kundaliId: string): Promise<void> {
   const res = await fetch(`${API_BASE_URL}/api/kundali/${encodeURIComponent(kundaliId)}`, {
     method: 'DELETE',
+    headers: visitorHeaders(),
   });
   await parseJsonOrThrow<{ deleted: boolean }>(res);
 }
@@ -107,12 +109,12 @@ export async function getTransitsApi(
   transitDate: string,
 ): Promise<TransitData> {
   const params = new URLSearchParams({ transitDate });
-  const res = await fetch(`${API_BASE_URL}/api/kundali/${encodeURIComponent(kundaliId)}/transits?${params.toString()}`);
+  const res = await fetch(`${API_BASE_URL}/api/kundali/${encodeURIComponent(kundaliId)}/transits?${params.toString()}`, { headers: visitorHeaders() });
   return parseJsonOrThrow<TransitData>(res);
 }
 
 export async function downloadKundaliPdfApi(kundaliId: string, fullName: string): Promise<void> {
-  const res = await fetch(`${API_BASE_URL}/api/kundali/${encodeURIComponent(kundaliId)}/download-pdf`);
+  const res = await fetch(`${API_BASE_URL}/api/kundali/${encodeURIComponent(kundaliId)}/download-pdf`, { headers: visitorHeaders() });
   if (!res.ok) {
     await parseJsonOrThrow<unknown>(res);
   }

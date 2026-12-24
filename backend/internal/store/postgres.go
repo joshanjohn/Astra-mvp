@@ -106,18 +106,20 @@ func (p *Postgres) Get(ctx context.Context, id string) ([]byte, error) {
 	return []byte(payload), nil
 }
 
+func (p *Postgres) Owner(ctx context.Context, id string) (string, error) {
+	var owner string
+	err := p.pool.QueryRow(ctx, `SELECT user_id FROM kundali_records WHERE id = $1`, id).Scan(&owner)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return "", nil
+	}
+	return owner, err
+}
+
 func (p *Postgres) List(ctx context.Context, userID string, limit int) ([]engine.Summary, error) {
 	q := `SELECT id, user_id, full_name, birth_date, birth_time, city, country, ayanamsa,
-       house_system, created_at, updated_at FROM kundali_records`
-	args := []any{}
-	if userID != "" {
-		q += ` WHERE user_id = $1 ORDER BY created_at DESC LIMIT $2`
-		args = append(args, userID, limit)
-	} else {
-		q += ` ORDER BY created_at DESC LIMIT $1`
-		args = append(args, limit)
-	}
-	rows, err := p.pool.Query(ctx, q, args...)
+       house_system, created_at, updated_at FROM kundali_records
+       WHERE user_id = $1 ORDER BY created_at DESC LIMIT $2`
+	rows, err := p.pool.Query(ctx, q, userID, limit)
 	if err != nil {
 		return nil, err
 	}

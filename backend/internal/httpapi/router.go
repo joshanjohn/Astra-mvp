@@ -52,21 +52,24 @@ func (s *Server) Router() *gin.Engine {
 	api.GET("/health", s.health)
 	api.GET("/locations/search", s.searchLocations)
 	api.POST("/timezone/preview", s.previewTimezone)
-	api.POST("/kundali/generate", s.generate)
-	api.GET("/kundali", s.list)
-	api.GET("/kundali/:id", s.get)
-	api.PUT("/kundali/:id", s.update)
-	api.DELETE("/kundali/:id", s.remove)
-	api.GET("/kundali/:id/charts", s.section(func(k *engine.Kundali) any { return k.DivisionalCharts }))
-	api.GET("/kundali/:id/dasha", s.section(func(k *engine.Kundali) any { return k.VimshottariDasha }))
-	api.GET("/kundali/:id/interpretations", s.section(func(k *engine.Kundali) any { return k.Interpretations }))
-	api.GET("/kundali/:id/transits", s.transits)
-	api.GET("/kundali/:id/download-pdf", s.downloadPDF)
-	api.GET("/kundali/:id/dasha-insights", s.dashaInsights)
-	api.GET("/kundali/:id/daily", s.dailyPersonal)
-	api.GET("/kundali/:id/kp", s.kpChart)
-	api.GET("/kundali/:id/gochar", s.gochar)
-	api.GET("/kundali/:id/visual-chart", s.visualChart)
+	// Saved charts are private to the visitor who made them.
+	charts := api.Group("/kundali", s.requireVisitor)
+	charts.POST("/generate", s.generate)
+	charts.GET("", s.list)
+	chart := charts.Group("/:id", s.requireOwner)
+	chart.GET("", s.get)
+	chart.PUT("", s.update)
+	chart.DELETE("", s.remove)
+	chart.GET("/charts", s.section(func(k *engine.Kundali) any { return k.DivisionalCharts }))
+	chart.GET("/dasha", s.section(func(k *engine.Kundali) any { return k.VimshottariDasha }))
+	chart.GET("/interpretations", s.section(func(k *engine.Kundali) any { return k.Interpretations }))
+	chart.GET("/transits", s.transits)
+	chart.GET("/download-pdf", s.downloadPDF)
+	chart.GET("/dasha-insights", s.dashaInsights)
+	chart.GET("/daily", s.dailyPersonal)
+	chart.GET("/kp", s.kpChart)
+	chart.GET("/gochar", s.gochar)
+	chart.GET("/visual-chart", s.visualChart)
 
 	vedic := api.Group("/vedic")
 	vedic.POST("/match", s.match)
@@ -226,6 +229,7 @@ func (s *Server) generate(c *gin.Context) {
 	if !hasCoords && !s.locateBirthplace(c, &in) {
 		return
 	}
+	in.UserID = c.GetString(ownerKey) // never taken from the request body
 	k, err := s.Orchestrator.Generate(astroCtx(c), in, "")
 	if err != nil {
 		handleErr(c, err)
@@ -271,7 +275,7 @@ func joinPlace(parts ...string) string {
 }
 
 func (s *Server) list(c *gin.Context) {
-	items, err := s.Orchestrator.List(c.Request.Context(), c.Query("userId"))
+	items, err := s.Orchestrator.List(c.Request.Context(), c.GetString(ownerKey))
 	if err != nil {
 		handleErr(c, err)
 		return
@@ -313,6 +317,7 @@ func (s *Server) update(c *gin.Context) {
 	if !hasCoords && !s.locateBirthplace(c, &in) {
 		return
 	}
+	in.UserID = c.GetString(ownerKey) // never taken from the request body
 	k, err := s.Orchestrator.Generate(astroCtx(c), in, c.Param("id"))
 	if err != nil {
 		handleErr(c, err)

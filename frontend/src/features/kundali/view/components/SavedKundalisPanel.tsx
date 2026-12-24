@@ -26,10 +26,10 @@ export function SavedKundalisPanel({
     >
       <div className="flex items-center justify-between">
         <Reveal as="h2" variant="wipe" id="saved-kundalis-heading" className="font-title-lg text-title-lg text-on-surface">
-          Saved Kundali Records ({records.length})
+          Your saved charts ({records.length})
         </Reveal>
         <span className="font-label-sm text-label-sm text-text-muted">
-          Saved on the Astra server
+          Only this browser can open these
         </span>
       </div>
 

@@ -43,12 +43,17 @@ func (m *memStore) Get(_ context.Context, id string) ([]byte, error) {
 	}
 	return nil, nil
 }
+func (m *memStore) Owner(_ context.Context, id string) (string, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	return m.recs[id].UserID, nil
+}
 func (m *memStore) List(_ context.Context, userID string, limit int) ([]engine.Summary, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	out := []engine.Summary{}
 	for _, r := range m.recs {
-		if userID == "" || r.UserID == userID {
+		if r.UserID == userID {
 			out = append(out, engine.Summary{ID: r.ID, UserID: r.UserID, FullName: r.FullName})
 		}
 	}
@@ -123,7 +128,14 @@ func newTestServerFor(t *testing.T, cache freeastro.Cache) (http.Handler, *fakea
 	return s.Router(), f
 }
 
+const visitorA, visitorB = "visitor-a-0123456789abcdef0123456789", "visitor-b-0123456789abcdef0123456789"
+
 func do(t *testing.T, h http.Handler, method, path string, body any) *httptest.ResponseRecorder {
+	t.Helper()
+	return doAs(t, h, visitorA, method, path, body)
+}
+
+func doAs(t *testing.T, h http.Handler, visitor, method, path string, body any) *httptest.ResponseRecorder {
 	t.Helper()
 	var r *http.Request
 	if body != nil {
@@ -132,6 +144,9 @@ func do(t *testing.T, h http.Handler, method, path string, body any) *httptest.R
 		r.Header.Set("Content-Type", "application/json")
 	} else {
 		r = httptest.NewRequest(method, path, nil)
+	}
+	if visitor != "" {
+		r.Header.Set(visitorHeader, visitor)
 	}
 	w := httptest.NewRecorder()
 	h.ServeHTTP(w, r)
@@ -189,7 +204,7 @@ func TestFullKundaliFlow(t *testing.T) {
 		t.Errorf("content-disposition %q", cd)
 	}
 
-	if w := do(t, h, "GET", "/api/kundali?userId=joshan", nil); w.Code != 200 || !strings.Contains(w.Body.String(), id) {
+	if w := do(t, h, "GET", "/api/kundali", nil); w.Code != 200 || !strings.Contains(w.Body.String(), id) {
 		t.Fatalf("list %d %s", w.Code, w.Body)
 	}
 	upd := birthPayload()
@@ -202,6 +217,47 @@ func TestFullKundaliFlow(t *testing.T) {
 	}
 	if w := do(t, h, "GET", "/api/kundali/"+id, nil); w.Code != 404 || !strings.Contains(w.Body.String(), "Kundali record not found.") {
 		t.Fatalf("after delete %d %s", w.Code, w.Body)
+	}
+}
+
+// Walks the router itself, so a chart route added without the guard fails here.
+func TestChartsArePrivateToTheirVisitor(t *testing.T) {
+	h := newTestServer(t)
+	w := do(t, h, "POST", "/api/kundali/generate", birthPayload())
+	if w.Code != 200 {
+		t.Fatalf("generate %d %s", w.Code, w.Body)
+	}
+	if strings.Contains(w.Body.String(), visitorA) {
+		t.Error("the visitor key must not be returned")
+	}
+	var k engine.Kundali
+	_ = json.Unmarshal(w.Body.Bytes(), &k)
+	id, checked := k.Metadata.ID, 0
+	for _, rt := range h.(*gin.Engine).Routes() {
+		if !strings.HasPrefix(rt.Path, "/api/kundali") {
+			continue
+		}
+		path := strings.Replace(rt.Path, ":id", id, 1)
+		if w := doAs(t, h, "", rt.Method, path, birthPayload()); w.Code != 401 {
+			t.Errorf("%s %s without a key: %d", rt.Method, rt.Path, w.Code)
+		}
+		if strings.Contains(rt.Path, ":id") {
+			if w := doAs(t, h, visitorB, rt.Method, path, birthPayload()); w.Code != 404 || strings.Contains(w.Body.String(), "Aarav") {
+				t.Errorf("%s %s as another visitor: %d", rt.Method, rt.Path, w.Code)
+			}
+			checked++
+		}
+	}
+	if checked < 12 {
+		t.Errorf("only %d chart routes checked", checked)
+	}
+	for _, q := range []string{"", "?userId=joshan", "?userId=" + k.Metadata.UserID} {
+		if w := doAs(t, h, visitorB, "GET", "/api/kundali"+q, nil); w.Code != 200 || w.Body.String() != "[]" {
+			t.Errorf("list%s as another visitor: %d %s", q, w.Code, w.Body)
+		}
+	}
+	if w := do(t, h, "GET", "/api/kundali/"+id, nil); w.Code != 200 {
+		t.Errorf("owner lost the chart: %d", w.Code)
 	}
 }
 

@@ -26,6 +26,7 @@ func (s *nopStore) Get(_ context.Context, id string) ([]byte, error) {
 	}
 	return nil, nil
 }
+func (*nopStore) Owner(context.Context, string) (string, error)               { return "", nil }
 func (*nopStore) List(context.Context, string, int) ([]engine.Summary, error) { return nil, nil }
 func (*nopStore) Delete(context.Context, string) (bool, error)                { return false, nil }
 

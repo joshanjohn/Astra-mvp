@@ -3,7 +3,7 @@
 > What this product is, how it's built, and how it runs.
 > Pair with [`DESIGN.md`](./DESIGN.md) (visual system) and [`KNOWLEDGE_MAP.md`](./docs/KNOWLEDGE_MAP.md) (where everything lives + Jyotish glossary).
 >
-> **Last reviewed:** 2026-12-19 (pricing, report pages, SEO prerender, PDF redesign)
+> **Last reviewed:** 2026-12-24 (saved charts private to each browser, manuscript redesign)
 
 ---
 
@@ -83,7 +83,7 @@ Locally, put `FREE_ASTRO_API_KEY=…` in `backend/.env.local` (gitignored); the 
 | GET | `/locations/search?q=&limit=` | City lookup with coordinates and timezone |
 | POST | `/timezone/preview` | Converts local birth time to UTC/offset before generating |
 | POST | `/kundali/generate` | Runs the full pipeline and saves the result |
-| GET | `/kundali?userId=` | Lists saved charts |
+| GET | `/kundali` | Lists the calling visitor's saved charts |
 | GET / PUT / DELETE | `/kundali/{id}` | Read / recalculate / delete |
 | GET | `/kundali/{id}/charts` · `/dasha` · `/interpretations` | Slices of a saved payload |
 | GET | `/kundali/{id}/transits?transitDate=YYYY-MM-DD` | Gochar for a given date |
@@ -109,6 +109,8 @@ The FreeAstroAPI-backed endpoints added for these features (`dasha-insights` thr
 - Text is cut to one plain sentence (`horoscope.Simplify`) and deduplicated across days.
 - These calls are server-chosen dates, cached 30 days (`TTLDated`), and are not counted against the per-IP limit.
 - With `HOROSCOPE_WARM=1` the server fetches every period's dates 10 s after start and then hourly (about 25 calls the first time, then 1–2 a day), so visitors never wait. Unwarmed, a first "This year" view takes about 15 s.
+
+**Chart ownership:** every `/kundali` route needs an `X-Astra-Visitor` header: a random key the browser makes once and keeps in `localStorage` (`frontend/src/services/visitor.ts`). `internal/httpapi/owner.go` stores its SHA-256 as `user_id` and ignores any `userId` in the body or query. No key returns 401; someone else's chart returns 404. Add new chart routes to the `chart` group in `router.go` so they are guarded too.
 
 Request schema: `BirthInput` in `backend/internal/engine/types.go`, validated in `internal/httpapi/validate.go` (422 errors in FastAPI's `detail` format). The options are ayanamsa `lahiri|raman|kp|faganBradley`, house system `wholeSign|equal|sripati|placidus`, nodes `mean|true` and chart style `north|south|east`. The frontend mirror lives in `frontend/src/types/kundaliTypes.ts`, and **the two must be changed together**.
 
@@ -150,7 +152,7 @@ Not supplied by the API, so no longer shown: Midheaven/IC, planet speed, Julian 
 - Report storefront (catalog, intake, tracking, report) has no backend: no orders table, payments or email/WhatsApp delivery. Plan buttons on `/pricing` lead to `/order?plan=` but there is no subscription billing yet (Razorpay/Cashfree undecided). Plan cadence, renewal and GST display are still open (implementation plan R01).
 - Offer and tool images are not generated yet: the `GEMINI_API_KEY` in the environment was rejected as invalid on 2026-12-19. `public/images/og/astra-og.jpg` is a typographic stand-in.
 - Docket references are random client-side strings (`AST-20261219-####`).
-- No auth. Kundalis default to `userId = "guest-user"`, so every visitor sees the same saved list.
+- No accounts. Saved charts belong to a browser (see §5), so clearing browser data or switching device loses access to them.
 - The API host uses a free `sslip.io` name. Move it to your own domain (DNS A record → 146.190.116.175, `certbot --nginx -d <host>`, then update `frontend/.env.production`).
 - Time-zone detection for manually typed coordinates depends on Nominatim. If that is down, the API asks the user to pick a place or a time zone rather than guessing.
 - PDF uses Latin-only core fonts: non-Latin characters in names print as `?`.
