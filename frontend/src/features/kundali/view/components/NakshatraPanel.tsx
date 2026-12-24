@@ -1,4 +1,5 @@
 import { PlanetPosition } from '../../../../types/kundaliTypes';
+import { Reveal } from '../../../../components/motion/Reveal';
 
 interface NakshatraPanelProps {
   planets: PlanetPosition[];
@@ -17,9 +18,9 @@ export function NakshatraPanel({ planets }: NakshatraPanelProps) {
               <span className="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">
                 Janma Nakshatra (Birth Star)
               </span>
-              <h3 className="font-headline-md text-headline-md text-on-surface">
+              <Reveal as="h3" variant="wipe" className="font-headline-md text-headline-md text-on-surface">
                 {moon.nakshatra.name} — Pada {moon.nakshatra.pada}
-              </h3>
+              </Reveal>
             </div>
             <span className="px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md font-semibold">
               Nakshatra #{moon.nakshatra.number} of 27 • Lord: {moon.nakshatra.lord}

@@ -2,6 +2,7 @@ import { ApiNotice, CachedBadge, LoadingBlock } from '../../../../../components/
 import { humanize } from '../../../../../components/vedic/format';
 import { useApiResource } from '../../../../../components/vedic/useApiResource';
 import { getKpChartApi } from '../../../../../services/vedicApiService';
+import { Reveal } from '../../../../../components/motion/Reveal';
 
 const fmtDeg = (d: number) => {
   const deg = Math.floor(d);
@@ -97,7 +98,7 @@ export function KpSystemPanel({ kundaliId }: { kundaliId: string }) {
 
         {kp.ruling_planets && (
           <div className="lg:col-span-4 bg-surface-card rounded-xl p-space-lg shadow-sm border border-border-sand/60 space-y-3">
-            <h3 className="font-title-lg text-title-lg text-on-surface">Ruling planets</h3>
+            <Reveal as="h3" variant="wipe" className="font-title-lg text-title-lg text-on-surface">Ruling planets</Reveal>
             <p className="font-label-sm text-label-sm text-text-muted">
               For the moment the chart was calculated ({kp.ruling_planets.moment?.slice(0, 16).replace('T', ' ')}).
             </p>

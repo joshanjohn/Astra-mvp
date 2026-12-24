@@ -4,6 +4,7 @@ import { ApiNotice, CachedBadge, LoadingBlock } from '../../../../../components/
 import { addDays, humanize, isoDate, titleCase, toneClasses } from '../../../../../components/vedic/format';
 import { useApiResource } from '../../../../../components/vedic/useApiResource';
 import { getGocharTimelineApi } from '../../../../../services/vedicApiService';
+import { Reveal } from '../../../../../components/motion/Reveal';
 
 /** Transit windows of the slow planets against the birth chart over up to 31 days. */
 export function GocharTimelinePanel({ kundaliId }: { kundaliId: string }) {
@@ -20,7 +21,7 @@ export function GocharTimelinePanel({ kundaliId }: { kundaliId: string }) {
     <div className="bg-surface-card rounded-xl p-space-lg shadow-sm border border-border-sand/60 space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h3 className="font-title-lg text-title-lg text-on-surface">Gochar timeline</h3>
+          <Reveal as="h3" variant="wipe" className="font-title-lg text-title-lg text-on-surface">Gochar timeline</Reveal>
           <p className="font-body-sm text-body-sm text-text-muted">
             Saturn, Jupiter, Rahu, Ketu and Mars against your chart, {start} → {end}.
           </p>

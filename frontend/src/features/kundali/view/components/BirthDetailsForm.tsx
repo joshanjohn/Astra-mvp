@@ -14,6 +14,7 @@ import {
   NodeTypeChoice,
   TimezonePreviewResponse,
 } from '../../../../types/kundaliTypes';
+import { Reveal } from '../../../../components/motion/Reveal';
 
 interface BirthDetailsFormProps {
   initialValues?: BirthInputPayload | null;
@@ -164,9 +165,9 @@ export function BirthDetailsForm({
     >
       <div className="flex flex-wrap items-center justify-between gap-3 pb-space-sm border-b border-surface-container">
         <div>
-          <h2 className="font-headline-md text-headline-md text-on-surface">
+          <Reveal as="h2" variant="wipe" className="font-headline-md text-headline-md text-on-surface">
             {editingId ? 'Edit Birth Details & Recalculate Kundali' : 'Enter Birth Coordinates'}
-          </h2>
+          </Reveal>
         </div>
 
         {editingId && onCancelEdit && (

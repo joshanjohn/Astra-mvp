@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { YogaResult } from '../../../../types/kundaliTypes';
+import { Reveal } from '../../../../components/motion/Reveal';
 
 interface YogaAnalysisProps {
   yogas: YogaResult[];
@@ -15,9 +16,9 @@ export function YogaAnalysis({ yogas }: YogaAnalysisProps) {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="font-headline-sm text-headline-sm text-on-surface">
+          <Reveal as="h3" variant="wipe" className="font-headline-sm text-headline-sm text-on-surface">
             Classical Vedic Yogas ({activeCount} Active of {yogas.length} Evaluated)
-          </h3>
+          </Reveal>
           <p className="font-body-sm text-body-sm text-text-muted">
             Rule-based Parashari combinations verified against natal house lords and dignities.
           </p>

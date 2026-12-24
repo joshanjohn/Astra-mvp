@@ -13,6 +13,8 @@ import { routeMeta } from '../../../../seo/routes';
 import { usePageMetadata } from '../../../../utils/seoHelper';
 import { ConsultationBand } from '../components/ConsultationBand';
 import { PageSection } from '../components/PageSection';
+import { Reveal } from '../../../../components/motion/Reveal';
+import { TextReveal } from '../../../../components/motion/TextReveal';
 
 const JUMPS = [
   ['plans', 'Yearly plans'],
@@ -32,11 +34,11 @@ export function PricingPage() {
         <OrnamentBand variant="lattice" orientation="vertical" className="hidden 2xl:block absolute -right-12 top-8 bottom-8 opacity-25" />
 
         <header className="max-w-[60ch] pb-space-lg">
-          <h1 className="font-display-lg text-[40px] leading-[1.1] md:text-[56px] text-secondary">Prices and plans</h1>
-          <p className="mt-space-sm font-body-lg text-body-md md:text-body-lg text-on-surface-variant">
+          <TextReveal as="h1" className="font-display-lg text-[40px] leading-[1.1] md:text-[56px] text-secondary">Prices and plans</TextReveal>
+          <Reveal as="p" delay={180} className="mt-space-sm font-body-lg text-body-md md:text-body-lg text-on-surface-variant">
             Start free, follow your own chart all year, or order a single report. Every paid report is checked by an
             astrologer before you get it.
-          </p>
+          </Reveal>
         </header>
 
         <nav aria-label="On this page" className="no-scrollbar flex gap-1.5 overflow-x-auto -mx-gutter-mobile px-gutter-mobile md:mx-0 md:px-0 pb-space-xl">
@@ -99,12 +101,12 @@ export function PricingPage() {
         <section aria-labelledby="start-title" className="pb-space-2xl">
           <div className="bg-night text-night-ivory rounded-xl px-space-lg py-space-xl md:px-space-2xl flex flex-col lg:flex-row lg:items-center gap-space-lg justify-between">
             <div className="max-w-[48ch]">
-              <h2 id="start-title" className="font-headline-md text-headline-sm md:text-headline-md">
+              <TextReveal as="h2" id="start-title" className="font-headline-md text-headline-sm md:text-headline-md">
                 See what your sign says today
-              </h2>
-              <p className="mt-space-sm font-body-md text-body-md text-night-ivory/80">
+              </TextReveal>
+              <Reveal as="p" delay={180} className="mt-space-sm font-body-md text-body-md text-night-ivory/80">
                 Your Moon-sign horoscope is free. Upgrade when you want forecasts from your own chart.
-              </p>
+              </Reveal>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
               <Link

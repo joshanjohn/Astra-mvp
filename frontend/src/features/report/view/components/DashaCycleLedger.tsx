@@ -1,4 +1,5 @@
 import { MaterialIcon } from '../../../../components/ui/MaterialIcon';
+import { Reveal } from '../../../../components/motion/Reveal';
 
 export function DashaCycleLedger() {
   return (
@@ -9,9 +10,9 @@ export function DashaCycleLedger() {
       <div className="flex items-center justify-between flex-wrap gap-space-xs">
         <div className="flex items-center gap-2">
           <MaterialIcon name="timelapse" className="text-primary text-[24px]" />
-          <h2 id="dasha-heading" className="font-title-lg text-title-lg text-on-surface">
+          <Reveal as="h2" variant="wipe" id="dasha-heading" className="font-title-lg text-title-lg text-on-surface">
             Current Vimshottari Dasha Cycle
-          </h2>
+          </Reveal>
         </div>
         <span className="font-mono font-bold text-label-sm text-label-sm px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed">
           Active Window: 2024 - 2027

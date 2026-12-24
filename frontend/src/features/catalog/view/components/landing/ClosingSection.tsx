@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 
 import { SuryaHalo } from '../../../../../components/sacred/SuryaHalo';
 import { MaterialIcon } from '../../../../../components/ui/MaterialIcon';
+import { Reveal } from '../../../../../components/motion/Reveal';
+import { TextReveal } from '../../../../../components/motion/TextReveal';
 
 export function ClosingSection() {
   return (
@@ -12,12 +14,12 @@ export function ClosingSection() {
       <div className="rounded-xl bg-secondary text-on-secondary p-space-lg md:p-space-xl grid grid-cols-1 md:grid-cols-[auto_1fr_auto] gap-space-lg md:items-center">
         <SuryaHalo className="w-24 h-24 md:w-36 md:h-36 -my-space-sm" />
         <div>
-          <h2 id="consult-title" className="font-headline-lg text-headline-lg-mobile md:text-headline-lg">
+          <TextReveal as="h2" id="consult-title" className="font-headline-lg text-headline-lg-mobile md:text-headline-lg">
             Prefer to talk it through?
-          </h2>
-          <p className="mt-space-sm font-body-lg text-body-md md:text-body-lg text-on-secondary/85 max-w-[52ch]">
+          </TextReveal>
+          <Reveal as="p" delay={180} className="mt-space-sm font-body-lg text-body-md md:text-body-lg text-on-secondary/85 max-w-[52ch]">
             A 60-minute call with an astrologer about your chart and your questions, for ₹499.
-          </p>
+          </Reveal>
         </div>
         <Link
           to="/orders/tracking"

@@ -22,6 +22,7 @@ import { DailyForecastPanel } from './insights/DailyForecastPanel';
 import { DashaInsightsPanel } from './insights/DashaInsightsPanel';
 import { GocharTimelinePanel } from './insights/GocharTimelinePanel';
 import { KpSystemPanel } from './insights/KpSystemPanel';
+import { Reveal } from '../../../../components/motion/Reveal';
 
 interface KundaliDashboardProps {
   kundali: KundaliResponse;
@@ -113,9 +114,9 @@ export function KundaliDashboard({ kundali, onEditClick }: KundaliDashboardProps
             </span>
           </div>
 
-          <h2 className="font-headline-lg-mobile md:font-headline-md text-headline-lg-mobile md:text-headline-md text-on-surface">
+          <Reveal as="h2" variant="wipe" className="font-headline-lg-mobile md:font-headline-md text-headline-lg-mobile md:text-headline-md text-on-surface">
             {kundali.birthDetails.fullName} — Vedic Janma Patrika
-          </h2>
+          </Reveal>
 
           <p className="font-body-sm text-body-sm text-text-muted">
             Born {kundali.birthDetails.birthDate} at {kundali.birthDetails.birthTime} (
@@ -209,9 +210,9 @@ export function KundaliDashboard({ kundali, onEditClick }: KundaliDashboardProps
               <div className="lg:col-span-6 space-y-space-lg">
                 {/* Cardinal Angles */}
                 <div className="bg-surface-card rounded-xl p-space-lg shadow-sm border border-border-sand/60 space-y-3">
-                  <h3 className="font-title-lg text-title-lg text-on-surface">
+                  <Reveal as="h3" variant="wipe" className="font-title-lg text-title-lg text-on-surface">
                     Cardinal Angles &amp; Sidereal Coordinates
-                  </h3>
+                  </Reveal>
                   <div className="grid grid-cols-2 gap-3">
                     {[
                       kundali.angles.ascendant,
@@ -238,7 +239,7 @@ export function KundaliDashboard({ kundali, onEditClick }: KundaliDashboardProps
 
                 {bp && (
                   <div className="bg-surface-card rounded-xl p-space-lg shadow-sm border border-border-sand/60 space-y-3">
-                    <h3 className="font-title-lg text-title-lg text-on-surface">Panchang at Birth</h3>
+                    <Reveal as="h3" variant="wipe" className="font-title-lg text-title-lg text-on-surface">Panchang at Birth</Reveal>
                     <dl className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                       {[
                         ['Vara', bp.weekday],
@@ -381,9 +382,9 @@ export function KundaliDashboard({ kundali, onEditClick }: KundaliDashboardProps
               </div>
 
               <div className="lg:col-span-6 bg-surface-card rounded-xl p-space-lg shadow-sm border border-border-sand/60 overflow-x-auto">
-                <h3 className="font-title-lg text-title-lg text-on-surface pb-3">
+                <Reveal as="h3" variant="wipe" className="font-title-lg text-title-lg text-on-surface pb-3">
                   {activeVarga} — {kundali.divisionalCharts[activeVarga].name} Placements
-                </h3>
+                </Reveal>
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-border-sand bg-surface-container-low font-label-sm text-label-sm uppercase text-secondary">

@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 
 import { OfferImage } from '../../../../../components/offers/OfferImage';
 import { MaterialIcon } from '../../../../../components/ui/MaterialIcon';
+import { Reveal } from '../../../../../components/motion/Reveal';
+import { TextReveal } from '../../../../../components/motion/TextReveal';
 
 const TOOLS = [
   {
@@ -57,12 +59,12 @@ export function ToolsSection() {
     >
       <OrnamentBand variant="beads" className="mb-space-2xl opacity-60" />
       <div className="max-w-[60ch]">
-        <h2 id="tools-title" className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-secondary">
+        <TextReveal as="h2" id="tools-title" className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-secondary">
           Free Vedic tools
-        </h2>
-        <p className="mt-space-sm font-body-lg text-body-md md:text-body-lg text-on-surface-variant">
+        </TextReveal>
+        <Reveal as="p" delay={180} className="mt-space-sm font-body-lg text-body-md md:text-body-lg text-on-surface-variant">
           Calculated from your birth details or your city. No sign-up needed.
-        </p>
+        </Reveal>
       </div>
 
       {/* Kundali: the main tool, given its own row */}
@@ -77,13 +79,13 @@ export function ToolsSection() {
           className="w-[88px] h-[88px] sm:w-[120px] sm:h-[120px] rounded-lg"
         />
         <div>
-          <h3 className="font-headline-md text-headline-sm md:text-headline-md text-on-surface">
+          <Reveal as="h3" variant="wipe" className="font-headline-md text-headline-sm md:text-headline-md text-on-surface">
             Birth chart (Kundali)
-          </h3>
-          <p className="mt-1 font-body-md text-body-sm sm:text-body-md text-on-surface-variant max-w-[62ch]">
+          </Reveal>
+          <Reveal as="p" delay={120} className="mt-1 font-body-md text-body-sm sm:text-body-md text-on-surface-variant max-w-[62ch]">
             Your full birth chart: D1 to D60 charts, Vimshottari dasha, yogas and doshas, KP system and a personal daily
             forecast. Download it as a PDF.
-          </p>
+          </Reveal>
         </div>
         <span className="col-span-2 sm:col-span-1 inline-flex items-center justify-center min-h-[48px] px-5 rounded-lg bg-primary group-hover:bg-primary-container text-on-primary font-label-lg text-label-lg font-semibold transition-colors">
           Make my birth chart
@@ -103,9 +105,9 @@ export function ToolsSection() {
                 className="w-14 h-14 rounded-lg shrink-0"
               />
               <span className="flex-1">
-                <span className="block font-title-lg text-title-lg text-on-surface group-hover:text-primary transition-colors">
+                <Reveal as="span" variant="wipe" className="block font-title-lg text-title-lg text-on-surface group-hover:text-primary transition-colors">
                   {t.title}
-                </span>
+                </Reveal>
                 <span className="block mt-0.5 font-body-md text-body-md text-on-surface-variant">{t.text}</span>
               </span>
               <MaterialIcon

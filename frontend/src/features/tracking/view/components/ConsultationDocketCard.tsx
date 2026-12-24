@@ -1,6 +1,7 @@
 import { MaterialIcon } from '../../../../components/ui/MaterialIcon';
 import { OrderIntakeData } from '../../../../types/astraTypes';
 import { formatLanguageLabel } from '../../../../utils/seoHelper';
+import { Reveal } from '../../../../components/motion/Reveal';
 
 interface ConsultationDocketCardProps {
   orderIntake: OrderIntakeData;
@@ -28,9 +29,9 @@ export function ConsultationDocketCard({ orderIntake }: ConsultationDocketCardPr
       <div className="flex items-center justify-between gap-2 pb-space-sm border-b border-surface-container">
         <div className="flex items-center gap-2">
           <MaterialIcon name="person_pin" className="text-primary text-[20px]" />
-          <h2 id="docket-heading" className="font-title-lg text-title-lg text-on-surface font-bold">
+          <Reveal as="h2" variant="wipe" id="docket-heading" className="font-title-lg text-title-lg text-on-surface font-bold">
             Consultation Docket
-          </h2>
+          </Reveal>
         </div>
         <span className="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-text-muted font-bold uppercase">
           {orderIntake.productTitle}

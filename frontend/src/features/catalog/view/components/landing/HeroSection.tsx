@@ -7,6 +7,8 @@ import { ParticleField } from '../../../../../components/sacred/ParticleField';
 import { useAstraOrder } from '../../../../../context/AstraOrderContext';
 import { getPanchangApi } from '../../../../../services/vedicApiService';
 import { PanchangElement } from '../../../../../types/vedicTypes';
+import { Reveal } from '../../../../../components/motion/Reveal';
+import { TextReveal } from '../../../../../components/motion/TextReveal';
 
 // The landing page shows today's Panchang for one fixed city, so every
 // visitor shares a single cached calculation a day.
@@ -77,9 +79,9 @@ function TodayPanchang() {
       className="relative bg-surface-card border border-border-sand rounded-xl shadow-[0_1px_0_rgba(212,175,55,0.6)] p-space-lg md:p-space-xl"
     >
       <div aria-hidden="true" className="absolute inset-x-space-lg md:inset-x-space-xl top-0 h-px bg-gold-hairline" />
-      <h2 id="today-panchang-title" className="font-headline-md text-headline-sm md:text-headline-md text-on-surface">
+      <Reveal as="h2" variant="wipe" id="today-panchang-title" className="font-headline-md text-headline-sm md:text-headline-md text-on-surface">
         Today&rsquo;s Panchang
-      </h2>
+      </Reveal>
       <p className="font-body-sm text-body-sm text-text-muted mt-0.5">
         {HERO_CITY.name}, {dateLabel}
       </p>
@@ -182,17 +184,16 @@ export function HeroSection() {
         className="max-w-[1200px] mx-auto w-full px-gutter-mobile md:px-margin pt-space-lg md:pt-space-2xl pb-space-2xl grid grid-cols-1 lg:grid-cols-12 gap-space-xl lg:gap-gutter items-center"
       >
         <div className="lg:col-span-7 flex flex-col gap-space-md">
-          <h1
+          <TextReveal as="h1"
             id="hero-title"
-            className="font-display-lg text-[40px] leading-[1.12] sm:text-[52px] lg:text-[64px] lg:leading-[1.06] text-secondary max-w-[18ch] text-balance"
-          >
+            className="font-display-lg text-[40px] leading-[1.12] sm:text-[52px] lg:text-[64px] lg:leading-[1.06] text-secondary max-w-[18ch] text-balance">
             Your birth chart, read the Vedic way.
-          </h1>
-          <p className="font-body-lg text-body-md sm:text-body-lg text-on-surface-variant max-w-[52ch]">
+          </TextReveal>
+          <Reveal as="p" delay={180} className="font-body-lg text-body-md sm:text-body-lg text-on-surface-variant max-w-[52ch]">
             Read your horoscope, make your birth chart for free, or order a report that an astrologer reviews before it
             reaches you.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 pt-space-sm">
+          </Reveal>
+          <Reveal delay={320} className="flex flex-col sm:flex-row gap-3 pt-space-sm">
             <Link
               to="/kundali"
               className="inline-flex items-center justify-center min-h-[48px] px-6 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg font-semibold transition-colors"
@@ -205,7 +206,7 @@ export function HeroSection() {
             >
               See astrologer-reviewed reports
             </a>
-          </div>
+          </Reveal>
         </div>
         <div className="lg:col-span-5">
           <TodayPanchang />

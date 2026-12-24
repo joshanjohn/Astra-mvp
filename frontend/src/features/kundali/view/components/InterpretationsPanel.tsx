@@ -1,4 +1,5 @@
 import { InterpretationData } from '../../../../types/kundaliTypes';
+import { Reveal } from '../../../../components/motion/Reveal';
 
 interface InterpretationsPanelProps {
   interpretations: InterpretationData;
@@ -19,7 +20,7 @@ export function InterpretationsPanel({ interpretations }: InterpretationsPanelPr
             key={area.area}
             className="bg-surface-card rounded-xl p-space-md shadow-sm border border-border-sand/60 flex flex-col gap-2"
           >
-            <h3 className="font-title-lg text-title-lg text-primary">{area.area}</h3>
+            <Reveal as="h3" variant="wipe" className="font-title-lg text-title-lg text-primary">{area.area}</Reveal>
             <p className="font-label-sm text-label-sm text-secondary bg-surface-container-low p-2 rounded">
               {area.keyFactors}
             </p>

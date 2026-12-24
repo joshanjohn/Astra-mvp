@@ -1,4 +1,6 @@
 import { OrnamentBand } from '../../../../../components/sacred/OrnamentBand';
+import { Reveal } from '../../../../../components/motion/Reveal';
+import { TextReveal } from '../../../../../components/motion/TextReveal';
 const STEPS = [
   {
     title: 'Share your birth details',
@@ -25,12 +27,12 @@ export function ProcessSection() {
       className="max-w-[1200px] mx-auto w-full px-gutter-mobile md:px-margin pb-space-2xl"
     >
       <OrnamentBand variant="beads" className="mb-space-2xl opacity-60" />
-      <h2 id="process-title" className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-secondary">
+      <TextReveal as="h2" id="process-title" className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-secondary">
         How a report reaches you
-      </h2>
+      </TextReveal>
       <ol className="mt-space-xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-lg md:gap-gutter">
         {STEPS.map((s, i) => (
-          <li key={s.title} className="flex gap-space-md lg:flex-col lg:gap-space-sm">
+          <Reveal as="li" key={s.title} delay={i * 90} className="flex gap-space-md lg:flex-col lg:gap-space-sm">
             <span
               aria-hidden="true"
               className="shrink-0 w-10 h-10 rounded-[9999px] border border-gold-hairline flex items-center justify-center font-headline-sm text-headline-sm text-primary"
@@ -41,7 +43,7 @@ export function ProcessSection() {
               <h3 className="font-title-lg text-title-lg text-on-surface">{s.title}</h3>
               <p className="mt-1 font-body-md text-body-md text-on-surface-variant">{s.text}</p>
             </div>
-          </li>
+          </Reveal>
         ))}
       </ol>
     </section>

@@ -2,6 +2,7 @@ import { useId } from 'react';
 
 import { MaterialIcon } from '../../../../components/ui/MaterialIcon';
 import { KNOWN_CITIES } from '../../../../data/orderData';
+import { Reveal } from '../../../../components/motion/Reveal';
 
 interface BirthDetailsSectionProps {
   fullName: string;
@@ -44,9 +45,9 @@ export function BirthDetailsSection({
         <span className="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center font-label-sm text-label-sm text-secondary font-bold">
           1
         </span>
-        <h2 id="section-birth-details" className="font-title-lg text-title-lg text-on-surface">
+        <Reveal as="h2" variant="wipe" id="section-birth-details" className="font-title-lg text-title-lg text-on-surface">
           Birth Details
-        </h2>
+        </Reveal>
       </div>
 
       {/* Full Name */}

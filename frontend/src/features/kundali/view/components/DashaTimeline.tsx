@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { VimshottariDashaData } from '../../../../types/kundaliTypes';
+import { Reveal } from '../../../../components/motion/Reveal';
 
 interface DashaTimelineProps {
   dasha: VimshottariDashaData;
@@ -70,9 +71,9 @@ export function DashaTimeline({ dasha }: DashaTimelineProps) {
       <div className="bg-surface-card rounded-xl p-space-lg shadow-sm border border-border-sand/60 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="font-title-lg text-title-lg text-on-surface">
+            <Reveal as="h3" variant="wipe" className="font-title-lg text-title-lg text-on-surface">
               120-Year Vimshottari Mahadasha Sequence
-            </h3>
+            </Reveal>
             <p className="font-label-sm text-label-sm text-text-muted">{dasha.convention}</p>
           </div>
           <span className="font-label-sm text-label-sm text-primary">

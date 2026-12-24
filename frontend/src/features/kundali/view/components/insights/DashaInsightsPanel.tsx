@@ -3,6 +3,7 @@ import { humanize, isoDate, titleCase } from '../../../../../components/vedic/fo
 import { useApiResource } from '../../../../../components/vedic/useApiResource';
 import { getDashaInsightsApi } from '../../../../../services/vedicApiService';
 import { DashaFact } from '../../../../../types/vedicTypes';
+import { Reveal } from '../../../../../components/motion/Reveal';
 
 const KIND_LABELS: Record<string, string> = {
   active_dasha_period: 'Running period',
@@ -80,7 +81,7 @@ export function DashaInsightsPanel({ kundaliId }: { kundaliId: string }) {
     <div className="space-y-space-lg">
       <div className="bg-surface-card rounded-xl p-space-lg shadow-sm border border-border-sand/60 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-title-lg text-title-lg text-on-surface">Running Vimshottari periods</h3>
+          <Reveal as="h3" variant="wipe" className="font-title-lg text-title-lg text-on-surface">Running Vimshottari periods</Reveal>
           <CachedBadge cached={data.cached} />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -103,7 +104,7 @@ export function DashaInsightsPanel({ kundaliId }: { kundaliId: string }) {
       </div>
 
       <div className="bg-surface-card rounded-xl p-space-lg shadow-sm border border-border-sand/60 space-y-3">
-        <h3 className="font-title-lg text-title-lg text-on-surface">What the current periods activate</h3>
+        <Reveal as="h3" variant="wipe" className="font-title-lg text-title-lg text-on-surface">What the current periods activate</Reveal>
         <ul className="divide-y divide-surface-container">
           {themes.map((f) => (
             <li key={f.id} className="py-3">
@@ -124,7 +125,7 @@ export function DashaInsightsPanel({ kundaliId }: { kundaliId: string }) {
 
       {upcoming.length > 0 && (
         <div className="bg-surface-card rounded-xl p-space-lg shadow-sm border border-border-sand/60 space-y-3">
-          <h3 className="font-title-lg text-title-lg text-on-surface">Coming up</h3>
+          <Reveal as="h3" variant="wipe" className="font-title-lg text-title-lg text-on-surface">Coming up</Reveal>
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-2">
             {upcoming.map((f) => (
               <li key={f.id} className="p-3 rounded-lg bg-surface-container-low font-body-sm text-body-sm">

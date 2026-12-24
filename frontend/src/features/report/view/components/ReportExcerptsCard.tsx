@@ -1,4 +1,5 @@
 import { REPORT_EXCERPTS } from '../../../../data/reportData';
+import { Reveal } from '../../../../components/motion/Reveal';
 
 export function ReportExcerptsCard() {
   return (
@@ -7,9 +8,9 @@ export function ReportExcerptsCard() {
       className="bg-surface-card rounded-xl p-space-lg shadow-sm space-y-space-md border border-border-sand/40"
     >
       <div className="flex items-center justify-between gap-2">
-        <h2 id="excerpts-heading" className="font-title-lg text-title-lg text-on-surface">
+        <Reveal as="h2" variant="wipe" id="excerpts-heading" className="font-title-lg text-title-lg text-on-surface">
           Direct Report Excerpts (Pages 3-5 Preview)
-        </h2>
+        </Reveal>
         <span className="font-label-sm text-label-sm text-text-muted">3 of 12 pages rendered</span>
       </div>
 
@@ -19,7 +20,7 @@ export function ReportExcerptsCard() {
             key={excerpt.chapterTitle}
             className="p-space-md rounded-lg bg-surface-container-low space-y-1"
           >
-            <h3 className="font-title-md text-title-md text-on-surface">{excerpt.chapterTitle}</h3>
+            <Reveal as="h3" variant="wipe" className="font-title-md text-title-md text-on-surface">{excerpt.chapterTitle}</Reveal>
             <p className="font-body-sm text-body-sm">{excerpt.quote}</p>
           </article>
         ))}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import { MaterialIcon } from '../../../../components/ui/MaterialIcon';
+import { Reveal } from '../../../../components/motion/Reveal';
 
 function formatRemainingTime(totalSeconds: number): string {
   const hrs = Math.floor(totalSeconds / 3600);
@@ -73,9 +74,9 @@ export function SlaCountdownCard() {
                 Expected delivery
               </span>
             </div>
-            <h2 className="font-headline-md text-headline-md text-on-surface">
+            <Reveal as="h2" variant="wipe" className="font-headline-md text-headline-md text-on-surface">
               Today by 6:45 PM IST
-            </h2>
+            </Reveal>
           </div>
         </div>
 

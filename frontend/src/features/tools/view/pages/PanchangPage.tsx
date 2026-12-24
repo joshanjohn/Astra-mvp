@@ -10,6 +10,7 @@ import { PanchangElement, QaQuestion } from '../../../../types/vedicTypes';
 import { usePageMetadata } from '../../../../utils/seoHelper';
 import { routeMeta } from '../../../../seo/routes';
 import { cardClass, inputClass, labelClass, LanguageToggle, ToolHeader, ToolLanguage } from '../components/ToolsShared';
+import { Reveal } from '../../../../components/motion/Reveal';
 
 const QUESTIONS: Array<{ id: QaQuestion; label: string }> = [
   { id: 'chaughadia', label: 'Chaughadia' },
@@ -138,10 +139,10 @@ export function PanchangPage() {
         {p && (
           <div className={`${cardClass} space-y-4`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-title-lg text-title-lg text-on-surface">
+              <Reveal as="h2" variant="wipe" className="font-title-lg text-title-lg text-on-surface">
                 {p.weekday.name}, {p.date}
                 {p.lunar_month ? ` · ${p.lunar_month.name}${p.lunar_month.vikram_samvat ? ` (VS ${p.lunar_month.vikram_samvat})` : ''}` : ''}
-              </h2>
+              </Reveal>
               <CachedBadge cached={data!.cached} />
             </div>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -163,7 +164,7 @@ export function PanchangPage() {
         )}
 
         <div className={`${cardClass} space-y-4`}>
-          <h2 className="font-title-lg text-title-lg text-on-surface">Timings for {submitted.date}</h2>
+          <Reveal as="h2" variant="wipe" className="font-title-lg text-title-lg text-on-surface">Timings for {submitted.date}</Reveal>
           <div role="tablist" aria-label="Timing system" className="flex overflow-x-auto gap-1">
             {QUESTIONS.map((q) => (
               <button key={q.id} type="button" role="tab" aria-selected={question === q.id} onClick={() => setQuestion(q.id)}

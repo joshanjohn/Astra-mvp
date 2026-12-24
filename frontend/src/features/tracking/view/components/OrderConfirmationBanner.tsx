@@ -1,6 +1,8 @@
 import { useState } from 'react';
 
 import { MaterialIcon } from '../../../../components/ui/MaterialIcon';
+import { Reveal } from '../../../../components/motion/Reveal';
+import { TextReveal } from '../../../../components/motion/TextReveal';
 
 interface OrderConfirmationBannerProps {
   docketReference: string;
@@ -36,12 +38,12 @@ export function OrderConfirmationBanner({ docketReference }: OrderConfirmationBa
             </span>
           </div>
 
-          <h1 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight">
+          <TextReveal as="h1" className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight">
             Order received
-          </h1>
-          <p className="font-body-md text-body-md text-text-muted leading-relaxed">
+          </TextReveal>
+          <Reveal as="p" delay={180} className="font-body-md text-body-md text-text-muted leading-relaxed">
             Your report is being prepared. An astrologer will review it before it is sent to you.
-          </p>
+          </Reveal>
         </div>
 
         {/* Docket Reference Card */}

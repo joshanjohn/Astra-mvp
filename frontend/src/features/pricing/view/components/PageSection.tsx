@@ -1,6 +1,8 @@
 import { ReactNode } from 'react';
 
 import { OrnamentBand } from '../../../../components/sacred/OrnamentBand';
+import { Reveal } from '../../../../components/motion/Reveal';
+import { TextReveal } from '../../../../components/motion/TextReveal';
 
 interface PageSectionProps {
   id: string;
@@ -18,10 +20,10 @@ export function PageSection({ id, title, intro, children, divider = true, classN
     <section id={id} aria-labelledby={`${id}-title`} className={`scroll-mt-28 pb-space-2xl ${className}`}>
       {divider && <OrnamentBand variant="beads" className="mb-space-2xl opacity-60" />}
       <div className="max-w-[62ch] mb-space-lg md:mb-space-xl">
-        <h2 id={`${id}-title`} className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-secondary">
+        <TextReveal as="h2" id={`${id}-title`} className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-secondary">
           {title}
-        </h2>
-        {intro && <p className="mt-space-sm font-body-lg text-body-md md:text-body-lg text-on-surface-variant">{intro}</p>}
+        </TextReveal>
+        {intro && <Reveal as="p" delay={180} className="mt-space-sm font-body-lg text-body-md md:text-body-lg text-on-surface-variant">{intro}</Reveal>}
       </div>
       {children}
     </section>

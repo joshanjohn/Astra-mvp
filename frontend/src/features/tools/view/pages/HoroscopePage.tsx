@@ -20,6 +20,9 @@ import { PeriodNav } from '../components/horoscope/PeriodNav';
 import { ScoreColumns } from '../components/horoscope/ScoreColumns';
 import { SignPicker } from '../components/horoscope/SignPicker';
 import { LanguageToggle, ToolHeader, ToolLanguage } from '../components/ToolsShared';
+import { Reveal } from '../../../../components/motion/Reveal';
+import { TextReveal } from '../../../../components/motion/TextReveal';
+import { CountUp } from '../../../../components/motion/CountUp';
 
 const SIGN_KEY = 'astra.moonSign';
 const TEXT = '\uFE0E';
@@ -144,16 +147,15 @@ export function HoroscopePage() {
               <div className="flex items-center gap-space-md">
                 <SignMedallion glyph={zodiac.glyph} />
                 <div className="min-w-0 flex-1">
-                  <h2
+                  <TextReveal as="h2"
                     id="reading-title"
-                    className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-secondary"
-                  >
+                    className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-secondary">
                     {zodiac.name} horoscope
-                  </h2>
-                  <p className="font-body-md text-body-md text-text-muted">
+                  </TextReveal>
+                  <Reveal as="p" delay={180} className="font-body-md text-body-md text-text-muted">
                     {periodLabel}
                     {current ? ` · ${rangeLabel(period, current.start, current.end)}` : ''}
-                  </p>
+                  </Reveal>
                   <div className="lg:hidden mt-2">
                     <LanguageToggle value={lang} onChange={setLang} />
                   </div>
@@ -183,7 +185,7 @@ export function HoroscopePage() {
                     <div className="flex flex-wrap items-end gap-x-space-lg gap-y-space-sm">
                       <p className="flex items-baseline gap-1">
                         <span className="font-display-lg text-[56px] leading-none text-on-surface">
-                          {current.score}
+                          <CountUp value={current.score} />
                         </span>
                         <span className="font-body-md text-body-md text-text-muted">/100 overall</span>
                       </p>
@@ -194,12 +196,14 @@ export function HoroscopePage() {
                         {tone.label}
                       </span>
                     </div>
-                    <p
+                    <Reveal
+                      as="p"
+                      delay={200}
                       lang={current.lang === 'hi' ? 'hi' : undefined}
                       className="font-body-editorial text-[20px] leading-8 md:text-[22px] text-on-surface max-w-[60ch]"
                     >
                       {current.headline}
-                    </p>
+                    </Reveal>
                     {multi && (
                       <div className="pt-space-sm">
                         <p className="font-label-lg text-label-lg text-on-surface mb-space-sm">

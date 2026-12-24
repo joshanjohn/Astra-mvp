@@ -19,6 +19,7 @@ import { routeMeta } from '../../../../seo/routes';
 import { BirthDetailsForm } from '../components/BirthDetailsForm';
 import { KundaliDashboard } from '../components/KundaliDashboard';
 import { SavedKundalisPanel } from '../components/SavedKundalisPanel';
+import { TextReveal } from '../../../../components/motion/TextReveal';
 
 /**
  * Complete Vedic Kundali Generator page. Calculations come from the Astra API (FreeAstroAPI behind it).
@@ -111,9 +112,9 @@ export function KundaliGeneratorPage() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-space-md">
             <ZodiacWheel compact className="w-14 h-14 md:w-20 md:h-20 text-primary shrink-0" />
-            <h1 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-secondary">
+            <TextReveal as="h1" className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-secondary">
               Vedic Kundali Generator
-            </h1>
+            </TextReveal>
           </div>
 
           {kundali && !showForm && (

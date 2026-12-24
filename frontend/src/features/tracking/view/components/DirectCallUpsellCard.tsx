@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { MaterialIcon } from '../../../../components/ui/MaterialIcon';
+import { Reveal } from '../../../../components/motion/Reveal';
 
 export function DirectCallUpsellCard() {
   const [booked, setBooked] = useState(false);
@@ -34,9 +35,9 @@ export function DirectCallUpsellCard() {
           </span>
         </div>
 
-        <h2 id="upsell-heading" className="font-headline-md text-headline-md text-on-secondary leading-snug">
+        <Reveal as="h2" variant="wipe" id="upsell-heading" className="font-headline-md text-headline-md text-on-secondary leading-snug">
           Want to speak directly with an astrologer?
-        </h2>
+        </Reveal>
 
         <div className="flex items-center gap-space-md p-space-sm rounded-lg bg-on-secondary/10 backdrop-blur-sm">
           <div className="w-12 h-12 rounded-lg overflow-hidden shrink-0 relative">

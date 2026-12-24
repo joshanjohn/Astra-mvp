@@ -1,4 +1,5 @@
 import { MaterialIcon } from '../../../../components/ui/MaterialIcon';
+import { Reveal } from '../../../../components/motion/Reveal';
 
 export function AssistanceAndAssurance() {
   return (
@@ -9,9 +10,9 @@ export function AssistanceAndAssurance() {
             <MaterialIcon name="support_agent" className="text-[20px]" />
           </div>
           <div>
-            <h3 className="font-title-md text-title-md text-on-surface">
+            <Reveal as="h3" variant="wipe" className="font-title-md text-title-md text-on-surface">
               Need immediate assistance?
-            </h3>
+            </Reveal>
             <p className="font-body-sm text-body-sm text-text-muted">
               Contact us to correct birth details or ask about your order.
             </p>

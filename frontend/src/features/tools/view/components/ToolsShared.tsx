@@ -4,6 +4,8 @@ import { NavLink } from 'react-router-dom';
 
 import { VEDIC_TOOLS } from '../../../../components/layout/SiteHeader';
 import { PlaceSearchField, PlaceValue } from '../../../../components/vedic/PlaceSearchField';
+import { Reveal } from '../../../../components/motion/Reveal';
+import { TextReveal } from '../../../../components/motion/TextReveal';
 
 export const cardClass = 'bg-surface-card rounded-xl p-space-lg shadow-sm border border-border-sand/60';
 export const inputClass =
@@ -31,10 +33,10 @@ export function ToolHeader({ title, intro }: { title: string; intro: string }) {
       <div className="flex items-center gap-space-md md:gap-space-lg pt-space-xs">
         <OmMandala className="w-16 h-16 md:w-24 md:h-24 shrink-0" />
         <div className="space-y-1">
-          <h1 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-secondary">
+          <TextReveal as="h1" className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-secondary">
             {title}
-          </h1>
-          <p className="font-body-md text-body-md text-text-muted max-w-3xl">{intro}</p>
+          </TextReveal>
+          <Reveal as="p" delay={180} className="font-body-md text-body-md text-text-muted max-w-3xl">{intro}</Reveal>
         </div>
       </div>
     </div>

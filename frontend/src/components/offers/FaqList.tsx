@@ -10,7 +10,7 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
             <h3 className="font-[inherit] text-[inherit]">{q}</h3>
             <MaterialIcon name="expand_more" className="text-[22px] text-primary shrink-0 transition-transform group-open:rotate-180" />
           </summary>
-          <p className="pb-space-md pr-10 font-body-md text-body-md text-on-surface-variant max-w-[70ch]">{a}</p>
+          <p className="faq-answer pb-space-md pr-10 font-body-md text-body-md text-on-surface-variant max-w-[70ch]">{a}</p>
         </details>
       ))}
     </div>

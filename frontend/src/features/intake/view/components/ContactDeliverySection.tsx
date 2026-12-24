@@ -1,4 +1,5 @@
 import { MaterialIcon } from '../../../../components/ui/MaterialIcon';
+import { Reveal } from '../../../../components/motion/Reveal';
 
 interface ContactDeliverySectionProps {
   email: string;
@@ -42,9 +43,9 @@ export function ContactDeliverySection({
         <span className="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center font-label-sm text-label-sm text-secondary font-bold">
           3
         </span>
-        <h2 id="section-contact-delivery" className="font-title-lg text-title-lg text-on-surface">
+        <Reveal as="h2" variant="wipe" id="section-contact-delivery" className="font-title-lg text-title-lg text-on-surface">
           Contact &amp; Delivery
-        </h2>
+        </Reveal>
       </div>
 
       {/* Email Input */}

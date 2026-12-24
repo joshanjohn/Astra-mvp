@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 
 import { MaterialIcon } from '../../../../components/ui/MaterialIcon';
 import { QualityRatingWidget } from './QualityRatingWidget';
+import { Reveal } from '../../../../components/motion/Reveal';
 
 export function ReportUpgradeSidebar() {
   const [radarSubscribed, setRadarSubscribed] = useState(false);
@@ -21,9 +22,9 @@ export function ReportUpgradeSidebar() {
             </div>
           </div>
 
-          <h2 className="font-title-lg text-title-lg text-on-surface">
+          <Reveal as="h2" variant="wipe" className="font-title-lg text-title-lg text-on-surface">
             1-on-1 Astrologer Consultation
-          </h2>
+          </Reveal>
 
           <p className="font-body-sm text-body-sm text-text-muted leading-relaxed">
             Talk through this report with an astrologer and ask about anything that is unclear.
@@ -54,9 +55,9 @@ export function ReportUpgradeSidebar() {
       <div className="bg-surface-card rounded-xl p-space-lg shadow-sm space-y-space-sm relative overflow-hidden border border-border-sand/40">
 
         <div className="space-y-1">
-          <h2 className="font-title-lg text-title-lg text-on-surface">
+          <Reveal as="h2" variant="wipe" className="font-title-lg text-title-lg text-on-surface">
             Daily Personalized Transit Radar
-          </h2>
+          </Reveal>
           <p className="font-headline-sm text-headline-sm text-secondary">
             ₹365 <span className="font-body-sm text-body-sm text-text-muted font-normal">/ year</span>
           </p>

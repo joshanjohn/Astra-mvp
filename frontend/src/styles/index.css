@@ -224,6 +224,104 @@
   display: none;
 }
 
+/*
+ * Text motion (components/motion). Hidden start states exist only on screen and
+ * only for visitors who accept motion, so print and reduced motion always show
+ * the finished text.
+ */
+.count-up {
+  position: relative;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+.count-up-digits {
+  display: none;
+}
+
+/* Links that draw their underline from the left on hover or focus. */
+.link-draw {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.15s;
+}
+.link-draw:hover,
+.link-draw:focus-visible {
+  background-size: 100% 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link-draw {
+    transition: none;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .text-reveal-word {
+    display: inline-block;
+    /* Masks below the baseline only; room is left for descenders and matras. */
+    clip-path: inset(-0.35em -0.2em -0.18em);
+  }
+  .text-reveal-word > span {
+    display: inline-block;
+    transform: translateY(125%);
+  }
+  .text-reveal[data-shown] .text-reveal-word > span {
+    transform: none;
+    animation: textRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) backwards,
+      inkDry 0.9s ease-out var(--reveal-delay, 0ms) backwards;
+  }
+
+  .reveal-rise:not([data-shown]),
+  .reveal-wipe:not([data-shown]) {
+    opacity: 0;
+  }
+  .reveal-rise[data-shown] {
+    animation: revealRise 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) backwards;
+  }
+  .reveal-wipe[data-shown] {
+    animation: revealWipe 0.6s cubic-bezier(0.3, 0.7, 0.2, 1) var(--reveal-delay, 0ms) backwards;
+  }
+
+  details[open] > .faq-answer {
+    animation: revealRise 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .count-up-value {
+    opacity: 0;
+  }
+  .count-up-digits {
+    display: block;
+    position: absolute;
+    inset: 0;
+    text-align: right;
+  }
+}
+
+/* These keyframes have no end state: they settle on the element's own styles. */
+@keyframes textRise {
+  from {
+    transform: translateY(125%);
+  }
+}
+@keyframes inkDry {
+  from {
+    color: #d4af37;
+  }
+}
+@keyframes revealRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes revealWipe {
+  from {
+    clip-path: inset(-0.3em 100% -0.3em 0);
+  }
+  to {
+    clip-path: inset(-0.3em -0.3em -0.3em 0);
+  }
+}
+
 /* Build-time page summary (scripts/prerender.ts): readable for the instant before the app takes over. */
 .prerender {
   max-width: 70ch;

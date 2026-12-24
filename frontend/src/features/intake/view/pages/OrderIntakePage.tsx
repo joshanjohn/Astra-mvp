@@ -13,6 +13,8 @@ import { BirthDetailsSection } from '../components/BirthDetailsSection';
 import { ContactDeliverySection } from '../components/ContactDeliverySection';
 import { LanguageFocusSection } from '../components/LanguageFocusSection';
 import { StickyCheckoutBar } from '../components/StickyCheckoutBar';
+import { Reveal } from '../../../../components/motion/Reveal';
+import { TextReveal } from '../../../../components/motion/TextReveal';
 
 const FORM_ID = 'astrology-intake-form';
 
@@ -119,9 +121,9 @@ export function OrderIntakePage() {
     <PageShell hideBottomNav hideFooter mobileHeaderTitle="Birth Detail Entry" showBackButton>
       <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin py-space-md md:py-space-xl">
         <div className="mb-space-md md:mb-space-lg">
-          <h1 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">
+          <TextReveal as="h1" className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">
             Birth Details &amp; Order Intake
-          </h1>
+          </TextReveal>
         </div>
 
         {/* Selected product (mobile & tablet) */}
@@ -202,7 +204,7 @@ export function OrderIntakePage() {
           <aside className="hidden md:block lg:col-span-4 space-y-space-md lg:sticky lg:top-24">
             <div className="bg-surface-card rounded-xl p-space-lg shadow-sm border border-border-sand/40 space-y-space-md">
               <div className="flex items-center justify-between pb-space-sm border-b border-surface-container">
-                <h2 className="font-title-lg text-title-lg text-on-surface">Order Summary</h2>
+                <Reveal as="h2" variant="wipe" className="font-title-lg text-title-lg text-on-surface">Order Summary</Reveal>
                 <span className="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed px-2.5 py-0.5 rounded-full font-semibold">
                   {formState.productBadge}
                 </span>

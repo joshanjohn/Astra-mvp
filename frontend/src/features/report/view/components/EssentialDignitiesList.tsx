@@ -1,4 +1,5 @@
 import { DignityMetric } from '../../../../types/astraTypes';
+import { Reveal } from '../../../../components/motion/Reveal';
 
 interface EssentialDignitiesListProps {
   dignities: DignityMetric[];
@@ -14,7 +15,7 @@ const BADGE_CLASSES: Record<DignityMetric['badgeTone'], string> = {
 export function EssentialDignitiesList({ dignities }: EssentialDignitiesListProps) {
   return (
     <div className="space-y-space-xs">
-      <h3 className="font-title-md text-title-md text-on-surface pb-1">Essential Dignities</h3>
+      <Reveal as="h3" variant="wipe" className="font-title-md text-title-md text-on-surface pb-1">Essential Dignities</Reveal>
       <div className="space-y-2">
         {dignities.map((metric) => (
           <div

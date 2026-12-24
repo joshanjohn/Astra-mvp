@@ -21,7 +21,7 @@ function Cell({ value }: { value: boolean | string }) {
 
 export function PlanComparison() {
   return (
-    <div className="overflow-x-auto no-scrollbar -mx-gutter-mobile px-gutter-mobile md:mx-0 md:px-0">
+    <div className="relative overflow-x-auto no-scrollbar -mx-gutter-mobile px-gutter-mobile md:mx-0 md:px-0">
       <table className="w-full min-w-[560px] border-collapse text-left">
         <caption className="visually-hidden">What each plan includes</caption>
         <thead>

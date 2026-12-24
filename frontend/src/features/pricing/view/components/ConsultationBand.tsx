@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { OfferImage } from '../../../../components/offers/OfferImage';
 import { MaterialIcon } from '../../../../components/ui/MaterialIcon';
 import { CONSULTATION, rupees } from '../../../../data/offers';
+import { Reveal } from '../../../../components/motion/Reveal';
 
 export function ConsultationBand() {
   const c = CONSULTATION;
@@ -11,7 +12,7 @@ export function ConsultationBand() {
       <OfferImage src={c.image} alt={c.imageAlt} fallbackIcon="support_agent" className="w-full aspect-[4/3] rounded-lg" />
       <div>
         <p className="font-label-md text-label-md text-text-muted">One-time · 60 minutes</p>
-        <h3 className="mt-1 font-headline-md text-headline-sm md:text-headline-md text-on-surface">Talk to an astrologer</h3>
+        <Reveal as="h3" variant="wipe" className="mt-1 font-headline-md text-headline-sm md:text-headline-md text-on-surface">Talk to an astrologer</Reveal>
         <p className="mt-space-sm font-body-lg text-body-md md:text-body-lg text-on-surface-variant max-w-[52ch]">{c.promise}</p>
         <ul className="mt-space-md space-y-2">
           {c.includes.map((i) => (

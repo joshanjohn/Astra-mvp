@@ -1,4 +1,5 @@
 import { ShadbalaData } from '../../../../types/kundaliTypes';
+import { Reveal } from '../../../../components/motion/Reveal';
 
 interface ShadbalaPanelProps {
   shadbala: ShadbalaData;
@@ -8,9 +9,9 @@ export function ShadbalaPanel({ shadbala }: ShadbalaPanelProps) {
   return (
     <div className="bg-surface-card rounded-xl p-space-lg shadow-sm border border-border-sand/60 space-y-3 overflow-x-auto">
       <div>
-        <h3 className="font-headline-sm text-headline-sm text-on-surface">
+        <Reveal as="h3" variant="wipe" className="font-headline-sm text-headline-sm text-on-surface">
           Shadbala (Six-Fold Planetary Strength) 
-        </h3>
+        </Reveal>
         <p className="font-body-sm text-body-sm text-text-muted">{shadbala.methodology}</p>
       </div>
 

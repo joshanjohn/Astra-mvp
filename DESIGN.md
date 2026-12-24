@@ -88,6 +88,11 @@ Images live in `frontend/public/images/` (astrologer portraits, edges, palm leav
 - **Top nav (from `lg`):** Horoscope · Birth chart · Free tools ▾ (Panchang calendar, Auspicious times, Compatibility) · Reports ▾ (the four report pages with prices, Sample report, Track my order) · Pricing, then a language menu and the **Track order** button. The footer repeats every report and tool link. Menus give each item a one-line hint. English names come first; Sanskrit terms appear only as secondary labels.
 - **Bottom nav (below `lg`):** 5 tabs: Home, Horoscope, Birth chart, Tools `/panchang`, Reports `/order`. Centred at max 720px on tablets. Active = `text-primary font-bold`.
 - **Motion:** `framer-motion` (MIT). `<MotionConfig reducedMotion="user">` wraps the whole app in `App.tsx`, so transform animations stop for visitors who ask for reduced motion.
+- **Text motion** (`frontend/src/components/motion/`, styles in `index.css`): each text reveals once, when first scrolled into view.
+  - `<TextReveal>`: page titles and section titles. Words rise from behind the baseline in gold and dry to the title's colour, then return to plain text. Plain text only.
+  - `<Reveal variant="wipe">`: card and panel headings, written left to right. `<Reveal>` (rise): intros and short lists; stagger a row with `delay` in 70–90ms steps.
+  - `<CountUp>`: headline scores only. Never prices.
+  - Do not animate form labels, tables, errors or navigation. Hidden start states live only inside `@media screen and (prefers-reduced-motion: no-preference)`, so print and reduced motion always show the full text.
 - **Sacred motifs** (`frontend/src/components/sacred/`, original drawings, all `aria-hidden`):
 
 | Component | Inspired by | Where | Motion |

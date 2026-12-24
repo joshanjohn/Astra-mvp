@@ -18,6 +18,7 @@ import { LeadershipTakeawayCard } from '../components/LeadershipTakeawayCard';
 import { ReportExcerptsCard } from '../components/ReportExcerptsCard';
 import { ReportUpgradeSidebar } from '../components/ReportUpgradeSidebar';
 import { ScholarVerificationBanner } from '../components/ScholarVerificationBanner';
+import { Reveal } from '../../../../components/motion/Reveal';
 
 type ChartDivision = 'd1' | 'd10';
 
@@ -55,12 +56,11 @@ export function ReportDeliveryPage() {
                     <span className="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">
                       Diagnostic Reading
                     </span>
-                    <h2
+                    <Reveal as="h2" variant="wipe"
                       id="chart-section-heading"
-                      className="font-headline-md text-headline-md text-on-surface"
-                    >
+                      className="font-headline-md text-headline-md text-on-surface">
                       Executive Summary &amp; Celestial Coordinates
-                    </h2>
+                    </Reveal>
                   </div>
 
                   {/* D-1 vs D-10 Segmented Pill Switcher */}

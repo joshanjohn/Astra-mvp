@@ -23,6 +23,7 @@ import {
   ToolHeader,
   ToolLanguage,
 } from '../components/ToolsShared';
+import { Reveal } from '../../../../components/motion/Reveal';
 
 type Mode = 'birth' | 'nakshatra';
 
@@ -97,9 +98,9 @@ function MatchResultView({ result, cached }: { result: MatchResult; cached: bool
         </svg>
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="font-headline-md text-title-lg md:text-headline-md text-on-surface">
+            <Reveal as="h2" variant="wipe" className="font-headline-md text-title-lg md:text-headline-md text-on-surface">
               {ashtakoota.recommendation ?? (summary.passes_minimum_threshold ? 'Meets the traditional minimum' : 'Below the traditional minimum')}
-            </h2>
+            </Reveal>
             <CachedBadge cached={cached} />
           </div>
           <p className="font-body-sm text-body-sm text-text-muted">
@@ -150,7 +151,7 @@ function MatchResultView({ result, cached }: { result: MatchResult; cached: bool
         </div>
         {doshas && (
           <div className={`lg:col-span-5 ${cardClass} space-y-2`}>
-            <h3 className="font-title-lg text-title-lg text-on-surface">Doshas</h3>
+            <Reveal as="h3" variant="wipe" className="font-title-lg text-title-lg text-on-surface">Doshas</Reveal>
             <ul className="divide-y divide-surface-container">
               <ManglikLine who={persons[0]?.label ?? 'Person 1'} m={doshas.manglik?.person1} />
               <ManglikLine who={persons[1]?.label ?? 'Person 2'} m={doshas.manglik?.person2} />

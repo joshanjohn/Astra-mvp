@@ -1,4 +1,5 @@
 import { SupportedLanguage } from '../../../../types/astraTypes';
+import { Reveal } from '../../../../components/motion/Reveal';
 
 interface LanguageFocusSectionProps {
   reportLanguage: SupportedLanguage;
@@ -32,9 +33,9 @@ export function LanguageFocusSection({
         <span className="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center font-label-sm text-label-sm text-secondary font-bold">
           2
         </span>
-        <h2 id="section-language-focus" className="font-title-lg text-title-lg text-on-surface">
+        <Reveal as="h2" variant="wipe" id="section-language-focus" className="font-title-lg text-title-lg text-on-surface">
           Language &amp; Focus Question
-        </h2>
+        </Reveal>
       </div>
 
       {/* Preferred Report Language */}

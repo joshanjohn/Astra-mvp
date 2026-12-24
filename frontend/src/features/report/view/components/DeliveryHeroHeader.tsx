@@ -1,6 +1,8 @@
 import { useState } from 'react';
 
 import { MaterialIcon } from '../../../../components/ui/MaterialIcon';
+import { Reveal } from '../../../../components/motion/Reveal';
+import { TextReveal } from '../../../../components/motion/TextReveal';
 
 type DownloadState = 'idle' | 'preparing' | 'ready';
 
@@ -27,13 +29,13 @@ export function DeliveryHeroHeader() {
             Sample Report
           </div>
 
-          <h1 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface leading-tight">
+          <TextReveal as="h1" className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface leading-tight">
             Your 12-Page Career &amp; Business Vedic Report is Ready
-          </h1>
+          </TextReveal>
 
-          <p className="font-body-md md:font-body-lg text-body-md md:text-body-lg text-text-muted max-w-3xl leading-relaxed">
+          <Reveal as="p" delay={180} className="font-body-md md:font-body-lg text-body-md md:text-body-lg text-text-muted max-w-3xl leading-relaxed">
             Prepared using the Parashara system, current planetary transits and Vimshottari Dasha.
-          </p>
+          </Reveal>
 
           <div className="pt-2 flex flex-wrap items-center gap-4 text-text-muted font-body-sm text-body-sm">
             <span className="inline-flex items-center gap-1">

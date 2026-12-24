@@ -1,5 +1,6 @@
 import { MaterialIcon } from '../../../../components/ui/MaterialIcon';
 import { SavedKundaliSummary } from '../../../../types/kundaliTypes';
+import { Reveal } from '../../../../components/motion/Reveal';
 
 interface SavedKundalisPanelProps {
   records: SavedKundaliSummary[];
@@ -24,9 +25,9 @@ export function SavedKundalisPanel({
       className="bg-surface-card rounded-xl p-space-md shadow-sm border border-border-sand/60 space-y-3"
     >
       <div className="flex items-center justify-between">
-        <h2 id="saved-kundalis-heading" className="font-title-lg text-title-lg text-on-surface">
+        <Reveal as="h2" variant="wipe" id="saved-kundalis-heading" className="font-title-lg text-title-lg text-on-surface">
           Saved Kundali Records ({records.length})
-        </h2>
+        </Reveal>
         <span className="font-label-sm text-label-sm text-text-muted">
           Saved on the Astra server
         </span>

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 
 import { Plan, PLANS, rupees } from '../../data/offers';
 import { MaterialIcon } from '../ui/MaterialIcon';
+import { Reveal } from '../../components/motion/Reveal';
 
 function PlanCard({ plan }: { plan: Plan }) {
   const featured = plan.id === 'complete';
@@ -23,9 +24,9 @@ function PlanCard({ plan }: { plan: Plan }) {
           {plan.badge}
         </span>
       )}
-      <h3 id={`plan-${plan.id}`} className={`font-headline-md text-headline-sm ${featured ? 'text-night-ivory' : 'text-secondary'}`}>
+      <Reveal as="h3" variant="wipe" id={`plan-${plan.id}`} className={`font-headline-md text-headline-sm ${featured ? 'text-night-ivory' : 'text-secondary'}`}>
         {plan.name}
-      </h3>
+      </Reveal>
       <p className={`mt-1 font-body-md text-body-md ${featured ? 'text-night-ivory/80' : 'text-on-surface-variant'}`}>{plan.pitch}</p>
 
       <div className="mt-space-md">

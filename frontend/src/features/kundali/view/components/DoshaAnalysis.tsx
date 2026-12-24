@@ -1,4 +1,5 @@
 import { DoshaResult } from '../../../../types/kundaliTypes';
+import { Reveal } from '../../../../components/motion/Reveal';
 
 interface DoshaAnalysisProps {
   doshas: DoshaResult[];
@@ -8,9 +9,9 @@ export function DoshaAnalysis({ doshas }: DoshaAnalysisProps) {
   return (
     <div className="space-y-4">
       <div>
-        <h3 className="font-headline-sm text-headline-sm text-on-surface">
+        <Reveal as="h3" variant="wipe" className="font-headline-sm text-headline-sm text-on-surface">
           Dosha &amp; Cancellation Analysis
-        </h3>
+        </Reveal>
         <p className="font-body-sm text-body-sm text-text-muted">
           Distinguishes confirmed combinations from conditional/mitigated triggers using classical
           sign and aspect exceptions.

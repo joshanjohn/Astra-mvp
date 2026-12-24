@@ -21,6 +21,7 @@ import {
   toMatchPerson,
   ToolHeader,
 } from '../components/ToolsShared';
+import { Reveal } from '../../../../components/motion/Reveal';
 
 const PURPOSES: Array<{ id: MuhuratPurpose; label: string }> = [
   { id: 'general_work', label: 'New work or important task' },
@@ -134,7 +135,7 @@ export function MuhuratPage() {
             )}
             <div className={`${cardClass} space-y-3`}>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="font-title-lg text-title-lg text-on-surface">Best windows</h2>
+                <Reveal as="h2" variant="wipe" className="font-title-lg text-title-lg text-on-surface">Best windows</Reveal>
                 <CachedBadge cached={search.data!.cached} />
               </div>
               {windows.length === 0 && (

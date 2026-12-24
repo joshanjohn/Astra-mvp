@@ -1,4 +1,5 @@
 import { MaterialIcon } from '../../../../components/ui/MaterialIcon';
+import { Reveal } from '../../../../components/motion/Reveal';
 
 interface ScholarVerificationBannerProps {
   docketReference: string;
@@ -36,9 +37,9 @@ export function ScholarVerificationBanner({ docketReference }: ScholarVerificati
 
           <div className="space-y-0.5">
             <div className="flex items-center gap-space-xs flex-wrap">
-              <h2 className="font-title-lg text-title-lg text-on-surface">
+              <Reveal as="h2" variant="wipe" className="font-title-lg text-title-lg text-on-surface">
                 Astrologer review
-              </h2>
+              </Reveal>
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-status-success/10 text-status-success font-label-sm text-label-sm">
                 <MaterialIcon name="verified" className="text-[12px]" />
                 Reviewed

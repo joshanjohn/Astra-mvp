@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 
 import { MaterialIcon } from '../../../../components/ui/MaterialIcon';
 import { ORDER_MILESTONES } from '../../../../data/orderData';
+import { Reveal } from '../../../../components/motion/Reveal';
 
 export function FulfillmentTimeline() {
   return (
@@ -11,9 +12,9 @@ export function FulfillmentTimeline() {
     >
       <div className="flex items-center justify-between gap-2 mb-space-lg">
         <div>
-          <h2 id="milestones-heading" className="font-headline-md text-headline-md text-on-surface">
+          <Reveal as="h2" variant="wipe" id="milestones-heading" className="font-headline-md text-headline-md text-on-surface">
             Order Progress
-          </h2>
+          </Reveal>
         </div>
         <span className="font-label-sm text-label-sm px-2.5 py-1 rounded bg-secondary-fixed text-on-secondary-fixed font-bold uppercase tracking-wider shrink-0">
           Step 3 of 4
@@ -65,13 +66,12 @@ export function FulfillmentTimeline() {
               >
                 <div className="flex flex-wrap items-center justify-between gap-1 mb-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h3
+                    <Reveal as="h3" variant="wipe"
                       className={`font-title-md text-title-md text-on-surface ${
                         isActive ? 'font-bold' : 'font-semibold'
-                      }`}
-                    >
+                      }`}>
                       {milestone.title}
-                    </h3>
+                    </Reveal>
                     {isActive && (
                       <span className="px-2 py-0.5 rounded bg-primary text-on-primary font-label-sm text-label-sm font-bold uppercase tracking-wide">
                         ACTIVE

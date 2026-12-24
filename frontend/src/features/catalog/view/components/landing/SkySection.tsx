@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 
 import { ParticleField } from '../../../../../components/sacred/ParticleField';
 import { ZODIAC, ZodiacWheel } from '../../../../../components/sacred/ZodiacWheel';
+import { Reveal } from '../../../../../components/motion/Reveal';
+import { TextReveal } from '../../../../../components/motion/TextReveal';
 
 const SANSKRIT: Record<string, string> = {
   aries: 'Mesha',
@@ -35,12 +37,12 @@ export function SkySection() {
         </div>
 
         <div className="lg:col-span-7 order-1 lg:order-2">
-          <h2 id="sky-title" className="font-headline-lg text-headline-lg-mobile md:text-headline-lg">
+          <TextReveal as="h2" id="sky-title" className="font-headline-lg text-headline-lg-mobile md:text-headline-lg">
             Today&rsquo;s horoscope
-          </h2>
-          <p className="mt-space-sm font-body-lg text-body-md md:text-body-lg text-night-ivory/75 max-w-[52ch]">
+          </TextReveal>
+          <Reveal as="p" delay={180} className="mt-space-sm font-body-lg text-body-md md:text-body-lg text-night-ivory/75 max-w-[52ch]">
             Pick your Moon sign, the sign the Moon was in when you were born. Your birth chart shows it.
-          </p>
+          </Reveal>
 
           <ul className="mt-space-lg grid grid-cols-3 sm:grid-cols-4 gap-2" onMouseLeave={() => setActive(null)}>
             {ZODIAC.map((z) => (

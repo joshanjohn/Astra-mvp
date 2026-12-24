@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 
 import { BrandEmblem } from '../ui/BrandEmblem';
+import { Reveal } from '../../components/motion/Reveal';
 
 const FOOTER_COLUMNS: { title: string; links: [string, string][] }[] = [
   {
@@ -47,11 +48,11 @@ export function SiteFooter() {
           <nav aria-label="Footer" className="md:col-span-2 grid grid-cols-2 gap-gutter">
             {FOOTER_COLUMNS.map((col) => (
               <div key={col.title} className="space-y-space-sm">
-                <h2 className="font-title-md text-title-md text-on-surface">{col.title}</h2>
+                <Reveal as="h2" variant="wipe" className="font-title-md text-title-md text-on-surface">{col.title}</Reveal>
                 <ul className="space-y-space-xs font-body-sm text-body-sm text-text-muted">
                   {col.links.map(([to, label]) => (
                     <li key={to}>
-                      <Link to={to} className="hover:text-primary transition-colors">
+                      <Link to={to} className="link-draw hover:text-primary">
                         {label}
                       </Link>
                     </li>

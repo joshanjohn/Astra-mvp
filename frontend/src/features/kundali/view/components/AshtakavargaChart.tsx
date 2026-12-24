@@ -1,4 +1,5 @@
 import { AshtakavargaData } from '../../../../types/kundaliTypes';
+import { Reveal } from '../../../../components/motion/Reveal';
 
 interface AshtakavargaChartProps {
   ashtakavarga: AshtakavargaData;
@@ -13,9 +14,9 @@ export function AshtakavargaChart({ ashtakavarga }: AshtakavargaChartProps) {
       <div className="bg-surface-card rounded-xl p-space-lg shadow-sm border border-border-sand/60 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="font-headline-sm text-headline-sm text-on-surface">
+            <Reveal as="h3" variant="wipe" className="font-headline-sm text-headline-sm text-on-surface">
               Sarvashtakavarga Bindu Distribution
-            </h3>
+            </Reveal>
             <p className="font-body-sm text-body-sm text-text-muted">
               Signs with 30+ Bindus indicate strong natal support; total across 12 signs ={' '}
               {ashtakavarga.totalSarvashtakavargaBindus} Bindus.

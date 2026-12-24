@@ -5,6 +5,7 @@ import { reportPath } from '../../seo/routes';
 import { MaterialIcon } from '../ui/MaterialIcon';
 import { ThaliOllaCard } from '../ui/ThaliOllaCard';
 import { OfferImage } from './OfferImage';
+import { Reveal } from '../../components/motion/Reveal';
 
 export const REPORT_ICON: Record<ReportOffer['id'], string> = {
   'full-kundli': 'auto_stories',
@@ -28,11 +29,11 @@ export function FeaturedReportCard({ headingLevel = 'h3' }: { headingLevel?: 'h2
             <MaterialIcon name="star" className="text-[16px]" />
             Most complete · {r.pages}
           </p>
-          <H className="font-headline-md text-headline-sm md:text-headline-md text-on-primary-fixed">
+          <Reveal as={H} variant="wipe" className="font-headline-md text-headline-sm md:text-headline-md text-on-primary-fixed">
             <Link to={reportPath(r)} className="hover:underline underline-offset-4">
               {r.title}
             </Link>
-          </H>
+          </Reveal>
           <p className="font-body-editorial text-body-md md:text-body-lg text-on-primary-fixed-variant max-w-[56ch]">{r.promise}</p>
           <ul className="grid sm:grid-cols-2 gap-x-space-md gap-y-1.5 font-body-sm text-body-sm text-on-primary-fixed">
             {r.sections.map((s) => (
@@ -82,11 +83,11 @@ export function ReportCard({ report, headingLevel = 'h3' }: { report: ReportOffe
       />
       <div className="flex flex-col flex-1 p-space-md lg:p-space-lg">
         <p className="font-label-md text-label-md text-text-muted">{report.pages} · PDF</p>
-        <H className="mt-1 font-title-lg text-[22px] leading-7 text-on-surface">
+        <Reveal as={H} variant="wipe" className="mt-1 font-title-lg text-[22px] leading-7 text-on-surface">
           <Link to={reportPath(report)} className="hover:text-primary">
             {report.title}
           </Link>
-        </H>
+        </Reveal>
         <p className="mt-1.5 font-body-md text-body-md text-on-surface-variant">{report.promise}</p>
         <p className="mt-space-md font-label-md text-label-md text-on-surface">Answers questions like</p>
         <ul className="mt-1.5 flex-1 space-y-1.5">

@@ -5,6 +5,7 @@ import { humanize, isoDate, toneClasses } from '../../../../../components/vedic/
 import { useApiResource } from '../../../../../components/vedic/useApiResource';
 import { getDailyPersonalApi } from '../../../../../services/vedicApiService';
 import { TimingWindow } from '../../../../../types/vedicTypes';
+import { Reveal } from '../../../../../components/motion/Reveal';
 
 const SCORE_LABELS: Record<string, string> = {
   overall: 'Overall',
@@ -67,7 +68,7 @@ export function DailyForecastPanel({ kundaliId }: { kundaliId: string }) {
       {d && (
         <>
           <div className="bg-surface-card rounded-xl p-space-lg shadow-sm border border-gold-hairline/60 space-y-3">
-            <h3 className="font-headline-md text-title-lg md:text-headline-md text-on-surface">{d.theme.headline}</h3>
+            <Reveal as="h3" variant="wipe" className="font-headline-md text-title-lg md:text-headline-md text-on-surface">{d.theme.headline}</Reveal>
             <p className="font-body-md text-body-md text-on-surface">{d.narrative.summary}</p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               {d.narrative.opportunity && (
@@ -103,7 +104,7 @@ export function DailyForecastPanel({ kundaliId }: { kundaliId: string }) {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
             <div className="lg:col-span-7 bg-surface-card rounded-xl p-space-lg shadow-sm border border-border-sand/60">
-              <h3 className="font-title-lg text-title-lg text-on-surface pb-2">Life areas today</h3>
+              <Reveal as="h3" variant="wipe" className="font-title-lg text-title-lg text-on-surface pb-2">Life areas today</Reveal>
               <ul className="divide-y divide-surface-container">
                 {d.sections.map((s) => (
                   <li key={s.key} className="py-3 space-y-1">
@@ -123,7 +124,7 @@ export function DailyForecastPanel({ kundaliId }: { kundaliId: string }) {
             <div className="lg:col-span-5 space-y-space-lg">
               <div className="bg-surface-card rounded-xl p-space-lg shadow-sm border border-border-sand/60 space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-title-lg text-title-lg text-on-surface">Timing</h3>
+                  <Reveal as="h3" variant="wipe" className="font-title-lg text-title-lg text-on-surface">Timing</Reveal>
                   <span className="font-label-sm text-label-sm text-text-muted">
                     Sunrise {d.timing.sunrise} • Sunset {d.timing.sunset}
                   </span>
@@ -139,7 +140,7 @@ export function DailyForecastPanel({ kundaliId }: { kundaliId: string }) {
 
               {d.remedy && (
                 <div className="bg-surface-card rounded-xl p-space-lg shadow-sm border border-border-sand/60 space-y-2">
-                  <h3 className="font-title-lg text-title-lg text-on-surface">Remedy — {d.remedy.focus}</h3>
+                  <Reveal as="h3" variant="wipe" className="font-title-lg text-title-lg text-on-surface">Remedy — {d.remedy.focus}</Reveal>
                   {d.remedy.simple_action && <p className="font-body-sm text-body-sm"><strong>Do:</strong> {d.remedy.simple_action}</p>}
                   {d.remedy.avoid && <p className="font-body-sm text-body-sm"><strong>Avoid:</strong> {d.remedy.avoid}</p>}
                   {d.remedy.reflection && <p className="font-body-sm text-body-sm text-text-muted italic">{d.remedy.reflection}</p>}

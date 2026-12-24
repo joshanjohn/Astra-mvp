@@ -10,6 +10,8 @@ import { PLANS, PRICING_FAQ, REPORT_OFFERS, rupees } from '../../../../data/offe
 import { reportPath, routeMeta } from '../../../../seo/routes';
 import { usePageMetadata } from '../../../../utils/seoHelper';
 import { PageSection } from '../components/PageSection';
+import { Reveal } from '../../../../components/motion/Reveal';
+import { TextReveal } from '../../../../components/motion/TextReveal';
 
 const STEPS = [
   { icon: 'edit_calendar', title: 'Share your birth details', text: 'Date, time and place of birth. Any city or village works.' },
@@ -47,8 +49,8 @@ export function ReportDetailPage() {
         <header className="grid grid-cols-1 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] gap-space-lg lg:gap-space-2xl items-center pb-space-2xl">
           <div>
             <p className="font-label-md text-label-md text-text-muted">{report.pages} · PDF · reviewed by an astrologer</p>
-            <h1 className="mt-space-xs font-display-lg text-[40px] leading-[1.1] md:text-[54px] text-secondary">{report.title}</h1>
-            <p className="mt-space-md font-body-editorial text-[20px] leading-8 text-on-surface max-w-[52ch]">{report.promise}</p>
+            <TextReveal as="h1" className="mt-space-xs font-display-lg text-[40px] leading-[1.1] md:text-[54px] text-secondary">{report.title}</TextReveal>
+            <Reveal as="p" delay={180} className="mt-space-md font-body-editorial text-[20px] leading-8 text-on-surface max-w-[52ch]">{report.promise}</Reveal>
             <div className="mt-space-lg flex flex-wrap items-center gap-space-md">
               <p>
                 <span className="font-display-lg text-[44px] leading-none text-on-surface">{rupees(report.price)}</span>
@@ -81,11 +83,11 @@ export function ReportDetailPage() {
 
         <PageSection id="answers" title="Questions this report answers">
           <ul className="grid grid-cols-1 md:grid-cols-3 gap-space-md md:gap-gutter">
-            {report.answers.map((a) => (
-              <li key={a} className="thali-olla rounded-xl p-space-lg font-body-editorial text-body-lg text-on-primary-fixed">
+            {report.answers.map((a, i) => (
+              <Reveal as="li" key={a} delay={i * 90} className="thali-olla rounded-xl p-space-lg font-body-editorial text-body-lg text-on-primary-fixed">
                 <MaterialIcon name="format_quote" className="text-[26px] text-primary/70" />
                 <p className="mt-1">{a}</p>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </PageSection>
@@ -93,7 +95,7 @@ export function ReportDetailPage() {
         <PageSection id="inside" title="What’s inside" intro={`${report.sections.length} chapters, written for you and checked by an astrologer.`}>
           <ol className="grid grid-cols-1 md:grid-cols-2 gap-x-gutter gap-y-space-lg">
             {report.sections.map((s, i) => (
-              <li key={s.title} className="flex gap-space-md">
+              <Reveal as="li" key={s.title} delay={(i % 2) * 90} className="flex gap-space-md">
                 <span className="w-10 h-10 shrink-0 rounded-[50%] border border-gold-hairline flex items-center justify-center font-headline-sm text-[18px] text-primary">
                   {i + 1}
                 </span>
@@ -101,7 +103,7 @@ export function ReportDetailPage() {
                   <h3 className="font-title-lg text-[20px] leading-7 text-on-surface">{s.title}</h3>
                   <p className="mt-0.5 font-body-md text-body-md text-on-surface-variant">{s.text}</p>
                 </div>
-              </li>
+              </Reveal>
             ))}
           </ol>
           {report.note && (
@@ -121,14 +123,14 @@ export function ReportDetailPage() {
         <PageSection id="how" title="How it works">
           <ol className="grid grid-cols-1 md:grid-cols-3 gap-space-lg md:gap-gutter">
             {STEPS.map((s, i) => (
-              <li key={s.title} className="flex flex-col gap-2">
+              <Reveal as="li" key={s.title} delay={i * 90} className="flex flex-col gap-2">
                 <span className="flex items-center gap-2 font-label-md text-label-md text-text-muted">
                   <MaterialIcon name={s.icon} className="text-[22px] text-primary" />
                   Step {i + 1}
                 </span>
                 <h3 className="font-title-lg text-[20px] leading-7 text-on-surface">{s.title}</h3>
                 <p className="font-body-md text-body-md text-on-surface-variant">{s.text}</p>
-              </li>
+              </Reveal>
             ))}
           </ol>
           <div className="mt-space-xl">

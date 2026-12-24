@@ -4,6 +4,8 @@ import { FeaturedReportCard, TopicReportGrid } from '../../../../../components/o
 import { OrnamentBand } from '../../../../../components/sacred/OrnamentBand';
 import { MaterialIcon } from '../../../../../components/ui/MaterialIcon';
 import { PLANS, rupees } from '../../../../../data/offers';
+import { Reveal } from '../../../../../components/motion/Reveal';
+import { TextReveal } from '../../../../../components/motion/TextReveal';
 
 export function ReportsSection() {
   const personal = PLANS.find((p) => p.id === 'personal')!;
@@ -16,12 +18,12 @@ export function ReportsSection() {
       <OrnamentBand variant="beads" className="mb-space-2xl opacity-60" />
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-xl">
         <div className="max-w-[60ch]">
-          <h2 id="reports-title" className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-secondary">
+          <TextReveal as="h2" id="reports-title" className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-secondary">
             Reports reviewed by an astrologer
-          </h2>
-          <p className="mt-space-sm font-body-lg text-body-md md:text-body-lg text-on-surface-variant">
+          </TextReveal>
+          <Reveal as="p" delay={180} className="mt-space-sm font-body-lg text-body-md md:text-body-lg text-on-surface-variant">
             Written from your birth chart, checked by an astrologer, and emailed as a PDF, usually within 2–4 hours.
-          </p>
+          </Reveal>
         </div>
         <Link
           to="/pricing"

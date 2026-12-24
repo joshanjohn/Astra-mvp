@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { MaterialIcon } from '../../../../components/ui/MaterialIcon';
 import { getTransitsApi } from '../../../../services/kundaliApiService';
 import { TransitData } from '../../../../types/kundaliTypes';
+import { Reveal } from '../../../../components/motion/Reveal';
 
 interface TransitDashboardProps {
   kundaliId: string;
@@ -36,9 +37,9 @@ export function TransitDashboard({ kundaliId, initialTransits }: TransitDashboar
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         <div className="lg:col-span-5 bg-surface-card rounded-xl p-space-lg shadow-sm border border-border-sand/60 space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="font-title-lg text-title-lg text-on-surface">
+            <Reveal as="h3" variant="wipe" className="font-title-lg text-title-lg text-on-surface">
               Gochar (Transit) Date Selector
-            </h3>
+            </Reveal>
             {transits.ayanamsaDeg ? (
               <span className="font-mono text-label-sm text-text-muted">
                 Ayanamsa: {transits.ayanamsaDeg.toFixed(4)}°
@@ -80,9 +81,9 @@ export function TransitDashboard({ kundaliId, initialTransits }: TransitDashboar
 
         <div className="lg:col-span-7 bg-surface-card rounded-xl p-space-lg shadow-sm border border-gold-hairline/60 space-y-2">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="font-title-lg text-title-lg text-on-surface">
+            <Reveal as="h3" variant="wipe" className="font-title-lg text-title-lg text-on-surface">
               Sade Sati &amp; Slow-Moving Transit Synthesis
-            </h3>
+            </Reveal>
             <span
               className={`px-3 py-0.5 rounded-full text-label-sm font-semibold ${
                 transits.sadeSati.active

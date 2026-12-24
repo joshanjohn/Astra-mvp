@@ -1,4 +1,5 @@
 import { MaterialIcon } from '../../../../components/ui/MaterialIcon';
+import { Reveal } from '../../../../components/motion/Reveal';
 
 export function LeadershipTakeawayCard() {
   return (
@@ -21,9 +22,9 @@ export function LeadershipTakeawayCard() {
             </span>
           </div>
 
-          <h2 id="takeaway-heading" className="font-headline-md text-headline-md text-on-surface">
+          <Reveal as="h2" variant="wipe" id="takeaway-heading" className="font-headline-md text-headline-md text-on-surface">
             Pivotal Leadership Transition in Q2 2027
-          </h2>
+          </Reveal>
 
           <p className="font-body-md text-body-md text-text-muted leading-relaxed">
             During May–August 2027, the transit of Jupiter over Gemini brings direct Trine

@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { MaterialIcon } from '../../../../components/ui/MaterialIcon';
 import { RATING_LABELS } from '../../../../data/reportData';
+import { Reveal } from '../../../../components/motion/Reveal';
 
 export function QualityRatingWidget() {
   const [rating, setRating] = useState<number>(5);
@@ -9,7 +10,7 @@ export function QualityRatingWidget() {
   return (
     <div className="bg-surface-card rounded-xl p-space-lg shadow-sm space-y-space-sm border border-border-sand/40">
       <div className="flex items-center justify-between">
-        <h3 className="font-title-md text-title-md text-on-surface">Report Quality Assurance</h3>
+        <Reveal as="h3" variant="wipe" className="font-title-md text-title-md text-on-surface">Report Quality Assurance</Reveal>
         <span className="font-label-sm text-label-sm text-text-muted">Audit ID: #8492</span>
       </div>
 

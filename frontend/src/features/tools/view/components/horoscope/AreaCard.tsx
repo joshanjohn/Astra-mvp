@@ -2,6 +2,8 @@ import { MaterialIcon } from '../../../../../components/ui/MaterialIcon';
 import { HoroscopeArea, HoroscopePeriod, HoroscopePoint } from '../../../../../types/vedicTypes';
 import { AREA_META, TONE_META, toneOf, whenLabel } from './horoscopeMeta';
 import { ScoreColumns } from './ScoreColumns';
+import { Reveal } from '../../../../../components/motion/Reveal';
+import { CountUp } from '../../../../../components/motion/CountUp';
 
 interface AreaCardProps {
   area: HoroscopeArea;
@@ -25,7 +27,7 @@ export function AreaCard({ area, period, timeline }: AreaCardProps) {
         <span className="w-10 h-10 shrink-0 rounded-[50%] bg-primary-fixed/50 flex items-center justify-center">
           <MaterialIcon name={meta.icon} className="text-primary text-[22px]" />
         </span>
-        <h3 className="flex-1 font-title-lg text-[20px] leading-7 text-on-surface">{meta.label}</h3>
+        <Reveal as="h3" variant="wipe" className="flex-1 font-title-lg text-[20px] leading-7 text-on-surface">{meta.label}</Reveal>
         <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg font-label-md text-label-md ${tone.chip}`}>
           <MaterialIcon name={tone.icon} className="text-[16px]" />
           {tone.label}
@@ -36,7 +38,7 @@ export function AreaCard({ area, period, timeline }: AreaCardProps) {
         <div className="flex items-baseline justify-between mb-1.5">
           <span className="font-body-sm text-body-sm text-text-muted">{multi ? 'Average score' : 'Score'}</span>
           <span className="font-headline-sm text-headline-sm text-on-surface">
-            {area.score}
+            <CountUp value={area.score} />
             <span className="font-body-sm text-body-sm text-text-muted">/100</span>
           </span>
         </div>
